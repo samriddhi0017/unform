@@ -37,7 +37,7 @@ const PRIORITY_WORDS: Record<Priority, string[]> = {
 };
 
 const COMPARE_WORDS = new Set(["compare", "comparison", "tulna", "farak", "fark", "antar", "difference", "vs", "versus", "comparing"]);
-const SELECT_WORDS = new Set(["select", "chuno", "chun", "choose", "pick", "lena", "lunga", "le", "kharidna", "kharido", "buy", "book", "selected", "lelo", "chahiye"]);
+const SELECT_WORDS = new Set(["leta", "lete", "lenge", "loonga", "lungi", "finalize", "select", "chuno", "chun", "choose", "pick", "lena", "lunga", "le", "kharidna", "kharido", "buy", "book", "selected", "lelo", "chahiye"]);
 const CONFIRM_WORDS = new Set(["haan", "yes", "yeah", "yep", "confirm", "confirmed", "pakka", "ok", "okay", "sure", "ji", "theek", "done", "place"]);
 const CANCEL_WORDS = new Set(["nahi", "no", "cancel", "nope", "rehne", "stop", "abort", "nevermind"]);
 const EXPLAIN_PHRASES = [
@@ -241,7 +241,7 @@ function isPure(n: NormalizedText, words: Set<string>, allowed: string[]): boole
 export function detectPresentation(n: NormalizedText): PresentationPref {
   const t = n.text;
   const pres: PresentationPref = {};
-  if (hasPhrase(t, ["sirf best", "sabse best ek", "best wala", "best ek", "ek hi batao", "ek batao", "just the best", "only the best", "top pick", "best one", "single best", "seedha batao", "best phone batao"])) pres.layout = "spotlight";
+  if (hasPhrase(t, ["aap hi bata do", "aap hi batao", "aap bata do", "aap batao kaunsa", "aap decide karo", "you decide", "just pick one", "pick one for me", "recommend one", "ek suggest karo", "ek recommend karo", "seedha bata do", "sirf best", "sabse best ek", "best wala", "best ek", "ek hi batao", "ek batao", "just the best", "only the best", "top pick", "best one", "single best", "seedha batao", "best phone batao"])) pres.layout = "spotlight";
   else if (hasPhrase(t, ["list mein", "list me", "list view", "as a list", "compact", "chhota karke", "line se"])) pres.layout = "list";
   else if (hasPhrase(t, ["list ki tarah", "list jaisa", "list jaise", "list form"])) pres.layout = "list";
   else if (hasPhrase(t, ["cards mein", "card view", "grid", "as cards", "cards ki tarah", "card ki tarah", "cards jaise", "card jaise", "cards style", "card style", "in cards", "normal view"]) || n.tokens.includes("cards")) pres.layout = "grid";
@@ -319,6 +319,17 @@ export function parseIntent(transcript: string, ctx: ParseContext): IntentEnvelo
     if (state.visibleProductIds.length) return { intent: { type: "set_presentation", layout: "spotlight" }, locale };
   }
 
+  // 0e0) Explore: browse more of the current matches ("aur options dikhao", "show me more").
+  if (state.visibleProductIds.length && !extractFilters(n).touched && (hasPhrase(text, ["aur options", "more options", "aur phones", "aur phone", "aur dikhao", "sab dikhao", "saare dikhao", "sare dikhao", "saare phones", "sab dekhna", "show more", "show me more", "all options", "baaki bhi", "baki bhi", "aur bhi dikhao", "more phones", "see more", "browse"]))) {
+    return env({ type: "explore" });
+  }
+
+  // 0e1) Decide: the user is choosing between options ("battery ke liye kaunsa better hai?").
+  if (state.visibleProductIds.length >= 2 && pres.layout !== "spotlight" && hasPhrase(text, ["kaunsa better", "kaun sa better", "konsa better", "kaunsa achha", "kaunsa achhi", "which one is better", "which is better", "which one should i", "which should i", "help me choose", "help me decide", "choose karne", "decide karne", "kaunsa lu", "kaunsa loon", "kaunsa lena chahiye", "konsa lu", "inme se kaunsa", "inme se konsa", "best for me", "mere liye kaunsa", "mere liye best", "confuse ho", "confused", "samajh nahi aa raha kaunsa"])) {
+    const pr = priorityMentions(n)[0];
+    return env(pr ? { type: "decide", attribute: pr } : { type: "decide" });
+  }
+
   // 0e) One item's detail page ("pehle wale ki details", "tell me more about the second").
   const detailWord = hasAny(t, ["details", "detail", "specs", "specification", "specifications", "jaankari", "info"]) || hasPhrase(text, ["aur batao", "more about", "tell me more", "poora batao", "zyada batao", "full info"]);
   if (detailWord && !hasAny(t, ["compare", "comparison", "vs"]) && !hasPhrase(text, ["full details", "poori details", "puri details", "sab details", "detail mein"])) {
@@ -380,11 +391,12 @@ export function parseIntent(transcript: string, ctx: ParseContext): IntentEnvelo
       return env({ type: "clarify", reason: "ambiguous_reference", question: locale === "hi-IN" ? "कौन सा एक फ़ोन चुनूँ? जैसे \"पहला वाला select करो\"।" : "Which single phone should I select? For example, \"select the first one\"." });
     }
     const ref: ProductRef = models.length ? { kind: "id", productId: models[0] } : { kind: "ordinal", index: ords[0] };
-    return env({ type: "select", ref });
+    return env(qty && qty > 1 ? { type: "select", ref, quantity: qty } : { type: "select", ref });
   }
-  if (selectVerb && hasAny(t, ["yeh", "ye", "this", "isko", "ise", "issi"]) && !hasAny(t, ["phones"])) {
-    if (state.view === "detail" && state.detailProductId) return env({ type: "select", ref: { kind: "id", productId: state.detailProductId } });
-    if (state.comparisonIds.length === 0 && state.selectedProductId) return env({ type: "select", ref: { kind: "id", productId: state.selectedProductId } });
+  if (selectVerb && hasAny(t, ["yeh", "ye", "this", "isko", "ise", "issi", "yahi", "yehi", "isi", "wahi", "same"]) && !hasAny(t, ["phones"])) {
+    const q = qty && qty > 1 ? { quantity: qty } : {};
+    if (state.view === "detail" && state.detailProductId) return env({ type: "select", ref: { kind: "id", productId: state.detailProductId }, ...q });
+    if (state.comparisonIds.length === 0 && state.selectedProductId) return env({ type: "select", ref: { kind: "id", productId: state.selectedProductId }, ...q });
     return env({ type: "clarify", reason: "ambiguous_reference", question: locale === "hi-IN" ? "कौन सा फ़ोन? जैसे \"पहला वाला\" या मॉडल का नाम बोलिए।" : "Which phone? Say \"the first one\" or the model name." });
   }
 

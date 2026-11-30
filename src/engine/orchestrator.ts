@@ -92,10 +92,29 @@ export function planIntent(intent: Intent, state: SessionState, catalog: Product
     case "explain":
       return { calls: [{ action: "explain_topic", input: { topic: intent.topic, question: intent.question } }] };
     case "select": {
-      const r = resolveRef(intent.ref, state, catalog);
+      const r = intent.ref.kind === "ordinal" && intent.ref.index === 0 && state.detailProductId ? { id: state.detailProductId } : resolveRef(intent.ref, state, catalog);
       if ("error" in r) return { calls: [], notice: { question: refError(r.error, locale), suggestions: [] } };
-      return { calls: [{ action: "select_product", input: { productId: r.id } }] };
+      const calls: PlannedCall[] = [{ action: "select_product", input: { productId: r.id } }];
+      if (intent.quantity && intent.quantity > 1) calls.push({ action: "update_quantity", input: { quantity: intent.quantity } });
+      return { calls };
     }
+    case "decide": {
+      // A decision aid: compare the strongest current candidates, led by the attribute asked about.
+      const pool = state.visibleProductIds.map((id) => catalog.find((p) => p.id === id)).filter((p): p is Product => !!p);
+      if (pool.length < 2) return { calls: [], notice: { question: hi ? "पहले बजट और ज़रूरत बताइए, फिर मैं चुनने में मदद करूँगा।" : "Tell me a budget and needs first, then I'll help you choose.", suggestions: [] } };
+      const attr = intent.attribute;
+      const key: Record<string, (p: Product) => number> = {
+        battery: (p) => p.batteryMah, camera: (p) => p.rearCameraMp, performance: (p) => p.performanceScore,
+        display: (p) => p.refreshRateHz, storage: (p) => p.storageGb, price: (p) => -p.priceInr,
+      };
+      const ranked = attr ? [...pool].sort((a, b) => key[attr](b) - key[attr](a) || state.visibleProductIds.indexOf(a.id) - state.visibleProductIds.indexOf(b.id)) : pool;
+      const ids = ranked.slice(0, 3).map((p) => p.id);
+      const calls: PlannedCall[] = [{ action: "compare_products", input: { productIds: ids } }];
+      if (attr) calls.push({ action: "explain_topic", input: { topic: `best_${attr}`, question: "" } });
+      return { calls };
+    }
+    case "explore":
+      return { calls: [{ action: "set_presentation", input: { layout: "list", showMore: true } }] };
     case "update_quantity":
       return { calls: [{ action: "update_quantity", input: { quantity: intent.quantity } }] };
     case "set_presentation":
@@ -242,7 +261,7 @@ export async function executeTurn(deps: EngineDeps, input: ExecuteInput): Promis
     }
   }
   state.locale = locale;
-  if (intentType !== "explain" && intentType !== "explain_topic") state.explanation = null;
+  if (intentType !== "explain" && intentType !== "explain_topic" && intentType !== "decide") state.explanation = null;
 
   const ctx: EngineCtx = {
     sessionId: session.id,

@@ -30,7 +30,7 @@ export function initialState(locale: Locale = "hi-IN"): SessionState {
     locale,
     recentTurns: [],
     lastSpeechText: "",
-    presentation: { layout: "grid", density: "comfortable", comparisonLayout: null },
+    presentation: { layout: "grid", density: "comfortable", comparisonLayout: null, limit: 6 },
     lastChanges: [],
   };
 }

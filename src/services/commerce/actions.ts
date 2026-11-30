@@ -134,7 +134,8 @@ export function createCommerceRegistry() {
         s.selectedProductId = null;
       }
 
-      const res = searchCatalog(ctx.catalog, s.filters, s.priorities);
+      if (input.mode === "search") s.presentation.limit = 6;
+      const res = searchCatalog(ctx.catalog, s.filters, s.priorities, s.presentation.limit);
       s.lastChanges = input.mode === "update_filters" ? describeChanges(prev, { filters: s.filters, priorities: s.priorities }, ctx.locale) : [];
       if (unknown.length) {
         ctx.speech.push(hi ? `${unknown.join(", ")} demo catalog में नहीं है।` : `${unknown.join(", ")} is not in the demo catalog.`);
@@ -206,6 +207,8 @@ export function createCommerceRegistry() {
       layout: z.enum(["spotlight", "grid", "list"]).optional(),
       density: z.enum(["comfortable", "simple"]).optional(),
       comparisonLayout: z.enum(["bars", "table"]).optional(),
+      /** Show more of the matching results (browsing), up to 12. */
+      showMore: z.boolean().optional(),
       announce: z.boolean().default(true),
     }),
     permission: "session_write",
@@ -224,6 +227,21 @@ export function createCommerceRegistry() {
       if (input.density && input.density !== p.density) {
         p.density = input.density;
         parts.push(input.density === "simple" ? (hi ? "आसान view, बड़े अक्षर" : "simple view with larger text") : hi ? "पूरी details के साथ" : "with full details");
+      }
+      if (input.showMore) {
+        const st = ctx.state;
+        const before = st.visibleProductIds.length;
+        st.presentation.limit = 12;
+        const res = searchCatalog(ctx.catalog, st.filters, st.priorities, 12);
+        st.visibleProductIds = res.ranked.map((r) => r.product.id);
+        st.comparisonIds = [];
+        const added = st.visibleProductIds.length - before;
+        st.lastChanges = added > 0 ? [{ kind: "added", label: hi ? `${added} और विकल्प` : `${added} more option${added > 1 ? "s" : ""}` }] : [];
+        parts.push(
+          added > 0
+            ? hi ? `सभी ${st.visibleProductIds.length} मिलते-जुलते फ़ोन, आसानी से देखने के लिए list में` : `all ${st.visibleProductIds.length} matching phones in an easy-to-scan list`
+            : hi ? "इन शर्तों पर बस यही फ़ोन हैं" : "these are all the phones that match",
+        );
       }
       // Layouts describe the result list: asking for cards/spotlight/list while another
       // surface (comparison, detail, menus) is open means "show me the results that way".

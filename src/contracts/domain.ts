@@ -66,7 +66,12 @@ export const IntentSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("update_filters"), filters: FilterPatchSchema }),
   z.object({ type: z.literal("compare"), refs: z.array(ProductRefSchema).min(2).max(4) }),
   z.object({ type: z.literal("explain"), topic: z.string().max(60), question: z.string().max(300) }),
-  z.object({ type: z.literal("select"), ref: ProductRefSchema }),
+  /** Choose one product; optional quantity in the same breath ("yahi wala, do chahiye"). */
+  z.object({ type: z.literal("select"), ref: ProductRefSchema, quantity: z.number().int().min(1).max(20).optional() }),
+  /** "Help me choose" / "which is better for battery": a decision aid over the current results. */
+  z.object({ type: z.literal("decide"), attribute: PrioritySchema.optional() }),
+  /** "Aur options dikhao", "show me more": browse more of the matching results. */
+  z.object({ type: z.literal("explore") }),
   z.object({ type: z.literal("update_quantity"), quantity: z.number().int().min(1).max(20) }),
   z.object({ type: z.literal("prepare_checkout") }),
   /** Open one item's full detail page. */
@@ -203,8 +208,10 @@ export const SessionStateSchema = z.object({
       layout: z.enum(["spotlight", "grid", "list"]).default("grid"),
       density: z.enum(["comfortable", "simple"]).default("comfortable"),
       comparisonLayout: z.enum(["bars", "table"]).nullable().default(null),
+      /** How many matching results are shown (6 normally, 12 while exploring). */
+      limit: z.number().int().min(1).max(12).default(6),
     })
-    .default({ layout: "grid", density: "comfortable", comparisonLayout: null }),
+    .default({ layout: "grid", density: "comfortable", comparisonLayout: null, limit: 6 }),
   /** Changes made by the latest turn, shown as a diff on the results. */
   lastChanges: z.array(z.object({ kind: z.enum(["added", "removed", "changed"]), label: z.string() })).default([]),
 });

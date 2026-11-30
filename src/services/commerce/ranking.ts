@@ -54,12 +54,12 @@ export interface SearchResult {
   totalMatches: number;
 }
 
-export function searchCatalog(catalog: Product[], filters: Filters, priorities: Priority[]): SearchResult {
+export function searchCatalog(catalog: Product[], filters: Filters, priorities: Priority[], limit = MAX_VISIBLE): SearchResult {
   const matches = catalog.filter((p) => passesHardFilters(p, filters));
   const ranked = matches
     .map((product) => ({ product, score: scoreProduct(product, filters, priorities) }))
     .sort((a, b) => b.score - a.score || (a.product.id < b.product.id ? -1 : a.product.id > b.product.id ? 1 : 0));
-  return { ranked: ranked.slice(0, MAX_VISIBLE), totalMatches: matches.length };
+  return { ranked: ranked.slice(0, limit), totalMatches: matches.length };
 }
 
 /** Grounded, deterministic reasons for a product given the active priorities. */
