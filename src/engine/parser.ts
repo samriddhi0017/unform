@@ -37,7 +37,7 @@ const PRIORITY_WORDS: Record<Priority, string[]> = {
 };
 
 const COMPARE_WORDS = new Set(["compare", "comparison", "tulna", "farak", "fark", "antar", "difference", "vs", "versus", "comparing"]);
-const SELECT_WORDS = new Set(["leta", "lete", "lenge", "loonga", "lungi", "finalize", "select", "chuno", "chun", "choose", "pick", "lena", "lunga", "le", "kharidna", "kharido", "buy", "book", "selected", "lelo", "chahiye"]);
+const SELECT_WORDS = new Set(["leti", "leta", "lete", "lenge", "loonga", "lungi", "finalize", "select", "chuno", "chun", "choose", "pick", "lena", "lunga", "le", "kharidna", "kharido", "buy", "book", "selected", "lelo", "chahiye"]);
 const CONFIRM_WORDS = new Set(["haan", "yes", "yeah", "yep", "confirm", "confirmed", "pakka", "ok", "okay", "sure", "ji", "theek", "done", "place"]);
 const CANCEL_WORDS = new Set(["nahi", "no", "cancel", "nope", "rehne", "stop", "abort", "nevermind"]);
 const EXPLAIN_PHRASES = [
