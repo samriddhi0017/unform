@@ -25,6 +25,8 @@ export interface EngineCtx {
   order?: OrderRecord;
   /** Optional model-written explanation for explain_topic. */
   modelAnswer?: string;
+  /** This session's simulated orders, loaded when a turn needs them. */
+  orders?: OrderRecord[];
 }
 
 export interface ActionOutcome {
@@ -496,6 +498,162 @@ export function createCommerceRegistry() {
         s.view = "welcome";
         ctx.speech.push(hi ? "बताइए, कैसा फ़ोन चाहिए?" : "Tell me what kind of phone you need.");
         return ok("welcome");
+      }
+      s.view = "results";
+      ctx.speech.push(hi ? `ये रही आपकी list, ${s.visibleProductIds.length} फ़ोन।` : `Back to your ${s.visibleProductIds.length} results.`);
+      return ok("results");
+    },
+  });
+
+  /* ---------------- Navigation & non-product surfaces ---------------- */
+
+  const leave = (s: SessionState, to: SessionState["view"]) => {
+    if (!["detail", "orders", "preferences", "help", "answer"].includes(s.view)) s.previousView = s.view;
+    s.view = to;
+  };
+
+  registry.register({
+    name: "show_product",
+    description: "Open the full detail page of one catalog product. Read-only; filters, comparison and draft are kept.",
+    input: z.object({ productId: z.string().max(40) }),
+    permission: "read",
+    requiresConfirmation: false,
+    exposedToUi: true,
+    handler(ctx, input) {
+      const p = ctx.byId.get(input.productId);
+      const hi = isHi(ctx.locale);
+      if (!p) {
+        setNotice(ctx, hi ? "यह फ़ोन demo catalog में नहीं है।" : "That phone is not in the demo catalog.");
+        ctx.speech.push(ctx.state.notice!.question);
+        return fail(`unknown product ${input.productId}`);
+      }
+      leave(ctx.state, "detail");
+      ctx.state.detailProductId = p.id;
+      ctx.speech.push(
+        hi
+          ? `${p.brand} ${p.model}: ${sayInr(p.priceInr, ctx.locale)}, ${p.batteryMah} mAh battery, ${p.rearCameraMp} MP camera, ${p.ramGb} GB RAM। लेना हो तो "यह वाला select करो" बोलिए।`
+          : `${p.brand} ${p.model}: ${sayInr(p.priceInr, ctx.locale)}, ${p.batteryMah} mAh battery, ${p.rearCameraMp} MP camera, ${p.ramGb} GB RAM. Say "select this one" to choose it.`,
+      );
+      return ok(`detail ${p.id}`);
+    },
+  });
+
+  registry.register({
+    name: "show_orders",
+    description: "Show this session's simulated orders (order history). Read-only.",
+    input: z.object({}),
+    permission: "read",
+    requiresConfirmation: false,
+    exposedToUi: true,
+    handler(ctx) {
+      const hi = isHi(ctx.locale);
+      const n = ctx.orders?.length ?? 0;
+      leave(ctx.state, "orders");
+      if (ctx.state.draft && ctx.state.pendingConfirmation) {
+        ctx.speech.push(
+          hi
+            ? `आपके ${n} confirm हुए demo orders हैं, और एक order draft बाकी है। उसे खोलने के लिए "checkout खोलो" बोलिए।`
+            : `You have ${n} confirmed demo order${n === 1 ? "" : "s"} and one draft waiting. Say "open checkout" to continue it.`,
+        );
+      } else {
+        ctx.speech.push(
+          n
+            ? hi ? `ये रहे आपके ${n} demo orders।` : `Here ${n === 1 ? "is your demo order" : `are your ${n} demo orders`}.`
+            : hi ? "अभी तक कोई order नहीं है। कोई फ़ोन ढूँढें?" : "No orders yet. Shall we find a phone?",
+        );
+      }
+      return ok(`${n} orders`);
+    },
+  });
+
+  registry.register({
+    name: "show_preferences",
+    description: "Show what Unform currently remembers about the request (budget, brands, priorities, selection). Read-only.",
+    input: z.object({}),
+    permission: "read",
+    requiresConfirmation: false,
+    exposedToUi: true,
+    handler(ctx) {
+      const s = ctx.state;
+      const hi = isHi(ctx.locale);
+      leave(s, "preferences");
+      const bits: string[] = [];
+      if (s.filters.maxPriceInr !== null) bits.push(hi ? `budget ${sayInr(s.filters.maxPriceInr, ctx.locale)} तक` : `budget up to ${sayInr(s.filters.maxPriceInr, ctx.locale)}`);
+      if (s.filters.excludedBrands.length) bits.push(hi ? `${joinList(s.filters.excludedBrands, ctx.locale)} नहीं` : `no ${joinList(s.filters.excludedBrands, ctx.locale)}`);
+      if (s.filters.includedBrands.length) bits.push(hi ? `सिर्फ़ ${joinList(s.filters.includedBrands, ctx.locale)}` : `only ${joinList(s.filters.includedBrands, ctx.locale)}`);
+      if (s.priorities.length) bits.push(hi ? `${priorityPhrase(s.priorities, ctx.locale)} ज़रूरी` : `${priorityPhrase(s.priorities, ctx.locale)} matter most`);
+      ctx.speech.push(
+        bits.length
+          ? hi ? `मुझे याद है: ${bits.join(", ")}। कुछ भी बदलना हो तो बोलिए।` : `I remember: ${bits.join(", ")}. Tell me anything to change.`
+          : hi ? "अभी मुझे आपकी कोई शर्त याद नहीं है। बजट और ज़रूरत बताइए।" : "I don't have any preferences yet. Tell me a budget and what matters.",
+      );
+      return ok(`preferences ${bits.length}`);
+    },
+  });
+
+  registry.register({
+    name: "show_help",
+    description: "Show what the user can say or do next. Read-only.",
+    input: z.object({}),
+    permission: "read",
+    requiresConfirmation: false,
+    exposedToUi: true,
+    handler(ctx) {
+      const hi = isHi(ctx.locale);
+      leave(ctx.state, "help");
+      ctx.speech.push(
+        hi
+          ? "नमस्ते! आज आप क्या करना चाहेंगे? आप फ़ोन ढूँढ सकते हैं, compare कर सकते हैं, view बदल सकते हैं या अपने orders देख सकते हैं।"
+          : "Hello! What would you like to do today? You can find phones, compare them, change how they're shown, or see your orders.",
+      );
+      return ok("help menu");
+    },
+  });
+
+  registry.register({
+    name: "navigate",
+    description: "Go to an existing surface: results, comparison, checkout (active draft) or home. Never changes data.",
+    input: z.object({ to: z.enum(["results", "comparison", "checkout", "home", "back"]) }),
+    permission: "read",
+    requiresConfirmation: false,
+    exposedToUi: true,
+    handler(ctx, input) {
+      const s = ctx.state;
+      const hi = isHi(ctx.locale);
+      let to = input.to;
+      if (to === "back") {
+        const prev = s.previousView;
+        to = prev === "comparison" ? "comparison" : prev === "checkout" ? "checkout" : prev === "welcome" ? "home" : "results";
+      }
+      if (to === "checkout") {
+        if (s.draft && s.pendingConfirmation) {
+          s.view = "checkout";
+          ctx.speech.push(hi ? "ये रहा आपका order summary।" : "Here is your order summary.");
+          return ok("checkout");
+        }
+        if (s.lastOrder) {
+          leave(s, "orders");
+          ctx.speech.push(hi ? "अभी कोई draft नहीं है, ये आपके पिछले demo orders हैं।" : "No draft right now; here are your previous demo orders.");
+          return ok("orders (no draft)");
+        }
+        setNotice(ctx, hi ? "अभी कोई order नहीं है। पहले कोई फ़ोन select कीजिए।" : "There is no order yet. Select a phone first.");
+        ctx.speech.push(s.notice!.question);
+        return { status: "skipped", summary: "no draft" };
+      }
+      if (to === "comparison") {
+        if (s.comparisonIds.length >= 2) {
+          s.view = "comparison";
+          ctx.speech.push(hi ? "ये रहा comparison।" : "Here is the comparison.");
+          return ok("comparison");
+        }
+        setNotice(ctx, hi ? "अभी कोई comparison नहीं है। जैसे \"पहले और दूसरे का comparison\" बोलिए।" : 'No comparison yet. Say "compare the first and second".');
+        ctx.speech.push(s.notice!.question);
+        return { status: "skipped", summary: "no comparison" };
+      }
+      if (to === "home" || s.visibleProductIds.length === 0) {
+        s.view = "welcome";
+        ctx.speech.push(hi ? "बताइए, आज क्या करना है?" : "What would you like to do?");
+        return ok("home");
       }
       s.view = "results";
       ctx.speech.push(hi ? `ये रही आपकी list, ${s.visibleProductIds.length} फ़ोन।` : `Back to your ${s.visibleProductIds.length} results.`);

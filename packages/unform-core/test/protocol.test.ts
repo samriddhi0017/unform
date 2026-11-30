@@ -26,7 +26,7 @@ describe("component schema v1", () => {
   });
 
   it("lists every discriminant in COMPONENT_TYPES", () => {
-    expect(COMPONENT_TYPES).toHaveLength(8);
+    expect(COMPONENT_TYPES).toHaveLength(12);
   });
 
   it("validates a full turn response", () => {

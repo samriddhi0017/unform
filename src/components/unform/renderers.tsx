@@ -12,6 +12,7 @@ import { AlertTriangle, BookOpen, Lightbulb, MessageCircleQuestion, Sparkles } f
 import { ProductGrid, ProductTile } from "./product-results";
 import { ComparisonTable } from "./comparison";
 import { OrderSummary, Receipt } from "./checkout";
+import { ActionMenu, OrderHistory, PreferenceSummary, ProductDetail } from "./surfaces";
 import { spring } from "./metrics";
 import { Card } from "./ui";
 
@@ -124,6 +125,10 @@ export function SafeFallback({ type, error }: UnformFallbackProps) {
 }
 
 export const unformComponents: UnformComponentMap = {
+  product_detail: ProductDetail,
+  order_history: OrderHistory,
+  preference_summary: PreferenceSummary,
+  action_menu: ActionMenu,
   product_grid: ProductGrid,
   product_card: ProductCard,
   comparison_table: ComparisonTable,

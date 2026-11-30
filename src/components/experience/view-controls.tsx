@@ -48,7 +48,9 @@ export function ViewControls({ components, onSay }: { components: UiComponent[];
   const reduce = useReducedMotion();
   const grid = components.find((c) => c.type === "product_grid");
   const cmp = components.find((c) => c.type === "comparison_table");
-  if (!grid && !cmp) return null;
+  const detail = components.some((c) => c.type === "product_detail");
+  const orders = components.some((c) => c.type === "order_history");
+  if (!grid && !cmp && !detail && !orders) return null;
 
   const chips: string[] = [];
   if (grid) {
@@ -57,6 +59,12 @@ export function ViewControls({ components, onSay }: { components: UiComponent[];
     if (p.density !== "simple") chips.push("simple karke dikhao");
     if (p.layout !== "list") chips.push("list mein dikhao");
     if (p.layout !== "grid" || p.density !== "comfortable") chips.push("cards mein dikhao, full details");
+    if (grid.props.products.length > 0) chips.push("pehle wale ki details dikhao");
+    chips.push("mera order dikhao");
+  } else if (detail) {
+    chips.push("yeh wala select karo", "wapas results dikhao");
+  } else if (orders) {
+    chips.push("naya phone dhundho", "wapas jao");
   } else if (cmp) {
     const p = cmp.props.presentation;
     chips.push(p.layout === "bars" ? "poori table mein dikhao" : "bars mein dikhao");

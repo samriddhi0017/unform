@@ -174,7 +174,7 @@ export async function snapshotFor(rt: Runtime, sessionId: string, resumed: boole
     capabilities: rt.capabilities,
     speechText: rec.revision === 0 ? greeting(rec.state.locale) : rec.state.lastSpeechText,
     locale: rec.state.locale,
-    ui: composeUi(rec.state, byId),
+    ui: composeUi(rec.state, byId, rec.state.locale, { orders: rec.state.view === "orders" ? await rt.repo.listOrders(rec.id) : undefined }),
     stateSummary: summarize(rec.state),
     pendingConfirmation: rec.state.pendingConfirmation,
     recentTurns: rec.state.recentTurns,

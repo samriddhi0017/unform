@@ -324,7 +324,167 @@ function ErrorNotice({ component, onAction }: UnformComponentProps<"error">) {
   );
 }
 
+function ProductDetail({ component, onAction }: UnformComponentProps<"product_detail">) {
+  const { product, specs, summary, note } = component.props;
+  const name = `${product.brand} ${product.model}`;
+  const lead = specs.filter((s) => s.emphasised);
+  return (
+    <section
+      className="unform-component unform-product-detail"
+      aria-labelledby={`${component.id}-title`}
+      data-component-id={component.id}
+      data-product-id={product.id}
+    >
+      <h2 id={`${component.id}-title`} className="unform-title">
+        {name}
+      </h2>
+      <p className="unform-product__price">{formatInr(product.priceInr)}</p>
+      {lead.length > 0 ? (
+        <ul className="unform-detail__highlights" aria-label="Key specs">
+          {lead.map((s) => (
+            <li key={s.key}>
+              <span className="unform-detail__label">{s.label}</span> <strong>{s.value}</strong>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="unform-body">{summary}</p>
+      <dl className="unform-specs">
+        {specs.map((s) => (
+          <div key={s.key} className={s.emphasised ? "unform-spec unform-spec--emphasised" : "unform-spec"}>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {note ? <p className="unform-note">{note}</p> : null}
+      <p className="unform-demo-label">Demo data</p>
+      <ActionButtons actions={component.actions} onAction={onAction} label={`Actions for ${name}`} />
+    </section>
+  );
+}
+
+function OrderHistory({ component, onAction }: UnformComponentProps<"order_history">) {
+  const { title, orders, emptyText, note } = component.props;
+  return (
+    <section className="unform-component unform-order-history" aria-labelledby={`${component.id}-title`} data-component-id={component.id}>
+      <h2 id={`${component.id}-title`} className="unform-title">
+        {title}
+      </h2>
+      {orders.length > 0 ? (
+        <ol className="unform-order-list">
+          {orders.map((o) => (
+            <li key={o.orderId}>
+              <article className="unform-order" aria-label={`Order ${o.reference}`}>
+                <h3 className="unform-order__reference">{o.reference}</h3>
+                <p className="unform-meta">
+                  Status: simulated. Created <time dateTime={o.createdAt}>{o.createdAt}</time>
+                </p>
+                <ul className="unform-order__lines">
+                  {o.lines.map((l) => (
+                    <li key={l.productId}>
+                      {l.brand} {l.model} × {l.quantity}: {formatInr(l.lineTotalInr)}
+                    </li>
+                  ))}
+                </ul>
+                <p className="unform-order__total">
+                  Total: <strong>{formatInr(o.totalInr)}</strong>
+                </p>
+              </article>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="unform-empty">{emptyText}</p>
+      )}
+      <p className="unform-note">{note}</p>
+      <ActionButtons actions={component.actions} onAction={onAction} />
+    </section>
+  );
+}
+
+function PreferenceSummary({ component, onAction }: UnformComponentProps<"preference_summary">) {
+  const { busy } = useUnform();
+  const { title, items, emptyText } = component.props;
+  return (
+    <section className="unform-component unform-preferences" aria-labelledby={`${component.id}-title`} data-component-id={component.id}>
+      <h2 id={`${component.id}-title`} className="unform-title">
+        {title}
+      </h2>
+      {items.length > 0 ? (
+        <ul className="unform-preference-list">
+          {items.map((it) => (
+            <li key={it.key} className="unform-preference">
+              <span className="unform-preference__label">{it.label}:</span> <strong className="unform-preference__value">{it.value}</strong>
+              {it.removeAction ? (
+                <>
+                  {" "}
+                  <button
+                    type="button"
+                    className={`unform-action unform-action--${it.removeAction.style}`}
+                    data-action={it.removeAction.action}
+                    aria-label={`${it.removeAction.label}: ${it.label}`}
+                    disabled={busy}
+                    onClick={() => onAction(it.removeAction!)}
+                  >
+                    {it.removeAction.label}
+                  </button>
+                </>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="unform-empty">{emptyText}</p>
+      )}
+      <ActionButtons actions={component.actions} onAction={onAction} />
+    </section>
+  );
+}
+
+function ActionMenu({ component, onAction }: UnformComponentProps<"action_menu">) {
+  const { sendTurn, busy } = useUnform();
+  const { title, subtitle, groups } = component.props;
+  return (
+    <section className="unform-component unform-action-menu" aria-labelledby={`${component.id}-title`} data-component-id={component.id}>
+      <h2 id={`${component.id}-title`} className="unform-title">
+        {title}
+      </h2>
+      {subtitle ? <p className="unform-subtitle">{subtitle}</p> : null}
+      {groups.map((g, gi) => (
+        <div key={gi} className="unform-menu-group" role="group" aria-labelledby={`${component.id}-group-${gi}`}>
+          <h3 id={`${component.id}-group-${gi}`} className="unform-menu-group__title">
+            {g.title}
+          </h3>
+          <ul className="unform-menu-items">
+            {g.items.map((it, ii) => (
+              <li key={ii}>
+                <button
+                  type="button"
+                  className="unform-menu-item"
+                  data-utterance={it.utterance}
+                  disabled={busy}
+                  onClick={() => void sendTurn(it.utterance)}
+                >
+                  <span className="unform-menu-item__label">{it.label}</span>
+                  {it.description ? <span className="unform-menu-item__description"> {it.description}</span> : null}
+                  <span className="unform-menu-item__utterance"> “{it.utterance}”</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <ActionButtons actions={component.actions} onAction={onAction} />
+    </section>
+  );
+}
+
 export const defaultRenderers: Required<UnformComponentMap> = {
+  product_detail: ProductDetail,
+  order_history: OrderHistory,
+  preference_summary: PreferenceSummary,
+  action_menu: ActionMenu,
   product_grid: ProductGrid,
   product_card: ProductCard,
   comparison_table: ComparisonTable,

@@ -39,6 +39,8 @@ function state(overrides: Partial<SessionState> = {}): SessionState {
     visibleProductIds: [],
     comparisonIds: [],
     selectedProductId: null,
+    detailProductId: null,
+    previousView: null,
     draft: null,
     pendingConfirmation: null,
     pendingQuestion: null,

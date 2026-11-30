@@ -30,6 +30,7 @@ const DEVANAGARI_LEXICON: Record<string, string> = {
   सिलेक्ट: "select", सेलेक्ट: "select", चुनो: "chuno", चुनिए: "chuno", चुन: "chun", लेना: "lena", लूंगा: "lunga", लूँगा: "lunga", लूंगी: "lunga", खरीदना: "kharidna", खरीदो: "kharido", ऑर्डर: "order", आर्डर: "order",
   एक: "ek", तीन: "teen", चार: "chaar", पांच: "paanch", पाँच: "paanch", छह: "chhe", छः: "chhe", सात: "saat", आठ: "aath", नौ: "nau", दस: "das",
   पंद्रह: "pandrah", बीस: "bees", पच्चीस: "pachees", तीस: "tees", पैंतीस: "paintees", चालीस: "chalees", पचास: "pachaas",
+  डिटेल्स: "details", डिटेल: "details", जानकारी: "jaankari", वापस: "wapas", मदद: "madad", नमस्ते: "namaste", याद: "yaad", बोला: "bola", कहा: "kaha", पेज: "page", खोलो: "kholo", खोलिए: "kholo", आर्डर्स: "orders", ऑर्डर्स: "orders", पिछला: "pichla", सकते: "sakte",
   हाँ: "haan", हां: "haan", हाँजी: "haan", जी: "ji", कन्फर्म: "confirm", पक्का: "pakka", ओके: "ok", कैंसल: "cancel", रद्द: "cancel", रहने: "rehne", दे: "de",
   और: "aur", लेकिन: "lekin", पर: "par", मगर: "lekin", भी: "bhi", के: "ke", का: "ka", की: "ki", को: "ko", से: "se", में: "mein", सिर्फ: "sirf", केवल: "sirf", ही: "hi",
   कम: "kam", ज्यादा: "zyada", ज़्यादा: "zyada", ऊपर: "upar", नीचे: "neeche", अंदर: "andar", बीच: "beech", सस्ता: "sasta", सस्ते: "saste", सबसे: "sabse", बेहतर: "behtar",

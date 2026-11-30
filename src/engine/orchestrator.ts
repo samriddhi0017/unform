@@ -100,6 +100,19 @@ export function planIntent(intent: Intent, state: SessionState, catalog: Product
       return { calls: [{ action: "update_quantity", input: { quantity: intent.quantity } }] };
     case "set_presentation":
       return { calls: [{ action: "set_presentation", input: stripUndefined({ layout: intent.layout, density: intent.density, comparisonLayout: intent.comparisonLayout }) }] };
+    case "show_product": {
+      const r = intent.ref.kind === "ordinal" && state.view === "detail" && state.detailProductId && intent.ref.index === 0 ? { id: state.detailProductId } : resolveRef(intent.ref, state, catalog);
+      if ("error" in r) return { calls: [], notice: { question: refError(r.error, locale), suggestions: [] } };
+      return { calls: [{ action: "show_product", input: { productId: r.id } }] };
+    }
+    case "show_orders":
+      return { calls: [{ action: "show_orders", input: {} }] };
+    case "show_preferences":
+      return { calls: [{ action: "show_preferences", input: {} }] };
+    case "help":
+      return { calls: [{ action: "show_help", input: {} }] };
+    case "navigate":
+      return { calls: [{ action: "navigate", input: { to: intent.to } }] };
     case "prepare_checkout":
       if (state.selectedProductId) return { calls: [{ action: "select_product", input: { productId: state.selectedProductId } }] };
       return { calls: [], notice: { question: hi ? "कौन सा फ़ोन लेना है? जैसे \"पहला वाला select करो\"।" : "Which phone would you like? For example, \"select the first one\".", suggestions: [] } };
@@ -243,6 +256,10 @@ export async function executeTurn(deps: EngineDeps, input: ExecuteInput): Promis
     modelAnswer,
   };
 
+  if (plan.calls.some((c) => c.action === "show_orders" || c.action === "navigate")) {
+    ctx.orders = await repo.listOrders(session.id);
+  }
+
   const trace: TraceEntry[] = [];
   for (const call of plan.calls) {
     const t0 = performance.now();
@@ -278,7 +295,8 @@ export async function executeTurn(deps: EngineDeps, input: ExecuteInput): Promis
     },
   ].slice(-12);
 
-  const ui = composeUi(state, byId, locale);
+  const orders = state.view === "orders" ? [...(ctx.orders ?? (await repo.listOrders(session.id))), ...(ctx.order ? [ctx.order] : [])] : undefined;
+  const ui = composeUi(state, byId, locale, { orders });
   const revision = input.expectedRevision + 1;
   const response: TurnResponse = {
     sessionId: session.id,

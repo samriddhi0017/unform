@@ -235,7 +235,80 @@ export const ErrorComponentSchema = z.object({
   }),
 });
 
+/** Full single-item page ("pehle wale ki details dikhao"). Generic spec rows, not phone-specific. */
+export const ProductDetailSchema = z.object({
+  ...base,
+  type: z.literal("product_detail"),
+  props: z.object({
+    product: ProductViewSchema,
+    /** Ordered spec rows; emphasised keys first. */
+    specs: z.array(z.object({ key: z.string(), label: z.string(), value: z.string(), emphasised: z.boolean().default(false) })),
+    summary: z.string().max(400),
+    note: z.string().optional(),
+  }),
+});
+
+/** The user's own past (simulated) orders, read from the session's order store. */
+export const OrderHistorySchema = z.object({
+  ...base,
+  type: z.literal("order_history"),
+  props: z.object({
+    title: z.string(),
+    orders: z.array(
+      z.object({
+        orderId: z.string(),
+        reference: z.string(),
+        lines: z.array(ReceiptLineSchema).min(1),
+        totalInr: z.number().int().nonnegative(),
+        status: z.literal("simulated"),
+        createdAt: z.string(),
+      }),
+    ),
+    emptyText: z.string(),
+    note: z.string(),
+  }),
+});
+
+/** What the engine currently remembers about the user's request (session memory made visible). */
+export const PreferenceSummarySchema = z.object({
+  ...base,
+  type: z.literal("preference_summary"),
+  props: z.object({
+    title: z.string(),
+    items: z.array(
+      z.object({
+        key: z.string(),
+        label: z.string(),
+        value: z.string(),
+        /** Optional action that removes/changes this preference. */
+        removeAction: ActionDescriptorSchema.optional(),
+      }),
+    ),
+    emptyText: z.string(),
+  }),
+});
+
+/** A menu of things the user can do next, each runnable by voice or tap. Domain-agnostic. */
+export const ActionMenuSchema = z.object({
+  ...base,
+  type: z.literal("action_menu"),
+  props: z.object({
+    title: z.string(),
+    subtitle: z.string().optional(),
+    groups: z.array(
+      z.object({
+        title: z.string(),
+        items: z.array(z.object({ label: z.string(), utterance: z.string(), description: z.string().optional() })).max(8),
+      }),
+    ),
+  }),
+});
+
 export const UiComponentSchema = z.discriminatedUnion("type", [
+  ProductDetailSchema,
+  OrderHistorySchema,
+  PreferenceSummarySchema,
+  ActionMenuSchema,
   ProductGridSchema,
   ProductCardSchema,
   ComparisonTableSchema,
@@ -250,6 +323,10 @@ export type UiComponentType = UiComponent["type"];
 export type UiComponentOf<T extends UiComponentType> = Extract<UiComponent, { type: T }>;
 
 export const COMPONENT_TYPES = [
+  "product_detail",
+  "order_history",
+  "preference_summary",
+  "action_menu",
   "product_grid",
   "product_card",
   "comparison_table",
@@ -327,7 +404,7 @@ export const PendingConfirmationSchema = z.object({
 export type PendingConfirmation = z.infer<typeof PendingConfirmationSchema>;
 
 export const StateSummarySchema = z.object({
-  view: z.enum(["welcome", "results", "comparison", "checkout", "receipt", "empty"]),
+  view: z.enum(["welcome", "results", "comparison", "checkout", "receipt", "empty", "detail", "orders", "preferences", "help", "answer"]),
   filters: z.object({
     maxPriceInr: z.number().int().nullable(),
     minPriceInr: z.number().int().nullable(),

@@ -6,7 +6,9 @@ Team SamSeung · Scaler × Wispr Flow, Round 2 · Theme: *Everyday access for al
 
 **Live demo:** https://unform-iota.vercel.app (Connected: Gemini + Supabase + Sarvam Bulbul) · `/experience` · `/store` · `/developer`
 
-Unform's first demo covers smartphone discovery, comparison and a **simulated** checkout for Indian users who speak Hindi, English or Hinglish. Users dictate with [Wispr Flow](https://wisprflow.ai/india) into a normal text input. Unform maps the words to a typed intent and runs only registered server actions. It then returns versioned JSON components (product grid, comparison table, order summary, receipt) that a React renderer draws, and speaks a short reply with Sarvam Bulbul.
+For decades people have had to learn how to use software. Unform makes software adapt to the person instead. It is reusable, domain-independent infrastructure: an app registers its own typed actions and data, and Unform turns what a user says into the right *kind* of screen for that request. That can be a ranked list, a single best pick, a large-type simple view, a comparison, a detail page, the user's order history, a summary of what it remembers, a menu of what they can do, an explanation or a confirmation step. Commerce, education, healthcare, travel and public services all work the same way: one engine and one contract, with many renderers.
+
+Smartphone shopping is the **first demonstration**, not the product. Unform's first demo covers smartphone discovery, comparison and a **simulated** checkout for Indian users who speak Hindi, English or Hinglish. Users dictate with [Wispr Flow](https://wisprflow.ai/india) into a normal text input. Unform maps the words to a typed intent and runs only registered server actions. It then returns versioned JSON components (product grid, comparison table, order summary, receipt) that a React renderer draws, and speaks a short reply with Sarvam Bulbul.
 
 It is not a general shopping chatbot or a browser agent. Developers are the eventual customers: they register their own actions and render Unform's components inside their apps.
 

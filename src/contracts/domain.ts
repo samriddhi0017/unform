@@ -69,6 +69,16 @@ export const IntentSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("select"), ref: ProductRefSchema }),
   z.object({ type: z.literal("update_quantity"), quantity: z.number().int().min(1).max(20) }),
   z.object({ type: z.literal("prepare_checkout") }),
+  /** Open one item's full detail page. */
+  z.object({ type: z.literal("show_product"), ref: ProductRefSchema }),
+  /** "Mera order dikhao", "open my orders", "pichla order kya tha". */
+  z.object({ type: z.literal("show_orders") }),
+  /** "Maine kya bola tha", "mera budget kya hai", "my filters". */
+  z.object({ type: z.literal("show_preferences") }),
+  /** "Kya kar sakte ho", "help", greetings: show what is possible. */
+  z.object({ type: z.literal("help") }),
+  /** "Wapas jao", "results dikhao", "checkout kholo". */
+  z.object({ type: z.literal("navigate"), to: z.enum(["results", "comparison", "checkout", "home"]) }),
   /** Change only how things are shown ("simple karke dikhao", "list mein", "sirf best wala"). */
   z.object({
     type: z.literal("set_presentation"),
@@ -156,7 +166,7 @@ export const LastOrderSchema = z.object({
   createdAt: z.string(),
 });
 
-export const ViewSchema = z.enum(["welcome", "results", "comparison", "checkout", "receipt", "empty"]);
+export const ViewSchema = z.enum(["welcome", "results", "comparison", "checkout", "receipt", "empty", "detail", "orders", "preferences", "help", "answer"]);
 export type View = z.infer<typeof ViewSchema>;
 
 export const SessionStateSchema = z.object({
@@ -168,6 +178,10 @@ export const SessionStateSchema = z.object({
   visibleProductIds: z.array(z.string()),
   comparisonIds: z.array(z.string()),
   selectedProductId: z.string().nullable(),
+  /** Product shown on the detail page (view "detail"). */
+  detailProductId: z.string().nullable().default(null),
+  /** View to return to from orders/preferences/help/detail/answer. */
+  previousView: ViewSchema.nullable().default(null),
   draft: DraftSchema.nullable(),
   pendingConfirmation: PendingConfirmationSchema.nullable(),
   pendingQuestion: PendingQuestionSchema.nullable(),

@@ -25,7 +25,7 @@ function sourceBadge(t: TurnResponse) {
   return { label: i.fallbackReason ? "Rule parser (Gemini fallback)" : "Deterministic rule parser", tone: "ink" as const };
 }
 
-type Shape = "spotlight" | "grid" | "list" | "bars" | "table" | "card" | "receipt" | "note";
+type Shape = "spotlight" | "grid" | "list" | "bars" | "table" | "card" | "receipt" | "detail" | "menu" | "note";
 
 function shapeOf(c: UiComponent): Shape {
   switch (c.type) {
@@ -35,6 +35,13 @@ function shapeOf(c: UiComponent): Shape {
       return c.props.presentation.layout;
     case "receipt":
       return "receipt";
+    case "product_detail":
+      return "detail";
+    case "action_menu":
+      return "menu";
+    case "order_history":
+    case "preference_summary":
+      return "list";
     case "order_summary":
     case "product_card":
       return "card";
@@ -68,6 +75,14 @@ function describe(c: UiComponent): { title: string; facts: string[] } {
       return { title: c.props.product.model, facts: [] };
     case "error":
       return { title: c.props.code, facts: [] };
+    case "product_detail":
+      return { title: `${c.props.product.brand} ${c.props.product.model}`, facts: [`${c.props.specs.length} specs`, `${c.props.specs.filter((s) => s.emphasised).length} emphasised`] };
+    case "order_history":
+      return { title: `${c.props.orders.length} order${c.props.orders.length === 1 ? "" : "s"}`, facts: ["simulated"] };
+    case "preference_summary":
+      return { title: `${c.props.items.length} remembered`, facts: [`${c.props.items.filter((i) => i.removeAction).length} removable`] };
+    case "action_menu":
+      return { title: c.props.title, facts: [`${c.props.groups.length} groups`, `${c.props.groups.reduce((s, g) => s + g.items.length, 0)} options`] };
   }
 }
 
@@ -94,6 +109,18 @@ function Wireframe({ shape }: { shape: Shape }) {
         return [
           { id: "a", className: "col-span-6 row-span-2 bg-ink/70" },
           { id: "b", className: "col-span-6 h-1.5 bg-ink/15" },
+        ];
+      case "detail":
+        return [
+          { id: "a", className: "col-span-3 row-span-3 bg-brand/60" },
+          { id: "b", className: "col-span-3 h-1.5 bg-ink/40" },
+          { id: "c", className: "col-span-3 h-1.5 bg-ink/15" },
+          { id: "d", className: "col-span-3 h-1.5 bg-ink/15" },
+        ];
+      case "menu":
+        return [
+          { id: "a", className: "col-span-6 h-2 bg-ink/70" },
+          ...["b", "c", "d", "e"].map((id, i) => ({ id, className: clsx("col-span-3 h-1.5", i < 2 ? "bg-brand/50" : "bg-ink/15") })),
         ];
       case "card":
         return [

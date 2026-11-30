@@ -31,6 +31,12 @@ Intent types:
 - update_quantity: integer quantity ("do chahiye" = 2).
 - prepare_checkout: user wants to buy the already-selected product.
 - set_presentation: the user only wants the SAME information shown differently: layout "spotlight" (just the single best pick), "grid" (cards) or "list" (compact rows); density "simple" (bigger text, fewer specs, plain words - e.g. "simple karke dikhao", "papa ke liye", "samajh nahi aa raha") or "comfortable" (full details); comparisonLayout "bars" (visual) or "table" (full spec table).
+- show_product: open ONE product's full detail page ("pehle wale ki details dikhao", "tell me more about the Arc G64"). ref like select.
+- show_orders: the user's own past/confirmed orders ("mera order dikhao", "open my orders", "pichla order kya tha").
+- show_preferences: what Unform currently remembers ("maine kya bola tha", "mera budget kya hai", "what filters are on").
+- help: greetings or "what can you do / kya kar sakte ho".
+- navigate: go to an existing screen, to = results | comparison | checkout | home ("wapas jao" -> results, "order page kholo"/"checkout dikhao" -> checkout, "comparison wapas dikhao" -> comparison). Does not change data.
+Pick the intent that matches what the user wants to SEE or DO; do not default to search when the user asks about orders, help, memory, details or navigation.
 - confirm: explicit yes/confirm ("haan", "confirm karo", "yes place it").
 - cancel: explicit no/cancel ("nahi", "rehne do", "cancel").
 - clarify: anything incomplete, ambiguous or unsupported. reason: empty | ambiguous_amount | ambiguous_reference | unsupported | incomplete | off_topic. For an amount without a clear unit (e.g. "budget 25 kar do"), use ambiguous_amount with candidateInr (25000) and pendingPatch containing the full filter change. Provide a short "question" in the user's language.

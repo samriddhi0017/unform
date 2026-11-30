@@ -268,6 +268,54 @@ export function parseIntent(transcript: string, ctx: ParseContext): IntentEnvelo
   const text = n.text;
   const hasDraft = !!state.draft;
 
+  const pureConfirmish = hasAny(t, ["confirm", "haan", "yes", "cancel", "nahi"]);
+
+  // 0a) Help / greeting / "what can you do".
+  if (
+    hasPhrase(text, ["kya kar sakte ho", "kya kya kar sakte", "kya kar sakta", "what can you do", "what can i do", "what can i say", "kya bol sakta", "kya bol sakti", "help me", "madad karo", "kaise use", "how do i use", "how does this work", "options batao"]) ||
+    (t.length <= 3 && hasAny(t, ["help", "madad", "namaste", "hello", "hi", "hey", "menu", "namaskar"]))
+  ) {
+    return env({ type: "help" });
+  }
+
+  // 0b) Order history ("mera order dikhao", "open my orders", "pichla order").
+  if (
+    !pureConfirmish &&
+    (hasPhrase(text, ["mera order", "mere order", "mere orders", "my order", "my orders", "orders dikhao", "order history", "pichla order", "pichle order", "past order", "previous order", "order kahan", "order status", "orders kholo", "show orders", "open orders"]) ||
+      (hasAny(t, ["orders"]) && hasAny(t, ["dikhao", "show", "open", "kholo", "dekhna", "batao"])))
+  ) {
+    return env({ type: "show_orders" });
+  }
+
+  // 0c) Navigation to an existing surface.
+  const openWord = hasAny(t, ["kholo", "open", "dikhao", "show", "jao", "chalo", "le", "go", "take"]);
+  if (!pureConfirmish && openWord && (hasPhrase(text, ["order page", "order summary", "checkout page"]) || hasAny(t, ["checkout", "cart"]))) {
+    if (state.draft || state.lastOrder || hasAny(t, ["page", "cart", "summary"])) return env({ type: "navigate", to: "checkout" });
+  }
+  if (hasPhrase(text, ["wapas jao", "wapas chalo", "go back", "peeche jao", "back jao", "pichle page", "wapas results", "results pe wapas", "results par wapas", "back to results", "results dikhao", "list wapas"]) || (t.length <= 3 && hasAny(t, ["wapas", "back"]))) {
+    return env({ type: "navigate", to: hasAny(t, ["results", "list"]) ? "results" : "results" });
+  }
+  if (hasPhrase(text, ["comparison wapas", "comparison kholo", "comparison pe wapas", "back to comparison", "comparison dobara"])) return env({ type: "navigate", to: "comparison" });
+  if (hasPhrase(text, ["home page", "home pe", "go home", "shuruat pe"])) return env({ type: "navigate", to: "home" });
+
+  // 0d) What the engine remembers.
+  if (hasPhrase(text, ["maine kya bola", "maine kya kaha", "maine kya kya", "mera budget kya", "my budget", "my filters", "mere filters", "kya yaad hai", "what do you remember", "what did i ask", "what did i say", "meri requirements", "meri shartein", "kya filters", "what filters", "summary of my", "meri preferences", "my preferences"])) {
+    return env({ type: "show_preferences" });
+  }
+
+  // 0e) One item's detail page ("pehle wale ki details", "tell me more about the second").
+  const detailWord = hasAny(t, ["details", "detail", "specs", "specification", "specifications", "jaankari", "info"]) || hasPhrase(text, ["aur batao", "more about", "tell me more", "poora batao", "zyada batao", "full info"]);
+  if (detailWord && !hasAny(t, ["compare", "comparison", "vs"]) && !hasPhrase(text, ["full details", "poori details", "puri details", "sab details", "detail mein"])) {
+    const ords = findOrdinals(n);
+    const models = findModelMentions(n, catalog);
+    if (models.length === 1) return env({ type: "show_product", ref: { kind: "id", productId: models[0] } });
+    if (ords.length === 1) return env({ type: "show_product", ref: { kind: "ordinal", index: ords[0] } });
+    if (hasAny(t, ["yeh", "ye", "is", "this", "iski", "iska", "isko", "issi"])) {
+      const id = state.detailProductId ?? state.selectedProductId;
+      if (id) return env({ type: "show_product", ref: { kind: "id", productId: id } });
+    }
+  }
+
   // 1) Explanations / contextual questions (never mutate filters).
   const explainish = hasPhrase(text, EXPLAIN_PHRASES) || (t.includes("kya") && t.length <= 6) || /\?\s*$/.test(n.original) && hasAny(t, ["kya", "what", "why", "kyun", "how", "kaise"]);
   if (explainish && !hasAny(t, ["select", "chuno", "compare", "comparison"])) {
@@ -319,6 +367,7 @@ export function parseIntent(transcript: string, ctx: ParseContext): IntentEnvelo
     return env({ type: "select", ref });
   }
   if (selectVerb && hasAny(t, ["yeh", "ye", "this", "isko", "ise", "issi"]) && !hasAny(t, ["phones"])) {
+    if (state.view === "detail" && state.detailProductId) return env({ type: "select", ref: { kind: "id", productId: state.detailProductId } });
     if (state.comparisonIds.length === 0 && state.selectedProductId) return env({ type: "select", ref: { kind: "id", productId: state.selectedProductId } });
     return env({ type: "clarify", reason: "ambiguous_reference", question: locale === "hi-IN" ? "कौन सा फ़ोन? जैसे \"पहला वाला\" या मॉडल का नाम बोलिए।" : "Which phone? Say \"the first one\" or the model name." });
   }
