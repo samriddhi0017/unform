@@ -82,9 +82,14 @@ export async function inferIntentWithGemini(opts: {
   let useThinking = true;
   let useSchema = true;
   const thinkingConfig = /^gemini-2\./.test(opts.model) ? { thinkingBudget: 0 } : { thinkingLevel: ThinkingLevel.MINIMAL };
+  // Hard budget for the whole turn (all attempts), so a slow model falls back
+  // to the rule parser well inside the client's 20 s timeout.
+  const deadline = Date.now() + (opts.timeoutMs ?? 10000);
   const call = async (contents: string): Promise<string> => {
+    const remaining = deadline - Date.now();
+    if (remaining < 1500) throw new ProviderError("Gemini time budget exhausted", "timeout");
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 9000);
+    const timer = setTimeout(() => controller.abort(), remaining);
     try {
       const res = await ai.models.generateContent({
         model: opts.model,
