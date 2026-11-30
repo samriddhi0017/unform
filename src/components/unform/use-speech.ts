@@ -13,14 +13,13 @@ export function useSpeech(opts: { serverTts: boolean }) {
   const [muted, setMuted] = useState(false);
   const [deviceVoice, setDeviceVoice] = useState(false);
   const [status, setStatus] = useState<SpeechStatus>("idle");
-  const [engine, setEngine] = useState<VoiceEngine>(opts.serverTts ? "sarvam" : "none");
+  const [usedEngine, setEngine] = useState<VoiceEngine | null>(null);
+  const engine: VoiceEngine = usedEngine ?? (opts.serverTts ? "sarvam" : deviceVoice ? "device" : "none");
   const [detail, setDetail] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const urlRef = useRef<string | null>(null);
   const lastRef = useRef<{ text: string; locale: "hi-IN" | "en-IN" } | null>(null);
   const reqRef = useRef(0);
-
-  useEffect(() => setEngine(opts.serverTts ? "sarvam" : deviceVoice ? "device" : "none"), [opts.serverTts, deviceVoice]);
 
   const stop = useCallback(() => {
     reqRef.current++;
@@ -72,10 +71,10 @@ export function useSpeech(opts: { serverTts: boolean }) {
           if (my !== reqRef.current) return;
           if (urlRef.current) URL.revokeObjectURL(urlRef.current);
           urlRef.current = URL.createObjectURL(blob);
-          const audio = audioRef.current ?? new Audio();
-          audioRef.current = audio;
-          audio.src = urlRef.current;
+          audioRef.current?.pause();
+          const audio = new Audio(urlRef.current);
           audio.onended = () => setStatus("idle");
+          audioRef.current = audio;
           setEngine("sarvam");
           setDetail(null);
           try {

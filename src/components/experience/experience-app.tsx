@@ -77,8 +77,8 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
   const caps = snapshot?.capabilities;
   const speech = useSpeech({ serverTts: caps?.tts === "sarvam" });
   const [text, setText] = useState("");
-  const [started, setStarted] = useState(false);
-  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [startedLocal, setStarted] = useState(false);
+  const [localHistory, setHistory] = useState<HistoryItem[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [lastSent, setLastSent] = useState<string | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -86,12 +86,13 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
   const locale = lastTurn?.locale ?? snapshot?.locale ?? "hi-IN";
   const hi = locale === "hi-IN";
 
-  // Restore history and skip the start screen when resuming an existing session.
-  useEffect(() => {
-    if (!snapshot) return;
-    setHistory(snapshot.recentTurns.map((t) => ({ id: t.turnId, you: t.transcript, unform: t.speechText, source: t.source, at: t.at })));
-    if (snapshot.resumed && snapshot.revision > 0) setStarted(true);
-  }, [snapshot]);
+  // Resumed sessions skip the start screen and restore server-side history.
+  const started = startedLocal || (!!snapshot?.resumed && snapshot.revision > 0);
+  const history = useMemo(() => {
+    const restored: HistoryItem[] = (snapshot?.recentTurns ?? []).map((t) => ({ id: t.turnId, you: t.transcript, unform: t.speechText, source: t.source, at: t.at }));
+    const seen = new Set(localHistory.map((h) => h.id));
+    return [...restored.filter((h) => !seen.has(h.id)), ...localHistory].slice(-30);
+  }, [snapshot, localHistory]);
 
   // Speak each new turn once.
   useEffect(() => {

@@ -187,7 +187,7 @@ function extractFilters(n: NormalizedText): FilterExtraction {
     };
     if (amounts.length >= 2 && hasAny(t, ["se", "to", "between", "beech", "-", "and"])) {
       // Range: "15 se 20 hazaar", "15000 to 20000"
-      let [a, b] = amounts;
+      const [a, b] = amounts;
       let lo = a.value;
       let hi = b.value;
       if (!a.certain && b.certain && b.value >= 1000 && a.value < 1000) lo = a.value * (b.value / Number(b.raw.split(" ")[0]));

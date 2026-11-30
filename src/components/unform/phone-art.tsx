@@ -2,19 +2,22 @@
  * Reusable illustrative phone silhouette (local SVG). Used for every
  * fictional demo product instead of product photography.
  */
+import { useId } from "react";
+
 export function PhoneArt({ accent, label, size = 72, variant = 0 }: { accent: string; label: string; size?: number; variant?: number }) {
   const h = size;
   const w = Math.round(size * 0.52);
   const cam = variant % 3;
+  const gid = `phone-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg width={w} height={h} viewBox="0 0 52 100" role="img" aria-label={`Illustration of ${label} (fictional demo phone)`} className="shrink-0">
       <defs>
-        <linearGradient id={`g-${label.replace(/\W/g, "")}`} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={accent} stopOpacity="0.95" />
           <stop offset="1" stopColor={accent} stopOpacity="0.7" />
         </linearGradient>
       </defs>
-      <rect x="1" y="1" width="50" height="98" rx="9" fill={`url(#g-${label.replace(/\W/g, "")})`} />
+      <rect x="1" y="1" width="50" height="98" rx="9" fill={`url(#${gid})`} />
       <rect x="1" y="1" width="50" height="98" rx="9" fill="none" stroke="#15141a" strokeOpacity="0.18" />
       {cam === 0 && (
         <>
