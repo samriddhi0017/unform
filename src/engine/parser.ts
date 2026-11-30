@@ -243,7 +243,8 @@ export function detectPresentation(n: NormalizedText): PresentationPref {
   const pres: PresentationPref = {};
   if (hasPhrase(t, ["sirf best", "sabse best ek", "best wala", "best ek", "ek hi batao", "ek batao", "just the best", "only the best", "top pick", "best one", "single best", "seedha batao", "best phone batao"])) pres.layout = "spotlight";
   else if (hasPhrase(t, ["list mein", "list me", "list view", "as a list", "compact", "chhota karke", "line se"])) pres.layout = "list";
-  else if (hasPhrase(t, ["cards mein", "card view", "grid", "as cards"])) pres.layout = "grid";
+  else if (hasPhrase(t, ["list ki tarah", "list jaisa", "list jaise", "list form"])) pres.layout = "list";
+  else if (hasPhrase(t, ["cards mein", "card view", "grid", "as cards", "cards ki tarah", "card ki tarah", "cards jaise", "card jaise", "cards style", "card style", "in cards", "normal view"]) || n.tokens.includes("cards")) pres.layout = "grid";
   if (
     hasPhrase(t, ["simple", "aasan", "asaan", "easy", "bade akshar", "bada text", "bade font", "large text", "bigger text", "kam details", "zyada details mat", "samajh nahi", "confusing", "papa ke liye", "mummy ke liye", "maa ke liye", "dadi ke liye", "dada ke liye", "nani ke liye", "for my parents", "for my mom", "for my dad", "for my father", "for my mother", "elderly", "parents ke liye"])
   )
@@ -301,6 +302,21 @@ export function parseIntent(transcript: string, ctx: ParseContext): IntentEnvelo
   // 0d) What the engine remembers.
   if (hasPhrase(text, ["maine kya bola", "maine kya kaha", "maine kya kya", "mera budget kya", "my budget", "my filters", "mere filters", "kya yaad hai", "what do you remember", "what did i ask", "what did i say", "meri requirements", "meri shartein", "kya filters", "what filters", "summary of my", "meri preferences", "my preferences"])) {
     return env({ type: "show_preferences" });
+  }
+
+  // 0d2) "Phone ki photo dikhao", "bada karke dikhao": see a phone big.
+  const photoWord = hasAny(t, ["photo", "photos", "picture", "pictures", "pic", "pics", "image", "images", "tasveer", "tasvir"]) || hasPhrase(text, ["bada karke", "badi karke", "bada dikhao", "badi dikhao", "zoom karo", "bigger picture", "show it big", "show big"]);
+  if (photoWord && hasAny(t, ["dikhao", "dikha", "show", "dekhna", "dekhni", "dekhao", "bada", "badi", "big", "bigger", "zoom", "karo"]) && !hasAny(t, ["camera", "achhi", "achha", "good", "khinchta", "kheenchta"]) && findAmounts(t).length === 0) {
+    const ords = findOrdinals(n);
+    const models = findModelMentions(n, catalog);
+    if (models.length === 1) return env({ type: "show_product", ref: { kind: "id", productId: models[0] } });
+    if (ords.length === 1) return env({ type: "show_product", ref: { kind: "ordinal", index: ords[0] } });
+    const id = state.view === "detail" ? state.detailProductId : state.selectedProductId;
+    if (id) return env({ type: "show_product", ref: { kind: "id", productId: id } });
+    if (state.view === "comparison" && state.comparisonIds.length >= 2) {
+      return env({ type: "clarify", reason: "ambiguous_reference", question: locale === "hi-IN" ? "किस फ़ोन की photo बड़ी दिखाऊँ? पहले वाले की या दूसरे वाले की?" : "Which phone should I show big: the first or the second?" });
+    }
+    if (state.visibleProductIds.length) return { intent: { type: "set_presentation", layout: "spotlight" }, locale };
   }
 
   // 0e) One item's detail page ("pehle wale ki details", "tell me more about the second").

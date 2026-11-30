@@ -225,6 +225,14 @@ export function createCommerceRegistry() {
         p.density = input.density;
         parts.push(input.density === "simple" ? (hi ? "आसान view, बड़े अक्षर" : "simple view with larger text") : hi ? "पूरी details के साथ" : "with full details");
       }
+      // Layouts describe the result list: asking for cards/spotlight/list while another
+      // surface (comparison, detail, menus) is open means "show me the results that way".
+      const s = ctx.state;
+      if (input.layout && ["comparison", "detail", "help", "preferences", "orders", "answer"].includes(s.view) && s.visibleProductIds.length) {
+        if (!["detail", "help", "preferences", "orders", "answer"].includes(s.view)) s.previousView = s.view;
+        s.view = "results";
+        if (!parts.length) parts.push(hi ? "results फिर से" : "the results again");
+      }
       if (input.comparisonLayout && input.comparisonLayout !== p.comparisonLayout) {
         p.comparisonLayout = input.comparisonLayout;
         parts.push(input.comparisonLayout === "bars" ? (hi ? "comparison bars में" : "comparison as bars") : hi ? "comparison पूरी table में" : "comparison as a full table");

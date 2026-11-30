@@ -72,3 +72,33 @@ describe("each request gets the interface it needs, not always a product list", 
     expect(types(r)).toContain("order_summary");
   });
 });
+
+describe("seeing a phone big / leaving a comparison", () => {
+  it("cards request during a comparison returns to the result cards", async () => {
+    const say = await session();
+    await say("Mujhe 20,000 tak ka phone chahiye, battery achhi ho");
+    await say("pehle aur teesre phone ka comparison dikhao");
+    const r = await say("Cards ki tarah show karo, thoda detail mein");
+    expect(types(r)).toContain("product_grid");
+    expect(r.stateSummary.view).toBe("results");
+  });
+  it("photo of an ordinal opens the big detail page; ambiguous during comparison asks", async () => {
+    const say = await session();
+    const a = await say("Mujhe 20,000 tak ka phone chahiye, battery achhi ho");
+    const d = await say("pehle wale phone ki photo dikhao");
+    expect(types(d)).toContain("product_detail");
+    expect(d.stateSummary.view).toBe("detail");
+    void a;
+    await say("wapas jao");
+    await say("pehle aur dusre ka comparison");
+    const q = await say("phone ki photo dikhao");
+    expect(types(q)).toContain("clarification");
+    const ok2 = await say("dusre wale ki photo bada karke dikhao");
+    expect(types(ok2)).toContain("product_detail");
+  });
+  it("camera-quality search is not mistaken for a photo request", async () => {
+    const say = await session();
+    const r = await say("Aisa phone dikhao jo achhi photo kheenchta ho, 20000 tak");
+    expect(r.inference.intentType).toBe("search");
+  });
+});

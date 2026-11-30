@@ -326,7 +326,32 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
                 )}
                 <ViewControls components={components} onSay={(t) => void submit(t)} />
                 <div onClickCapture={(e) => (pendingChip.current = (e.target as HTMLElement).closest("[data-utterance]")?.getAttribute("data-utterance") ?? (e.target as HTMLElement).closest("button")?.textContent ?? null)}>
-                  <UnformSurface components={unformComponents} fallback={SafeFallback} className="gap-6" />
+                  <div className="relative">
+                    <div className={busy ? "pointer-events-none scale-[0.995] opacity-40 blur-[2px] saturate-50 transition-all duration-300" : "transition-all duration-300"}>
+                      <UnformSurface components={unformComponents} fallback={SafeFallback} className="gap-6" />
+                    </div>
+                    <AnimatePresence>
+                      {busy && (
+                        <motion.div
+                          key="generating"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0, transition: { duration: 0.25 } }}
+                          className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[28px]"
+                          role="status"
+                          aria-live="polite"
+                        >
+                          <div className="unform-sheen absolute inset-0" aria-hidden />
+                          <div className="sticky top-24 flex justify-center pt-6">
+                            <div className="flex items-center gap-2.5 rounded-full border border-brand/20 bg-paper/90 px-4 py-2 text-sm font-medium text-ink shadow-lg shadow-brand/10 backdrop-blur">
+                              <span className="unform-orb h-2.5 w-2.5 rounded-full" aria-hidden />
+                              <span>{hi ? "आपके लिए interface बना रहा हूँ…" : "Generating your interface…"}</span>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </div>
               </div>
             </LayoutGroup>

@@ -36,6 +36,8 @@ Intent types:
 - show_preferences: what Unform currently remembers ("maine kya bola tha", "mera budget kya hai", "what filters are on").
 - help: greetings or "what can you do / kya kar sakte ho".
 - navigate: go to an existing screen, to = results | comparison | checkout | home ("wapas jao" -> results, "order page kholo"/"checkout dikhao" -> checkout, "comparison wapas dikhao" -> comparison). Does not change data.
+- To see ONE phone big / its photo / picture / "detail mein" ("pehle wale ki photo dikhao", "isko bada karke dikhao") use show_product (a large detail page with the phone image). If no specific phone is meant and results exist, use set_presentation layout "spotlight". If a comparison is visible and it is unclear which phone, use clarify ambiguous_reference.
+- Layouts (spotlight/grid/list) describe the RESULT LIST; use set_presentation with a layout even when a comparison is on screen ("cards mein dikhao" while comparing => layout grid; the engine leaves the comparison).
 Pick the intent that matches what the user wants to SEE or DO; do not default to search when the user asks about orders, help, memory, details or navigation.
 - confirm: explicit yes/confirm ("haan", "confirm karo", "yes place it").
 - cancel: explicit no/cancel ("nahi", "rehne do", "cancel").
