@@ -49,3 +49,4 @@ next-env.d.ts
 /examples/*/node_modules/
 /.agents/
 !.env.example
+/supabase/.temp/

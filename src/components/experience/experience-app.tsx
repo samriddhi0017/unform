@@ -127,13 +127,11 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
 
   const onReset = async () => {
     speech.stop();
-    const s = await reset();
-    if (s) {
-      setHistory([]);
-      setText("");
-      setStarted(false);
-      spokenFor.current = null;
-    }
+    setText("");
+    setHistory([]);
+    setStarted(false);
+    spokenFor.current = null;
+    await reset();
   };
 
   const errorMessage = useMemo(() => {
@@ -200,7 +198,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
                 </Button>
               )}
               {!started && (
-                <Button variant="primary" size="lg" className="mt-8" onClick={start} disabled={!snapshot}>
+                <Button variant="primary" size="lg" className="mt-8" onClick={start} disabled={!snapshot || busy}>
                   <Play size={18} aria-hidden /> Start {caps?.tts === "sarvam" ? "with spoken greeting" : ""}
                 </Button>
               )}

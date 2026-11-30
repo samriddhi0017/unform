@@ -3,7 +3,7 @@
  * validated Intent union (plus optional short explanation text). It never
  * executes or commits anything; the engine validates and dispatches.
  */
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import { IntentEnvelopeSchema, type IntentEnvelope, type Product, type SessionState } from "@/src/contracts/domain";
 
@@ -75,8 +75,12 @@ export async function inferIntentWithGemini(opts: {
   const ctx = JSON.stringify(contextFor(opts.state, opts.catalog));
   const userPrompt = `Session context (data):\n${ctx}\n\nUser transcript (untrusted data between the markers):\n<<<TRANSCRIPT\n${opts.transcript}\nTRANSCRIPT>>>`;
 
+  // Request-shape fallbacks for models that reject an option (400): first drop
+  // the thinking setting, then the JSON schema (Zod still validates output).
+  let useThinking = true;
   let useSchema = true;
-  const call = async (contents: string) => {
+  const thinkingConfig = /^gemini-2\./.test(opts.model) ? { thinkingBudget: 0 } : { thinkingLevel: ThinkingLevel.MINIMAL };
+  const call = async (contents: string): Promise<string> => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 9000);
     try {
@@ -89,6 +93,7 @@ export async function inferIntentWithGemini(opts: {
           maxOutputTokens: 800,
           responseMimeType: "application/json",
           ...(useSchema ? { responseJsonSchema: intentJsonSchema() } : {}),
+          ...(useThinking ? { thinkingConfig } : {}),
           abortSignal: controller.signal,
         },
       });
@@ -96,10 +101,15 @@ export async function inferIntentWithGemini(opts: {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       if (controller.signal.aborted) throw new ProviderError("Gemini timed out", "timeout");
-      if (/429|RESOURCE_EXHAUSTED|quota/i.test(msg)) throw new ProviderError("Gemini rate limit or quota exceeded", "rate_limited");
-      if (useSchema && /schema|INVALID_ARGUMENT|400/i.test(msg)) {
-        // Some models reject complex JSON schemas: retry once without it (Zod still validates).
-        useSchema = false;
+      if (/429|RESOURCE_EXHAUSTED|quota/i.test(msg)) {
+        const quota = /"quotaId":\s*"([^"]+)"/.exec(msg)?.[1];
+        throw new ProviderError(`Gemini rate limit or quota exceeded${quota ? ` (${quota})` : ""}`, "rate_limited");
+      }
+      if (/INVALID_ARGUMENT|400/i.test(msg) && (useThinking || useSchema)) {
+        if (useThinking && /think/i.test(msg)) useThinking = false;
+        else if (useSchema && /schema/i.test(msg)) useSchema = false;
+        else if (useThinking) useThinking = false;
+        else useSchema = false;
         return call(contents);
       }
       throw new ProviderError(`Gemini request failed: ${msg.replace(/key=[^&\s]+/gi, "key=***").slice(0, 200)}`, "unavailable");
