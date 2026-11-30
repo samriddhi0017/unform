@@ -4,6 +4,8 @@
 
 Team SamSeung · Scaler × Wispr Flow, Round 2 · Theme: *Everyday access for all*
 
+**Live demo:** https://unform-iota.vercel.app (Connected: Gemini + Supabase + Sarvam Bulbul) · `/experience` · `/store` · `/developer`
+
 Unform's first demo covers smartphone discovery, comparison and a **simulated** checkout for Indian users who speak Hindi, English or Hinglish. Users dictate with [Wispr Flow](https://wisprflow.ai/india) into a normal text input. Unform maps the words to a typed intent and runs only registered server actions. It then returns versioned JSON components (product grid, comparison table, order summary, receipt) that a React renderer draws, and speaks a short reply with Sarvam Bulbul.
 
 It is not a general shopping chatbot or a browser agent. Developers are the eventual customers: they register their own actions and render Unform's components inside their apps.
@@ -179,9 +181,12 @@ Automated tests are **text** tests: they type into the same input Wispr Flow dic
 | Live Gemini (`gemini-3.5-flash-lite`, `npm run test:live`) | full journey + injection + paraphrases parsed by Gemini, ~1.3–3 s per turn. Bursts above the free-tier requests/minute limit fall back to the rule parser, labelled with the quota id |
 | Real Supabase project (Mumbai, free plan) | migration + seed applied (34 products), RLS on with no policies, publishable key gets 401 on every table and cannot call the RPC, integration tests 5 passed against it, browser journey persisted and survived reload |
 
-| Live Sarvam Bulbul (`bulbul:v4-flash`, speaker `simran_enhi_customer`) | `/api/tts` returns MP3 (22.05 kHz mono, ~4x smaller than WAV) for Hindi and English text in ~1.3–2.3 s; 401 without a session; browser fetched greeting and turn audio, replay served from the server cache. Audible quality checked by ear: pending (team) |
+| Live Sarvam Bulbul (`bulbul:v4-flash`, speaker `simran_enhi_customer`) | `/api/tts` returns MP3 (22.05 kHz mono, ~4x smaller than WAV) for Hindi and English text in ~1.3–2.3 s; 401 without a session; browser fetched greeting and turn audio, replay served from the server cache. Audio heard by the team |
 
-Not yet verified at the time of writing: Vercel deployment, real Wispr Flow dictation and listening to Sarvam output on real speakers (manual, by the team).
+| Vercel production (`bom1`), fresh browser contexts, desktop 1280 + Pixel 7 | all pages and `/api/health` 200 with no auth wall; full 7-turn journey parsed by Gemini at 1.2–2.8 s per turn; receipt survives reload; every TTS request 200 (MP3) |
+| Sarvam audio heard by the team | yes (local, 30 Nov) |
+
+Not yet verified at the time of writing: real Wispr Flow dictation (manual, by the team).
 
 ## Implemented vs planned
 
