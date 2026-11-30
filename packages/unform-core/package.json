@@ -1,0 +1,26 @@
+{
+  "name": "@unform-ai/core",
+  "version": "0.1.0",
+  "description": "Unform protocol (schema v1), typed action registry and framework-independent client.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && node ../unform-react/scripts/fix-esm-extensions.mjs dist"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "engines": { "node": ">=18" }
+}

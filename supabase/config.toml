@@ -1,0 +1,7 @@
+# Minimal Supabase CLI config for Unform. Only the migrations and seed are
+# used; all other settings fall back to CLI defaults.
+project_id = "unform"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
