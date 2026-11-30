@@ -111,6 +111,17 @@ function MorphDemo() {
   );
 }
 
+const HINGLISH_MARKERS = /\b(mujhe|chahiye|dikhao|karo|kar|wala|wale|wali|kya|hai|hota|tak|aur|lekin|mat|nahi|haan|sirf|pehle|pehla|dusre|teesre|ka|ki|ke|mein|bhi|achhi|achha|batao|bada|badi|sabse|mera|mere)\b/i;
+
+/** Loading text in the same language/script the user just used (no reply locale is known yet). */
+function generatingLabel(text: string | null, pref: LocalePreference): string {
+  if (pref === "en-IN") return "Building your interface…";
+  const t = text ?? "";
+  if (pref === "hi-IN" || /[\u0900-\u097F]/.test(t)) return "आपके लिए interface बना रहा हूँ…";
+  if (HINGLISH_MARKERS.test(t)) return "Aapke liye interface bana raha hoon…";
+  return "Building your interface…";
+}
+
 function Experience({ localePref, setLocalePref }: { localePref: LocalePreference; setLocalePref: (l: LocalePreference) => void }) {
   const { snapshot, lastTurn, components, speechText, busy, error, sendTurn, reset } = useUnform();
   const caps = snapshot?.capabilities;
@@ -345,7 +356,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
                           <div className="sticky top-24 flex justify-center pt-6">
                             <div className="flex items-center gap-2.5 rounded-full border border-brand/20 bg-paper/90 px-4 py-2 text-sm font-medium text-ink shadow-lg shadow-brand/10 backdrop-blur">
                               <span className="unform-orb h-2.5 w-2.5 rounded-full" aria-hidden />
-                              <span>{hi ? "आपके लिए interface बना रहा हूँ…" : "Generating your interface…"}</span>
+                              <span>{generatingLabel(lastSent, localePref)}</span>
                             </div>
                           </div>
                         </motion.div>
