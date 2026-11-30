@@ -72,7 +72,10 @@ function widenSuggestion(ctx: EngineCtx): { patch: FilterPatch; description: str
   const hi = isHi(ctx.locale);
   const tries: { patch: FilterPatch; description: string }[] = [];
   if (filters.maxPriceInr !== null) {
-    const raised = Math.ceil((filters.maxPriceInr * 1.25) / 1000) * 1000;
+    // Suggest the smallest budget that actually yields matches (rounded up to ₹1,000).
+    const relaxed = { ...filters, maxPriceInr: null };
+    const cheapest = searchCatalog(ctx.catalog, relaxed, ["price"]).ranked.map((r) => r.product.priceInr).sort((a, b) => a - b)[0];
+    const raised = cheapest ? Math.max(Math.ceil(cheapest / 1000) * 1000, filters.maxPriceInr + 1000) : Math.ceil((filters.maxPriceInr * 1.25) / 1000) * 1000;
     tries.push({ patch: { maxPriceInr: raised }, description: hi ? `budget ${sayInr(raised, ctx.locale)} तक बढ़ा दूँ` : `raise the budget to ${sayInr(raised, ctx.locale)}` });
   }
   if (filters.includedBrands.length) tries.push({ patch: { includeBrands: [] }, description: hi ? "दूसरे brands भी दिखा दूँ" : "include other brands" });

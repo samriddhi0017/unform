@@ -10,12 +10,14 @@ const Body = z.object({ reset: z.boolean().default(false), locale: LocalePrefere
 /** Create a new anonymous session, or resume the caller's existing one. */
 export async function POST(req: Request) {
   try {
-    limit(`session:ip:${clientIp(req)}`, 20, 60_000);
+    limit(`session:ip:${clientIp(req)}`, 120, 60_000);
     const rt = await getRuntime();
-    const { viaCookie } = authenticate(req, rt.secret);
+    const { sessionId, viaCookie } = authenticate(req, rt.secret);
     assertSameOrigin(req, viaCookie);
     const body = Body.safeParse(await readJson(req));
     if (!body.success) throw new HttpError(400, "bad_request", "Invalid body");
+    // Only creating a brand-new session counts against the stricter limit.
+    if (!sessionId || body.data.reset) limit(`session-new:ip:${clientIp(req)}`, 40, 60_000);
     const snap = await createOrResume(rt, req, body.data);
     return Response.json(snap, { headers: { "set-cookie": sessionCookie(snap.sessionToken, isSecureRequest(req)), "cache-control": "no-store" } });
   } catch (err) {

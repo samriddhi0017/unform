@@ -35,11 +35,11 @@ export function ModeBadge({ caps, ttsEngine }: { caps: Capabilities | undefined;
         <span className={clsx("h-1.5 w-1.5 rounded-full", connected ? "bg-ok" : "bg-warn")} aria-hidden />
         {connected ? "Connected" : "Local demo"}
       </Pill>
-      <Pill title="Who turns your words into an intent">{caps.inference === "gemini" ? `Intent: Gemini (${caps.inferenceModel})` : "Intent: rule-based"}</Pill>
-      <Pill title="Where session state and simulated orders are stored">
+      <span className="hidden sm:contents"><Pill title="Who turns your words into an intent">{caps.inference === "gemini" ? `Intent: Gemini (${caps.inferenceModel})` : "Intent: rule-based"}</Pill></span>
+      <span className="hidden md:contents"><Pill title="Where session state and simulated orders are stored">
         {caps.storage === "supabase" ? "Store: Supabase" : caps.storage === "local-file" ? "Store: local file" : "Store: in-memory (ephemeral)"}
-      </Pill>
-      <Pill title="Spoken responses">{ttsEngine === "sarvam" ? "Voice: Sarvam Bulbul" : ttsEngine === "device" ? "Voice: device TTS" : "Voice: text only"}</Pill>
+      </Pill></span>
+      <span className="hidden sm:contents"><Pill title="Spoken responses">{ttsEngine === "sarvam" ? "Voice: Sarvam Bulbul" : ttsEngine === "device" ? "Voice: device TTS" : "Voice: text only"}</Pill></span>
     </div>
   );
 }
@@ -193,6 +193,11 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
               <p className="mt-4 max-w-lg text-lg text-ink-2">
                 Hindi, English or Hinglish. Unform turns it into filters, comparisons and a simulated checkout — real interface, not a chat bubble.
               </p>
+              {!snapshot && error && (
+                <Button variant="secondary" size="lg" className="mt-8" onClick={() => location.reload()}>
+                  <RotateCcw size={18} aria-hidden /> Retry connecting
+                </Button>
+              )}
               {!started && (
                 <Button variant="primary" size="lg" className="mt-8" onClick={start} disabled={!snapshot}>
                   <Play size={18} aria-hidden /> Start {caps?.tts === "sarvam" ? "with spoken greeting" : ""}
@@ -278,7 +283,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
               <a className="underline decoration-line-strong underline-offset-2 hover:text-ink" href="https://wisprflow.ai/india" target="_blank" rel="noreferrer">
                 Get Flow
               </a>
-              <span className="text-muted"> · No Flow? Typing works as a manual fallback.</span>
+              <span className="hidden text-muted sm:inline"> · No Flow? Typing works as a manual fallback.</span>
             </span>
           </label>
           <div className="flex items-end gap-2 rounded-3xl border border-line-strong bg-paper p-2 focus-within:border-ink">
@@ -296,7 +301,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
               rows={2}
               maxLength={600}
               placeholder={hi ? "जैसे: मुझे 20,000 तक का फ़ोन चाहिए, battery अच्छी हो…" : "e.g. I need a phone under 20,000 with a good battery…"}
-              className="max-h-40 min-h-12 flex-1 resize-none bg-transparent px-3 py-2 text-[17px] leading-snug outline-none placeholder:text-muted"
+              className="max-h-40 min-h-12 flex-1 resize-none bg-transparent px-3 py-2 text-[17px] leading-snug outline-none focus-visible:outline-none placeholder:text-muted"
               aria-describedby="composer-hint"
             />
             <div className="flex items-center gap-1">
@@ -321,7 +326,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
             </div>
           </div>
           <p id="composer-hint" className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <span>Enter to send · Shift+Enter for a new line · Nothing is sent until you press Send.</span>
+            <span className="hidden sm:inline">Enter to send · Shift+Enter for a new line · Nothing is sent until you press Send.</span>
             {caps?.tts !== "sarvam" && (
               <label className="inline-flex items-center gap-1.5">
                 <input type="checkbox" checked={speech.deviceVoice} onChange={(e) => speech.setDeviceVoice(e.target.checked)} />

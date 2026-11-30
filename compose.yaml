@@ -1,0 +1,36 @@
+# Keyless by default: `docker compose up` starts Local demo mode (rule-based
+# parser, JSON store in the `unform-data` volume). Every variable below is
+# optional and interpolated from your shell (or a .env file you create; see
+# .env.example). No env_file is required.
+services:
+  unform:
+    build: .
+    image: unform:local
+    ports:
+      - "${UNFORM_PORT:-3000}:3000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
+      SARVAM_SPEAKER: ${SARVAM_SPEAKER:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      SESSION_SIGNING_SECRET: ${SESSION_SIGNING_SECRET:-}
+      UNFORM_MODE: ${UNFORM_MODE:-}
+      # Must point at the mounted volume; an empty value would fall back to ./.data.
+      UNFORM_DATA_DIR: ${UNFORM_DATA_DIR:-/app/data}
+    volumes:
+      - unform-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 2s
+      retries: 3
+
+volumes:
+  unform-data:
