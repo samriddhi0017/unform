@@ -211,8 +211,14 @@ export async function executeTurn(deps: EngineDeps, input: ExecuteInput): Promis
     plan = planIntent(envelope.intent, state, catalog, locale);
     // How the user asked can also change how the answer is shown ("sirf best wala", "simple karke").
     const pres = envelope.presentation;
-    if (pres && envelope.intent.type !== "set_presentation" && (pres.layout || pres.density || pres.comparisonLayout)) {
-      plan.calls.unshift({ action: "set_presentation", input: { ...stripUndefined(pres), announce: false } });
+    if (pres && (pres.layout || pres.density || pres.comparisonLayout)) {
+      const setCall = plan.calls.find((c) => c.action === "set_presentation");
+      if (setCall) {
+        // Model may put the hint at top level instead of on the intent: intent fields win.
+        setCall.input = { ...stripUndefined(pres), ...setCall.input };
+      } else {
+        plan.calls.unshift({ action: "set_presentation", input: { ...stripUndefined(pres), announce: false } });
+      }
     }
     // Remember an ambiguous amount so a following "haan" applies it.
     if (envelope.intent.type === "clarify" && envelope.intent.reason === "ambiguous_amount" && envelope.intent.candidateInr) {
