@@ -1,0 +1,3878 @@
+{
+ "_notice": "Real responses recorded from Unform's rule-based engine (Local demo mode). Regenerate: npx vitest run --config vitest.record.config.ts",
+ "journeys": [
+  {
+   "name": "hinglish-journey",
+   "turns": [
+    {
+     "transcript": "Mujhe 20,000 rupaye tak ka phone chahiye, battery achhi ho aur camera bhi decent ho.",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-1",
+      "revision": 1,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "20,000 रुपये तक battery और camera के हिसाब से ये 6 फ़ोन मिले। सबसे ऊपर Samsung Galaxy Nova M35 है, 6000 mAh battery और 64 MP camera के साथ।",
+      "ui": [
+       {
+        "id": "results",
+        "actions": [
+         {
+          "id": "compare-top2",
+          "action": "compare_products",
+          "label": "पहले दो compare करें",
+          "input": {
+           "productIds": [
+            "sam-nova-m35",
+            "sam-nova-f15"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "product_grid",
+        "props": {
+         "title": "6 फ़ोन आपकी शर्तों पर",
+         "subtitle": "Demo catalog · काल्पनिक मॉडल · MP सिर्फ़ spec है, camera quality का सबूत नहीं",
+         "filters": [
+          {
+           "key": "maxPrice",
+           "label": "₹20,000 तक"
+          },
+          {
+           "key": "priority:battery",
+           "label": "1. battery"
+          },
+          {
+           "key": "priority:camera",
+           "label": "2. camera"
+          }
+         ],
+         "products": [
+          {
+           "id": "sam-nova-m35",
+           "brand": "Samsung",
+           "model": "Galaxy Nova M35",
+           "priceInr": 19999,
+           "batteryMah": 6000,
+           "rearCameraMp": 64,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 5nm octa-core",
+           "display": "6.6\" FHD+ AMOLED",
+           "stock": 12,
+           "performanceScore": 62,
+           "accent": "#24305e",
+           "isDemo": true,
+           "position": 1,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "64 MP rear camera"
+           ]
+          },
+          {
+           "id": "sam-nova-f15",
+           "brand": "Samsung",
+           "model": "Galaxy Nova F15",
+           "priceInr": 12999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.5\" FHD+ AMOLED",
+           "stock": 20,
+           "performanceScore": 52,
+           "accent": "#2b4c7e",
+           "isDemo": true,
+           "position": 2,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "sam-nova-a24",
+           "brand": "Samsung",
+           "model": "Galaxy Nova A24",
+           "priceInr": 18499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Mid-range 5nm octa-core",
+           "display": "6.5\" FHD+ AMOLED",
+           "stock": 18,
+           "performanceScore": 58,
+           "accent": "#3b5ba5",
+           "isDemo": true,
+           "position": 3,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "mot-arc-g64",
+           "brand": "Motorola",
+           "model": "Arc G64",
+           "priceInr": 14999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.5\" FHD+ LCD",
+           "stock": 22,
+           "performanceScore": 57,
+           "accent": "#0e6655",
+           "isDemo": true,
+           "position": 4,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 5,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "inf-zero-gt20",
+           "brand": "Infinix",
+           "model": "Zero GT 20",
+           "priceInr": 19999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 12,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 6nm octa-core",
+           "display": "6.78\" FHD+ AMOLED",
+           "stock": 3,
+           "performanceScore": 68,
+           "accent": "#4a235a",
+           "isDemo": true,
+           "position": 6,
+           "reasons": [
+            "5000 mAh battery",
+            "108 MP rear camera — list में सबसे ज़्यादा MP",
+            "सिर्फ 3 stock में (demo)"
+           ]
+          }
+         ],
+         "productActions": {
+          "sam-nova-m35": [
+           {
+            "id": "select-sam-nova-m35",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "sam-nova-m35"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "sam-nova-f15": [
+           {
+            "id": "select-sam-nova-f15",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "sam-nova-f15"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "sam-nova-a24": [
+           {
+            "id": "select-sam-nova-a24",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "sam-nova-a24"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "mot-arc-g64": [
+           {
+            "id": "select-mot-arc-g64",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "mot-arc-g64"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-gt20": [
+           {
+            "id": "select-inf-zero-gt20",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "inf-zero-gt20"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "grid",
+          "density": "comfortable",
+          "emphasis": [
+           "battery",
+           "camera"
+          ]
+         },
+         "changes": []
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "search_products",
+        "status": "ok",
+        "input": {
+         "mode": "search",
+         "maxPriceInr": 20000,
+         "priorities": [
+          "battery",
+          "camera"
+         ]
+        },
+        "summary": "21 matches; showing 6: sam-nova-m35, sam-nova-f15, sam-nova-a24, mot-arc-g64, viv-lume-y28, inf-zero-gt20",
+        "durationMs": 1.55
+       }
+      ],
+      "stateSummary": {
+       "view": "results",
+       "filters": {
+        "maxPriceInr": 20000,
+        "minPriceInr": null,
+        "excludedBrands": [],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "sam-nova-m35",
+        "sam-nova-f15",
+        "sam-nova-a24",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "search"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "Budget 25,000 kar do, lekin Samsung ke phones mat dikhana.",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-2",
+      "revision": 2,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "ठीक है, budget 25,000 रुपये कर दिया, Samsung हटा दिए। battery और camera की प्राथमिकता वही रखी है। अब 6 फ़ोन हैं, सबसे ऊपर Redmi Tide Note 13 Pro।",
+      "ui": [
+       {
+        "id": "results",
+        "actions": [
+         {
+          "id": "compare-top2",
+          "action": "compare_products",
+          "label": "पहले दो compare करें",
+          "input": {
+           "productIds": [
+            "rdm-tide-n13p",
+            "mot-arc-g64"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "unexclude-all",
+          "action": "search_products",
+          "label": "Samsung वापस दिखाएँ",
+          "input": {
+           "mode": "update_filters",
+           "unexcludeBrands": [
+            "Samsung"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "product_grid",
+        "props": {
+         "title": "6 फ़ोन आपकी शर्तों पर",
+         "subtitle": "Demo catalog · काल्पनिक मॉडल · MP सिर्फ़ spec है, camera quality का सबूत नहीं",
+         "filters": [
+          {
+           "key": "maxPrice",
+           "label": "₹25,000 तक"
+          },
+          {
+           "key": "exclude:Samsung",
+           "label": "Samsung नहीं"
+          },
+          {
+           "key": "priority:battery",
+           "label": "1. battery"
+          },
+          {
+           "key": "priority:camera",
+           "label": "2. camera"
+          }
+         ],
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": [
+            "5100 mAh battery",
+            "200 MP rear camera — list में सबसे ज़्यादा MP"
+           ]
+          },
+          {
+           "id": "mot-arc-g64",
+           "brand": "Motorola",
+           "model": "Arc G64",
+           "priceInr": 14999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.5\" FHD+ LCD",
+           "stock": 22,
+           "performanceScore": 57,
+           "accent": "#0e6655",
+           "isDemo": true,
+           "position": 2,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 3,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "iqo-zen-z9s",
+           "brand": "iQOO",
+           "model": "Zen Z9s",
+           "priceInr": 24499,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.77\" FHD+ curved AMOLED",
+           "stock": 10,
+           "performanceScore": 72,
+           "accent": "#154360",
+           "isDemo": true,
+           "position": 4,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "opl-nordic-ce",
+           "brand": "OnePlus",
+           "model": "Nordic CE",
+           "priceInr": 24999,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.7\" FHD+ AMOLED",
+           "stock": 13,
+           "performanceScore": 74,
+           "accent": "#7b241c",
+           "isDemo": true,
+           "position": 5,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "inf-zero-gt20",
+           "brand": "Infinix",
+           "model": "Zero GT 20",
+           "priceInr": 19999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 12,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 6nm octa-core",
+           "display": "6.78\" FHD+ AMOLED",
+           "stock": 3,
+           "performanceScore": 68,
+           "accent": "#4a235a",
+           "isDemo": true,
+           "position": 6,
+           "reasons": [
+            "5000 mAh battery",
+            "108 MP rear camera",
+            "सिर्फ 3 stock में (demo)"
+           ]
+          }
+         ],
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "mot-arc-g64": [
+           {
+            "id": "select-mot-arc-g64",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "mot-arc-g64"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "iqo-zen-z9s": [
+           {
+            "id": "select-iqo-zen-z9s",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "iqo-zen-z9s"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "opl-nordic-ce": [
+           {
+            "id": "select-opl-nordic-ce",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "opl-nordic-ce"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-gt20": [
+           {
+            "id": "select-inf-zero-gt20",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "inf-zero-gt20"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "grid",
+          "density": "comfortable",
+          "emphasis": [
+           "battery",
+           "camera"
+          ]
+         },
+         "changes": [
+          {
+           "kind": "changed",
+           "label": "Budget ₹20,000 → ₹25,000"
+          },
+          {
+           "kind": "removed",
+           "label": "Samsung हटाया"
+          },
+          {
+           "kind": "changed",
+           "label": "प्राथमिकताएँ वही रखीं"
+          },
+          {
+           "kind": "added",
+           "label": "3 नए फ़ोन"
+          },
+          {
+           "kind": "removed",
+           "label": "3 हटे"
+          }
+         ]
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "search_products",
+        "status": "ok",
+        "input": {
+         "mode": "update_filters",
+         "maxPriceInr": 25000,
+         "excludeBrands": [
+          "Samsung"
+         ]
+        },
+        "summary": "25 matches; showing 6: rdm-tide-n13p, mot-arc-g64, viv-lume-y28, iqo-zen-z9s, opl-nordic-ce, inf-zero-gt20",
+        "durationMs": 0.33
+       }
+      ],
+      "stateSummary": {
+       "view": "results",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "update_filters"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "sirf best wala dikhao",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-3",
+      "revision": 3,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "ठीक है, अब सबसे अच्छा एक फ़ोन सामने दिखा रहा हूँ।",
+      "ui": [
+       {
+        "id": "results",
+        "actions": [
+         {
+          "id": "compare-top2",
+          "action": "compare_products",
+          "label": "पहले दो compare करें",
+          "input": {
+           "productIds": [
+            "rdm-tide-n13p",
+            "mot-arc-g64"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "unexclude-all",
+          "action": "search_products",
+          "label": "Samsung वापस दिखाएँ",
+          "input": {
+           "mode": "update_filters",
+           "unexcludeBrands": [
+            "Samsung"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "product_grid",
+        "props": {
+         "title": "6 फ़ोन आपकी शर्तों पर",
+         "subtitle": "Demo catalog · काल्पनिक मॉडल · MP सिर्फ़ spec है, camera quality का सबूत नहीं",
+         "filters": [
+          {
+           "key": "maxPrice",
+           "label": "₹25,000 तक"
+          },
+          {
+           "key": "exclude:Samsung",
+           "label": "Samsung नहीं"
+          },
+          {
+           "key": "priority:battery",
+           "label": "1. battery"
+          },
+          {
+           "key": "priority:camera",
+           "label": "2. camera"
+          }
+         ],
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": [
+            "5100 mAh battery",
+            "200 MP rear camera — list में सबसे ज़्यादा MP"
+           ]
+          },
+          {
+           "id": "mot-arc-g64",
+           "brand": "Motorola",
+           "model": "Arc G64",
+           "priceInr": 14999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.5\" FHD+ LCD",
+           "stock": 22,
+           "performanceScore": 57,
+           "accent": "#0e6655",
+           "isDemo": true,
+           "position": 2,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 3,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "iqo-zen-z9s",
+           "brand": "iQOO",
+           "model": "Zen Z9s",
+           "priceInr": 24499,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.77\" FHD+ curved AMOLED",
+           "stock": 10,
+           "performanceScore": 72,
+           "accent": "#154360",
+           "isDemo": true,
+           "position": 4,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "opl-nordic-ce",
+           "brand": "OnePlus",
+           "model": "Nordic CE",
+           "priceInr": 24999,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.7\" FHD+ AMOLED",
+           "stock": 13,
+           "performanceScore": 74,
+           "accent": "#7b241c",
+           "isDemo": true,
+           "position": 5,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "inf-zero-gt20",
+           "brand": "Infinix",
+           "model": "Zero GT 20",
+           "priceInr": 19999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 12,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 6nm octa-core",
+           "display": "6.78\" FHD+ AMOLED",
+           "stock": 3,
+           "performanceScore": 68,
+           "accent": "#4a235a",
+           "isDemo": true,
+           "position": 6,
+           "reasons": [
+            "5000 mAh battery",
+            "108 MP rear camera",
+            "सिर्फ 3 stock में (demo)"
+           ]
+          }
+         ],
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "mot-arc-g64": [
+           {
+            "id": "select-mot-arc-g64",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "mot-arc-g64"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "iqo-zen-z9s": [
+           {
+            "id": "select-iqo-zen-z9s",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "iqo-zen-z9s"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "opl-nordic-ce": [
+           {
+            "id": "select-opl-nordic-ce",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "opl-nordic-ce"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-gt20": [
+           {
+            "id": "select-inf-zero-gt20",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "inf-zero-gt20"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "spotlight",
+          "density": "comfortable",
+          "emphasis": [
+           "battery",
+           "camera"
+          ]
+         },
+         "changes": []
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "set_presentation",
+        "status": "ok",
+        "input": {
+         "layout": "spotlight"
+        },
+        "summary": "presentation {\"layout\":\"spotlight\",\"density\":\"comfortable\",\"comparisonLayout\":null}",
+        "durationMs": 0.32
+       }
+      ],
+      "stateSummary": {
+       "view": "results",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "set_presentation"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "simple karke dikhao, bade akshar mein",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-4",
+      "revision": 4,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "ठीक है, अब आसान view, बड़े अक्षर दिखा रहा हूँ।",
+      "ui": [
+       {
+        "id": "results",
+        "actions": [
+         {
+          "id": "compare-top2",
+          "action": "compare_products",
+          "label": "पहले दो compare करें",
+          "input": {
+           "productIds": [
+            "rdm-tide-n13p",
+            "mot-arc-g64"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "unexclude-all",
+          "action": "search_products",
+          "label": "Samsung वापस दिखाएँ",
+          "input": {
+           "mode": "update_filters",
+           "unexcludeBrands": [
+            "Samsung"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "product_grid",
+        "props": {
+         "title": "6 फ़ोन आपकी शर्तों पर",
+         "subtitle": "Demo catalog · काल्पनिक मॉडल · MP सिर्फ़ spec है, camera quality का सबूत नहीं",
+         "filters": [
+          {
+           "key": "maxPrice",
+           "label": "₹25,000 तक"
+          },
+          {
+           "key": "exclude:Samsung",
+           "label": "Samsung नहीं"
+          },
+          {
+           "key": "priority:battery",
+           "label": "1. battery"
+          },
+          {
+           "key": "priority:camera",
+           "label": "2. camera"
+          }
+         ],
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": [
+            "5100 mAh battery",
+            "200 MP rear camera — list में सबसे ज़्यादा MP"
+           ]
+          },
+          {
+           "id": "mot-arc-g64",
+           "brand": "Motorola",
+           "model": "Arc G64",
+           "priceInr": 14999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.5\" FHD+ LCD",
+           "stock": 22,
+           "performanceScore": 57,
+           "accent": "#0e6655",
+           "isDemo": true,
+           "position": 2,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 3,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "iqo-zen-z9s",
+           "brand": "iQOO",
+           "model": "Zen Z9s",
+           "priceInr": 24499,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.77\" FHD+ curved AMOLED",
+           "stock": 10,
+           "performanceScore": 72,
+           "accent": "#154360",
+           "isDemo": true,
+           "position": 4,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "opl-nordic-ce",
+           "brand": "OnePlus",
+           "model": "Nordic CE",
+           "priceInr": 24999,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.7\" FHD+ AMOLED",
+           "stock": 13,
+           "performanceScore": 74,
+           "accent": "#7b241c",
+           "isDemo": true,
+           "position": 5,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "inf-zero-gt20",
+           "brand": "Infinix",
+           "model": "Zero GT 20",
+           "priceInr": 19999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 12,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 6nm octa-core",
+           "display": "6.78\" FHD+ AMOLED",
+           "stock": 3,
+           "performanceScore": 68,
+           "accent": "#4a235a",
+           "isDemo": true,
+           "position": 6,
+           "reasons": [
+            "5000 mAh battery",
+            "108 MP rear camera",
+            "सिर्फ 3 stock में (demo)"
+           ]
+          }
+         ],
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "mot-arc-g64": [
+           {
+            "id": "select-mot-arc-g64",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "mot-arc-g64"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "iqo-zen-z9s": [
+           {
+            "id": "select-iqo-zen-z9s",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "iqo-zen-z9s"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "opl-nordic-ce": [
+           {
+            "id": "select-opl-nordic-ce",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "opl-nordic-ce"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-gt20": [
+           {
+            "id": "select-inf-zero-gt20",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "inf-zero-gt20"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "spotlight",
+          "density": "simple",
+          "emphasis": [
+           "battery",
+           "camera"
+          ]
+         },
+         "changes": []
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "set_presentation",
+        "status": "ok",
+        "input": {
+         "density": "simple"
+        },
+        "summary": "presentation {\"layout\":\"spotlight\",\"density\":\"simple\",\"comparisonLayout\":null}",
+        "durationMs": 0.02
+       }
+      ],
+      "stateSummary": {
+       "view": "results",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "set_presentation"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "list mein dikhao",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-5",
+      "revision": 5,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "ठीक है, अब list में दिखा रहा हूँ।",
+      "ui": [
+       {
+        "id": "results",
+        "actions": [
+         {
+          "id": "compare-top2",
+          "action": "compare_products",
+          "label": "पहले दो compare करें",
+          "input": {
+           "productIds": [
+            "rdm-tide-n13p",
+            "mot-arc-g64"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "unexclude-all",
+          "action": "search_products",
+          "label": "Samsung वापस दिखाएँ",
+          "input": {
+           "mode": "update_filters",
+           "unexcludeBrands": [
+            "Samsung"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "product_grid",
+        "props": {
+         "title": "6 फ़ोन आपकी शर्तों पर",
+         "subtitle": "Demo catalog · काल्पनिक मॉडल · MP सिर्फ़ spec है, camera quality का सबूत नहीं",
+         "filters": [
+          {
+           "key": "maxPrice",
+           "label": "₹25,000 तक"
+          },
+          {
+           "key": "exclude:Samsung",
+           "label": "Samsung नहीं"
+          },
+          {
+           "key": "priority:battery",
+           "label": "1. battery"
+          },
+          {
+           "key": "priority:camera",
+           "label": "2. camera"
+          }
+         ],
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": [
+            "5100 mAh battery",
+            "200 MP rear camera — list में सबसे ज़्यादा MP"
+           ]
+          },
+          {
+           "id": "mot-arc-g64",
+           "brand": "Motorola",
+           "model": "Arc G64",
+           "priceInr": 14999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.5\" FHD+ LCD",
+           "stock": 22,
+           "performanceScore": 57,
+           "accent": "#0e6655",
+           "isDemo": true,
+           "position": 2,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 3,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "iqo-zen-z9s",
+           "brand": "iQOO",
+           "model": "Zen Z9s",
+           "priceInr": 24499,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.77\" FHD+ curved AMOLED",
+           "stock": 10,
+           "performanceScore": 72,
+           "accent": "#154360",
+           "isDemo": true,
+           "position": 4,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "opl-nordic-ce",
+           "brand": "OnePlus",
+           "model": "Nordic CE",
+           "priceInr": 24999,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.7\" FHD+ AMOLED",
+           "stock": 13,
+           "performanceScore": 74,
+           "accent": "#7b241c",
+           "isDemo": true,
+           "position": 5,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "inf-zero-gt20",
+           "brand": "Infinix",
+           "model": "Zero GT 20",
+           "priceInr": 19999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 12,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 6nm octa-core",
+           "display": "6.78\" FHD+ AMOLED",
+           "stock": 3,
+           "performanceScore": 68,
+           "accent": "#4a235a",
+           "isDemo": true,
+           "position": 6,
+           "reasons": [
+            "5000 mAh battery",
+            "108 MP rear camera",
+            "सिर्फ 3 stock में (demo)"
+           ]
+          }
+         ],
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "mot-arc-g64": [
+           {
+            "id": "select-mot-arc-g64",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "mot-arc-g64"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "iqo-zen-z9s": [
+           {
+            "id": "select-iqo-zen-z9s",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "iqo-zen-z9s"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "opl-nordic-ce": [
+           {
+            "id": "select-opl-nordic-ce",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "opl-nordic-ce"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-gt20": [
+           {
+            "id": "select-inf-zero-gt20",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "inf-zero-gt20"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "list",
+          "density": "simple",
+          "emphasis": [
+           "battery",
+           "camera"
+          ]
+         },
+         "changes": []
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "set_presentation",
+        "status": "ok",
+        "input": {
+         "layout": "list"
+        },
+        "summary": "presentation {\"layout\":\"list\",\"density\":\"simple\",\"comparisonLayout\":null}",
+        "durationMs": 0.02
+       }
+      ],
+      "stateSummary": {
+       "view": "results",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "set_presentation"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "cards mein dikhao, full details",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-6",
+      "revision": 6,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "ठीक है, अब cards में, पूरी details के साथ दिखा रहा हूँ।",
+      "ui": [
+       {
+        "id": "results",
+        "actions": [
+         {
+          "id": "compare-top2",
+          "action": "compare_products",
+          "label": "पहले दो compare करें",
+          "input": {
+           "productIds": [
+            "rdm-tide-n13p",
+            "mot-arc-g64"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "unexclude-all",
+          "action": "search_products",
+          "label": "Samsung वापस दिखाएँ",
+          "input": {
+           "mode": "update_filters",
+           "unexcludeBrands": [
+            "Samsung"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "product_grid",
+        "props": {
+         "title": "6 फ़ोन आपकी शर्तों पर",
+         "subtitle": "Demo catalog · काल्पनिक मॉडल · MP सिर्फ़ spec है, camera quality का सबूत नहीं",
+         "filters": [
+          {
+           "key": "maxPrice",
+           "label": "₹25,000 तक"
+          },
+          {
+           "key": "exclude:Samsung",
+           "label": "Samsung नहीं"
+          },
+          {
+           "key": "priority:battery",
+           "label": "1. battery"
+          },
+          {
+           "key": "priority:camera",
+           "label": "2. camera"
+          }
+         ],
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": [
+            "5100 mAh battery",
+            "200 MP rear camera — list में सबसे ज़्यादा MP"
+           ]
+          },
+          {
+           "id": "mot-arc-g64",
+           "brand": "Motorola",
+           "model": "Arc G64",
+           "priceInr": 14999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.5\" FHD+ LCD",
+           "stock": 22,
+           "performanceScore": 57,
+           "accent": "#0e6655",
+           "isDemo": true,
+           "position": 2,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 3,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "iqo-zen-z9s",
+           "brand": "iQOO",
+           "model": "Zen Z9s",
+           "priceInr": 24499,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.77\" FHD+ curved AMOLED",
+           "stock": 10,
+           "performanceScore": 72,
+           "accent": "#154360",
+           "isDemo": true,
+           "position": 4,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "opl-nordic-ce",
+           "brand": "OnePlus",
+           "model": "Nordic CE",
+           "priceInr": 24999,
+           "batteryMah": 5500,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.7\" FHD+ AMOLED",
+           "stock": 13,
+           "performanceScore": 74,
+           "accent": "#7b241c",
+           "isDemo": true,
+           "position": 5,
+           "reasons": [
+            "5500 mAh battery",
+            "50 MP rear camera"
+           ]
+          },
+          {
+           "id": "inf-zero-gt20",
+           "brand": "Infinix",
+           "model": "Zero GT 20",
+           "priceInr": 19999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 12,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 6nm octa-core",
+           "display": "6.78\" FHD+ AMOLED",
+           "stock": 3,
+           "performanceScore": 68,
+           "accent": "#4a235a",
+           "isDemo": true,
+           "position": 6,
+           "reasons": [
+            "5000 mAh battery",
+            "108 MP rear camera",
+            "सिर्फ 3 stock में (demo)"
+           ]
+          }
+         ],
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "mot-arc-g64": [
+           {
+            "id": "select-mot-arc-g64",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "mot-arc-g64"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "iqo-zen-z9s": [
+           {
+            "id": "select-iqo-zen-z9s",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "iqo-zen-z9s"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "opl-nordic-ce": [
+           {
+            "id": "select-opl-nordic-ce",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "opl-nordic-ce"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-gt20": [
+           {
+            "id": "select-inf-zero-gt20",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "inf-zero-gt20"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "grid",
+          "density": "comfortable",
+          "emphasis": [
+           "battery",
+           "camera"
+          ]
+         },
+         "changes": []
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "set_presentation",
+        "status": "ok",
+        "input": {
+         "layout": "grid",
+         "density": "comfortable"
+        },
+        "summary": "presentation {\"layout\":\"grid\",\"density\":\"comfortable\",\"comparisonLayout\":null}",
+        "durationMs": 0.02
+       }
+      ],
+      "stateSummary": {
+       "view": "results",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "set_presentation"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "Pehle aur teesre phone ka comparison dikhao.",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-7",
+      "revision": 7,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "Tide Note 13 Pro और Lume Y28 का comparison: battery में Lume Y28 आगे है, camera MP में Tide Note 13 Pro, Lume Y28 सबसे सस्ता है।",
+      "ui": [
+       {
+        "id": "comparison-rdm-tide-n13p-viv-lume-y28",
+        "actions": [
+         {
+          "id": "back-to-results",
+          "action": "show_results",
+          "label": "सभी results",
+          "input": {},
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "comparison_table",
+        "props": {
+         "title": "Comparison",
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": []
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 2,
+           "reasons": []
+          }
+         ],
+         "rows": [
+          {
+           "key": "price",
+           "label": "कीमत",
+           "values": [
+            "₹23,999",
+            "₹13,499"
+           ],
+           "bestIndex": 1
+          },
+          {
+           "key": "battery",
+           "label": "Battery",
+           "values": [
+            "5100 mAh",
+            "6000 mAh"
+           ],
+           "bestIndex": 1
+          },
+          {
+           "key": "camera",
+           "label": "Rear camera",
+           "values": [
+            "200 MP",
+            "50 MP"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "front",
+           "label": "Front camera",
+           "values": [
+            "16 MP",
+            "8 MP"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "ram",
+           "label": "RAM",
+           "values": [
+            "8 GB",
+            "6 GB"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "storage",
+           "label": "Storage",
+           "values": [
+            "256 GB",
+            "128 GB"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "chipset",
+           "label": "Processor",
+           "values": [
+            "Upper mid-range 4nm octa-core",
+            "Entry 6nm octa-core"
+           ],
+           "bestIndex": null
+          },
+          {
+           "key": "performance",
+           "label": "Demo performance score",
+           "values": [
+            "72/100",
+            "47/100"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "display",
+           "label": "Display",
+           "values": [
+            "6.67\" 1.5K AMOLED, 120 Hz",
+            "6.56\" HD+ LCD, 90 Hz"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "5g",
+           "label": "5G",
+           "values": [
+            "हाँ",
+            "हाँ"
+           ],
+           "bestIndex": null
+          },
+          {
+           "key": "stock",
+           "label": "Demo stock",
+           "values": [
+            "14",
+            "26"
+           ],
+           "bestIndex": 1
+          }
+         ],
+         "note": "Highlighted = इस row में सबसे अच्छा। Performance score demo tier है, benchmark नहीं। MP camera quality का सबूत नहीं।",
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "यह चुनें",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "यह चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "bars",
+          "density": "comfortable",
+          "emphasis": [
+           "battery",
+           "camera"
+          ]
+         },
+         "scores": {
+          "price": [
+           0.562,
+           1
+          ],
+          "battery": [
+           0.85,
+           1
+          ],
+          "camera": [
+           1,
+           0.25
+          ],
+          "front": [
+           1,
+           0.5
+          ],
+          "ram": [
+           1,
+           0.75
+          ],
+          "storage": [
+           1,
+           0.5
+          ],
+          "performance": [
+           1,
+           0.653
+          ],
+          "display": [
+           1,
+           0.75
+          ]
+         }
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "compare_products",
+        "status": "ok",
+        "input": {
+         "productIds": [
+          "rdm-tide-n13p",
+          "viv-lume-y28"
+         ]
+        },
+        "summary": "comparing rdm-tide-n13p, viv-lume-y28",
+        "durationMs": 0.28
+       }
+      ],
+      "stateSummary": {
+       "view": "comparison",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [
+        "rdm-tide-n13p",
+        "viv-lume-y28"
+       ],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "compare"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "Processor kya hota hai?",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-8",
+      "revision": 8,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "Processor यानी chipset, फ़ोन का दिमाग होता है। यही apps, games और camera चलाता है।",
+      "ui": [
+       {
+        "id": "explanation-processor",
+        "actions": [],
+        "type": "explanation",
+        "props": {
+         "topic": "processor",
+         "title": "Processor क्या होता है?",
+         "body": "Processor यानी chipset, फ़ोन का दिमाग होता है। यही apps, games और camera चलाता है। नया और कम nm वाला chipset आमतौर पर तेज़ होता है और battery कम खाता है। इस demo में performance score (0 से 100) chipset की category से दिया गया अंदाज़ा है, असली benchmark नहीं।",
+         "source": "glossary"
+        }
+       },
+       {
+        "id": "comparison-rdm-tide-n13p-viv-lume-y28",
+        "actions": [
+         {
+          "id": "back-to-results",
+          "action": "show_results",
+          "label": "सभी results",
+          "input": {},
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "comparison_table",
+        "props": {
+         "title": "Comparison",
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": []
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 2,
+           "reasons": []
+          }
+         ],
+         "rows": [
+          {
+           "key": "price",
+           "label": "कीमत",
+           "values": [
+            "₹23,999",
+            "₹13,499"
+           ],
+           "bestIndex": 1
+          },
+          {
+           "key": "battery",
+           "label": "Battery",
+           "values": [
+            "5100 mAh",
+            "6000 mAh"
+           ],
+           "bestIndex": 1
+          },
+          {
+           "key": "camera",
+           "label": "Rear camera",
+           "values": [
+            "200 MP",
+            "50 MP"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "front",
+           "label": "Front camera",
+           "values": [
+            "16 MP",
+            "8 MP"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "ram",
+           "label": "RAM",
+           "values": [
+            "8 GB",
+            "6 GB"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "storage",
+           "label": "Storage",
+           "values": [
+            "256 GB",
+            "128 GB"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "chipset",
+           "label": "Processor",
+           "values": [
+            "Upper mid-range 4nm octa-core",
+            "Entry 6nm octa-core"
+           ],
+           "bestIndex": null
+          },
+          {
+           "key": "performance",
+           "label": "Demo performance score",
+           "values": [
+            "72/100",
+            "47/100"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "display",
+           "label": "Display",
+           "values": [
+            "6.67\" 1.5K AMOLED, 120 Hz",
+            "6.56\" HD+ LCD, 90 Hz"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "5g",
+           "label": "5G",
+           "values": [
+            "हाँ",
+            "हाँ"
+           ],
+           "bestIndex": null
+          },
+          {
+           "key": "stock",
+           "label": "Demo stock",
+           "values": [
+            "14",
+            "26"
+           ],
+           "bestIndex": 1
+          }
+         ],
+         "note": "Highlighted = इस row में सबसे अच्छा। Performance score demo tier है, benchmark नहीं। MP camera quality का सबूत नहीं।",
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "यह चुनें",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "यह चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "bars",
+          "density": "comfortable",
+          "emphasis": [
+           "battery",
+           "camera"
+          ]
+         },
+         "scores": {
+          "price": [
+           0.562,
+           1
+          ],
+          "battery": [
+           0.85,
+           1
+          ],
+          "camera": [
+           1,
+           0.25
+          ],
+          "front": [
+           1,
+           0.5
+          ],
+          "ram": [
+           1,
+           0.75
+          ],
+          "storage": [
+           1,
+           0.5
+          ],
+          "performance": [
+           1,
+           0.653
+          ],
+          "display": [
+           1,
+           0.75
+          ]
+         }
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "explain_topic",
+        "status": "ok",
+        "input": {
+         "topic": "processor",
+         "question": "Processor kya hota hai?"
+        },
+        "summary": "explained processor (glossary)",
+        "durationMs": 0.33
+       }
+      ],
+      "stateSummary": {
+       "view": "comparison",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [
+        "rdm-tide-n13p",
+        "viv-lume-y28"
+       ],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "explain"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "Pehla wala select karo",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-9",
+      "revision": 9,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "Redmi Tide Note 13 Pro चुना, 1 फ़ोन, कुल 23,999 रुपये। यह सिर्फ़ demo order है। Confirm करने के लिए \"हाँ, confirm करो\" बोलिए।",
+      "ui": [
+       {
+        "id": "order-cf_79abf186a6a14d058877",
+        "actions": [
+         {
+          "id": "confirm-cf_79abf186a6a14d058877",
+          "action": "confirm_order",
+          "label": "Demo order confirm करें",
+          "input": {
+           "confirmationId": "cf_79abf186a6a14d058877"
+          },
+          "style": "primary",
+          "requiresConfirmation": true
+         },
+         {
+          "id": "qty-inc",
+          "action": "update_quantity",
+          "label": "+1",
+          "input": {
+           "quantity": 2
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "cancel",
+          "action": "cancel_order",
+          "label": "Cancel",
+          "input": {},
+          "style": "danger",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "order_summary",
+        "props": {
+         "confirmationId": "cf_79abf186a6a14d058877",
+         "product": {
+          "id": "rdm-tide-n13p",
+          "brand": "Redmi",
+          "model": "Tide Note 13 Pro",
+          "priceInr": 23999,
+          "batteryMah": 5100,
+          "rearCameraMp": 200,
+          "ramGb": 8,
+          "storageGb": 256,
+          "chipset": "Upper mid-range 4nm octa-core",
+          "display": "6.67\" 1.5K AMOLED",
+          "stock": 14,
+          "performanceScore": 72,
+          "accent": "#e67e22",
+          "isDemo": true,
+          "reasons": []
+         },
+         "quantity": 1,
+         "unitPriceInr": 23999,
+         "totalInr": 23999,
+         "status": "draft",
+         "note": "Simulated checkout · कोई payment, address या delivery नहीं · Demo data"
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "select_product",
+        "status": "ok",
+        "input": {
+         "productId": "rdm-tide-n13p"
+        },
+        "summary": "draft rdm-tide-n13p x1 = 23999",
+        "durationMs": 0.19
+       }
+      ],
+      "stateSummary": {
+       "view": "checkout",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [
+        "rdm-tide-n13p",
+        "viv-lume-y28"
+       ],
+       "selectedProductId": "rdm-tide-n13p",
+       "draft": {
+        "productId": "rdm-tide-n13p",
+        "quantity": 1,
+        "unitPriceInr": 23999,
+        "totalInr": 23999
+       },
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": {
+       "confirmationId": "cf_79abf186a6a14d058877",
+       "draftRevision": 9,
+       "productId": "rdm-tide-n13p",
+       "quantity": 1,
+       "totalInr": 23999
+      },
+      "inference": {
+       "source": "rules",
+       "intentType": "select"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "Do chahiye",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-10",
+      "revision": 10,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "Quantity 2 कर दी। Tide Note 13 Pro, कुल 47,998 रुपये। Confirm करें?",
+      "ui": [
+       {
+        "id": "order-cf_bcb5545d2f6047589df2",
+        "actions": [
+         {
+          "id": "confirm-cf_bcb5545d2f6047589df2",
+          "action": "confirm_order",
+          "label": "Demo order confirm करें",
+          "input": {
+           "confirmationId": "cf_bcb5545d2f6047589df2"
+          },
+          "style": "primary",
+          "requiresConfirmation": true
+         },
+         {
+          "id": "qty-dec",
+          "action": "update_quantity",
+          "label": "−1",
+          "input": {
+           "quantity": 1
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "qty-inc",
+          "action": "update_quantity",
+          "label": "+1",
+          "input": {
+           "quantity": 3
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "cancel",
+          "action": "cancel_order",
+          "label": "Cancel",
+          "input": {},
+          "style": "danger",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "order_summary",
+        "props": {
+         "confirmationId": "cf_bcb5545d2f6047589df2",
+         "product": {
+          "id": "rdm-tide-n13p",
+          "brand": "Redmi",
+          "model": "Tide Note 13 Pro",
+          "priceInr": 23999,
+          "batteryMah": 5100,
+          "rearCameraMp": 200,
+          "ramGb": 8,
+          "storageGb": 256,
+          "chipset": "Upper mid-range 4nm octa-core",
+          "display": "6.67\" 1.5K AMOLED",
+          "stock": 14,
+          "performanceScore": 72,
+          "accent": "#e67e22",
+          "isDemo": true,
+          "reasons": []
+         },
+         "quantity": 2,
+         "unitPriceInr": 23999,
+         "totalInr": 47998,
+         "status": "draft",
+         "note": "Simulated checkout · कोई payment, address या delivery नहीं · Demo data"
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "update_quantity",
+        "status": "ok",
+        "input": {
+         "quantity": 2
+        },
+        "summary": "draft rdm-tide-n13p x2 = 47998",
+        "durationMs": 0.19
+       }
+      ],
+      "stateSummary": {
+       "view": "checkout",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [
+        "rdm-tide-n13p",
+        "viv-lume-y28"
+       ],
+       "selectedProductId": "rdm-tide-n13p",
+       "draft": {
+        "productId": "rdm-tide-n13p",
+        "quantity": 2,
+        "unitPriceInr": 23999,
+        "totalInr": 47998
+       },
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": {
+       "confirmationId": "cf_bcb5545d2f6047589df2",
+       "draftRevision": 10,
+       "productId": "rdm-tide-n13p",
+       "quantity": 2,
+       "totalInr": 47998
+      },
+      "inference": {
+       "source": "rules",
+       "intentType": "update_quantity"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "Haan, confirm karo.",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-11",
+      "revision": 11,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "Demo order confirm हो गया। Reference UNF-0FDA30CF, कुल 47,998 रुपये। कोई असली payment या delivery नहीं हुई।",
+      "ui": [
+       {
+        "id": "receipt-UNF-0FDA30CF",
+        "actions": [
+         {
+          "id": "new-search",
+          "action": "show_results",
+          "label": "Results पर वापस",
+          "input": {},
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "receipt",
+        "props": {
+         "orderId": "34001c90-c608-4bb3-adc8-df3e4f55d2ed",
+         "reference": "UNF-0FDA30CF",
+         "lines": [
+          {
+           "productId": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "unitPriceInr": 23999,
+           "quantity": 2,
+           "lineTotalInr": 47998
+          }
+         ],
+         "totalInr": 47998,
+         "status": "simulated",
+         "createdAt": "2026-11-30T14:09:15.660Z",
+         "note": "यह simulated demo order है। कोई payment नहीं लिया गया, कोई delivery नहीं होगी।"
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "confirm_order",
+        "status": "ok",
+        "input": {
+         "confirmationId": "cf_bcb5545d2f6047589df2"
+        },
+        "summary": "simulated order UNF-0FDA30CF total 47998",
+        "durationMs": 0.54
+       }
+      ],
+      "stateSummary": {
+       "view": "receipt",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery",
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "iqo-zen-z9s",
+        "opl-nordic-ce",
+        "inf-zero-gt20"
+       ],
+       "comparisonIds": [
+        "rdm-tide-n13p",
+        "viv-lume-y28"
+       ],
+       "selectedProductId": "rdm-tide-n13p",
+       "draft": null,
+       "lastOrderReference": "UNF-0FDA30CF",
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "confirm"
+      },
+      "replayed": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "for-parents",
+   "turns": [
+    {
+     "transcript": "Mere papa ke liye 15 hazaar tak ka phone chahiye, battery achhi ho",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-1",
+      "revision": 1,
+      "mode": "local",
+      "locale": "hi-IN",
+      "speechText": "15,000 रुपये तक battery के हिसाब से ये 6 फ़ोन मिले। सबसे ऊपर Samsung Galaxy Nova F15 है, 6000 mAh battery और 50 MP camera के साथ।",
+      "ui": [
+       {
+        "id": "results",
+        "actions": [
+         {
+          "id": "compare-top2",
+          "action": "compare_products",
+          "label": "पहले दो compare करें",
+          "input": {
+           "productIds": [
+            "sam-nova-f15",
+            "mot-arc-g64"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "product_grid",
+        "props": {
+         "title": "6 फ़ोन आपकी शर्तों पर",
+         "subtitle": "Demo catalog · काल्पनिक मॉडल · MP सिर्फ़ spec है, camera quality का सबूत नहीं",
+         "filters": [
+          {
+           "key": "maxPrice",
+           "label": "₹15,000 तक"
+          },
+          {
+           "key": "priority:battery",
+           "label": "1. battery"
+          }
+         ],
+         "products": [
+          {
+           "id": "sam-nova-f15",
+           "brand": "Samsung",
+           "model": "Galaxy Nova F15",
+           "priceInr": 12999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.5\" FHD+ AMOLED",
+           "stock": 20,
+           "performanceScore": 52,
+           "accent": "#2b4c7e",
+           "isDemo": true,
+           "position": 1,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery"
+           ]
+          },
+          {
+           "id": "mot-arc-g64",
+           "brand": "Motorola",
+           "model": "Arc G64",
+           "priceInr": 14999,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.5\" FHD+ LCD",
+           "stock": 22,
+           "performanceScore": 57,
+           "accent": "#0e6655",
+           "isDemo": true,
+           "position": 2,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery"
+           ]
+          },
+          {
+           "id": "viv-lume-y28",
+           "brand": "Vivo",
+           "model": "Lume Y28",
+           "priceInr": 13499,
+           "batteryMah": 6000,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.56\" HD+ LCD",
+           "stock": 26,
+           "performanceScore": 47,
+           "accent": "#2874a6",
+           "isDemo": true,
+           "position": 3,
+           "reasons": [
+            "6000 mAh — इस list में सबसे बड़ी battery"
+           ]
+          },
+          {
+           "id": "inf-zero-hot40",
+           "brand": "Infinix",
+           "model": "Zero Hot 40",
+           "priceInr": 12999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Entry 12nm octa-core",
+           "display": "6.78\" FHD+ LCD",
+           "stock": 28,
+           "performanceScore": 50,
+           "accent": "#5b2c6f",
+           "isDemo": true,
+           "position": 4,
+           "reasons": [
+            "5000 mAh battery"
+           ]
+          },
+          {
+           "id": "rlm-flare-n65",
+           "brand": "Realme",
+           "model": "Flare N65",
+           "priceInr": 11999,
+           "batteryMah": 5000,
+           "rearCameraMp": 50,
+           "ramGb": 4,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.67\" HD+ LCD",
+           "stock": 35,
+           "performanceScore": 45,
+           "accent": "#b8860b",
+           "isDemo": true,
+           "position": 5,
+           "reasons": [
+            "5000 mAh battery"
+           ]
+          },
+          {
+           "id": "poc-pulse-m6",
+           "brand": "Poco",
+           "model": "Pulse M6",
+           "priceInr": 10999,
+           "batteryMah": 5030,
+           "rearCameraMp": 50,
+           "ramGb": 6,
+           "storageGb": 128,
+           "chipset": "Entry 6nm octa-core",
+           "display": "6.74\" HD+ LCD",
+           "stock": 33,
+           "performanceScore": 42,
+           "accent": "#f1c40f",
+           "isDemo": true,
+           "position": 6,
+           "reasons": [
+            "5030 mAh battery"
+           ]
+          }
+         ],
+         "productActions": {
+          "sam-nova-f15": [
+           {
+            "id": "select-sam-nova-f15",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "sam-nova-f15"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "mot-arc-g64": [
+           {
+            "id": "select-mot-arc-g64",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "mot-arc-g64"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "viv-lume-y28": [
+           {
+            "id": "select-viv-lume-y28",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "viv-lume-y28"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-hot40": [
+           {
+            "id": "select-inf-zero-hot40",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "inf-zero-hot40"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "rlm-flare-n65": [
+           {
+            "id": "select-rlm-flare-n65",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "rlm-flare-n65"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "poc-pulse-m6": [
+           {
+            "id": "select-poc-pulse-m6",
+            "action": "select_product",
+            "label": "चुनें",
+            "input": {
+             "productId": "poc-pulse-m6"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "grid",
+          "density": "simple",
+          "emphasis": [
+           "battery"
+          ]
+         },
+         "changes": []
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "set_presentation",
+        "status": "ok",
+        "input": {
+         "density": "simple",
+         "announce": false
+        },
+        "summary": "presentation {\"layout\":\"grid\",\"density\":\"simple\",\"comparisonLayout\":null}",
+        "durationMs": 0.01
+       },
+       {
+        "action": "search_products",
+        "status": "ok",
+        "input": {
+         "mode": "search",
+         "maxPriceInr": 15000,
+         "priorities": [
+          "battery"
+         ]
+        },
+        "summary": "9 matches; showing 6: sam-nova-f15, mot-arc-g64, viv-lume-y28, inf-zero-hot40, rlm-flare-n65, poc-pulse-m6",
+        "durationMs": 0.08
+       }
+      ],
+      "stateSummary": {
+       "view": "results",
+       "filters": {
+        "maxPriceInr": 15000,
+        "minPriceInr": null,
+        "excludedBrands": [],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "battery"
+       ],
+       "visibleProductIds": [
+        "sam-nova-f15",
+        "mot-arc-g64",
+        "viv-lume-y28",
+        "inf-zero-hot40",
+        "rlm-flare-n65",
+        "poc-pulse-m6"
+       ],
+       "comparisonIds": [],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "hi-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "search"
+      },
+      "replayed": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "english",
+   "turns": [
+    {
+     "transcript": "I need a phone under 25k with a great camera, no Samsung please",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-1",
+      "revision": 1,
+      "mode": "local",
+      "locale": "en-IN",
+      "speechText": "Here are 6 phones under 25,000 rupees ranked for camera. Top pick: the Redmi Tide Note 13 Pro with a 5100 mAh battery and 200 MP camera.",
+      "ui": [
+       {
+        "id": "results",
+        "actions": [
+         {
+          "id": "compare-top2",
+          "action": "compare_products",
+          "label": "Compare top 2",
+          "input": {
+           "productIds": [
+            "rdm-tide-n13p",
+            "inf-zero-gt20"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         },
+         {
+          "id": "unexclude-all",
+          "action": "search_products",
+          "label": "Show Samsung again",
+          "input": {
+           "mode": "update_filters",
+           "unexcludeBrands": [
+            "Samsung"
+           ]
+          },
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "product_grid",
+        "props": {
+         "title": "6 phones match",
+         "subtitle": "Demo catalog · fictional models · MP is a spec, not proof of camera quality",
+         "filters": [
+          {
+           "key": "maxPrice",
+           "label": "Up to ₹25,000"
+          },
+          {
+           "key": "exclude:Samsung",
+           "label": "No Samsung"
+          },
+          {
+           "key": "priority:camera",
+           "label": "1. camera"
+          }
+         ],
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": [
+            "200 MP rear camera — highest MP here"
+           ]
+          },
+          {
+           "id": "inf-zero-gt20",
+           "brand": "Infinix",
+           "model": "Zero GT 20",
+           "priceInr": 19999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 12,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 6nm octa-core",
+           "display": "6.78\" FHD+ AMOLED",
+           "stock": 3,
+           "performanceScore": 68,
+           "accent": "#4a235a",
+           "isDemo": true,
+           "position": 2,
+           "reasons": [
+            "108 MP rear camera",
+            "Only 3 left (demo stock)"
+           ]
+          },
+          {
+           "id": "rdm-tide-n13",
+           "brand": "Redmi",
+           "model": "Tide Note 13",
+           "priceInr": 16999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.67\" FHD+ AMOLED",
+           "stock": 30,
+           "performanceScore": 60,
+           "accent": "#d35400",
+           "isDemo": true,
+           "position": 3,
+           "reasons": [
+            "108 MP rear camera"
+           ]
+          },
+          {
+           "id": "inf-zero-hot40",
+           "brand": "Infinix",
+           "model": "Zero Hot 40",
+           "priceInr": 12999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Entry 12nm octa-core",
+           "display": "6.78\" FHD+ LCD",
+           "stock": 28,
+           "performanceScore": 50,
+           "accent": "#5b2c6f",
+           "isDemo": true,
+           "position": 4,
+           "reasons": [
+            "108 MP rear camera"
+           ]
+          },
+          {
+           "id": "rlm-flare-12",
+           "brand": "Realme",
+           "model": "Flare 12",
+           "priceInr": 15999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 8,
+           "storageGb": 128,
+           "chipset": "Mid-range 6nm octa-core",
+           "display": "6.72\" FHD+ LCD",
+           "stock": 20,
+           "performanceScore": 58,
+           "accent": "#a67c00",
+           "isDemo": true,
+           "position": 5,
+           "reasons": [
+            "108 MP rear camera"
+           ]
+          },
+          {
+           "id": "poc-pulse-x6",
+           "brand": "Poco",
+           "model": "Pulse X6",
+           "priceInr": 19499,
+           "batteryMah": 5100,
+           "rearCameraMp": 64,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 24,
+           "performanceScore": 71,
+           "accent": "#d4ac0d",
+           "isDemo": true,
+           "position": 6,
+           "reasons": [
+            "64 MP rear camera"
+           ]
+          }
+         ],
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "Select",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-gt20": [
+           {
+            "id": "select-inf-zero-gt20",
+            "action": "select_product",
+            "label": "Select",
+            "input": {
+             "productId": "inf-zero-gt20"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "rdm-tide-n13": [
+           {
+            "id": "select-rdm-tide-n13",
+            "action": "select_product",
+            "label": "Select",
+            "input": {
+             "productId": "rdm-tide-n13"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-hot40": [
+           {
+            "id": "select-inf-zero-hot40",
+            "action": "select_product",
+            "label": "Select",
+            "input": {
+             "productId": "inf-zero-hot40"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "rlm-flare-12": [
+           {
+            "id": "select-rlm-flare-12",
+            "action": "select_product",
+            "label": "Select",
+            "input": {
+             "productId": "rlm-flare-12"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "poc-pulse-x6": [
+           {
+            "id": "select-poc-pulse-x6",
+            "action": "select_product",
+            "label": "Select",
+            "input": {
+             "productId": "poc-pulse-x6"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "grid",
+          "density": "comfortable",
+          "emphasis": [
+           "camera"
+          ]
+         },
+         "changes": []
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "search_products",
+        "status": "ok",
+        "input": {
+         "mode": "search",
+         "maxPriceInr": 25000,
+         "excludeBrands": [
+          "Samsung"
+         ],
+         "priorities": [
+          "camera"
+         ]
+        },
+        "summary": "25 matches; showing 6: rdm-tide-n13p, inf-zero-gt20, rdm-tide-n13, inf-zero-hot40, rlm-flare-12, poc-pulse-x6",
+        "durationMs": 0.11
+       }
+      ],
+      "stateSummary": {
+       "view": "results",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "inf-zero-gt20",
+        "rdm-tide-n13",
+        "inf-zero-hot40",
+        "rlm-flare-12",
+        "poc-pulse-x6"
+       ],
+       "comparisonIds": [],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "en-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "search"
+      },
+      "replayed": false
+     }
+    },
+    {
+     "transcript": "compare the first two in a table",
+     "response": {
+      "sessionId": "recorded-session",
+      "turnId": "recorded-2",
+      "revision": 2,
+      "mode": "local",
+      "locale": "en-IN",
+      "speechText": "Comparing Tide Note 13 Pro and Zero GT 20: Tide Note 13 Pro has the bigger battery, Tide Note 13 Pro has more camera megapixels, Zero GT 20 is the cheapest.",
+      "ui": [
+       {
+        "id": "comparison-rdm-tide-n13p-inf-zero-gt20",
+        "actions": [
+         {
+          "id": "back-to-results",
+          "action": "show_results",
+          "label": "All results",
+          "input": {},
+          "style": "secondary",
+          "requiresConfirmation": false
+         }
+        ],
+        "type": "comparison_table",
+        "props": {
+         "title": "Comparison",
+         "products": [
+          {
+           "id": "rdm-tide-n13p",
+           "brand": "Redmi",
+           "model": "Tide Note 13 Pro",
+           "priceInr": 23999,
+           "batteryMah": 5100,
+           "rearCameraMp": 200,
+           "ramGb": 8,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 4nm octa-core",
+           "display": "6.67\" 1.5K AMOLED",
+           "stock": 14,
+           "performanceScore": 72,
+           "accent": "#e67e22",
+           "isDemo": true,
+           "position": 1,
+           "reasons": []
+          },
+          {
+           "id": "inf-zero-gt20",
+           "brand": "Infinix",
+           "model": "Zero GT 20",
+           "priceInr": 19999,
+           "batteryMah": 5000,
+           "rearCameraMp": 108,
+           "ramGb": 12,
+           "storageGb": 256,
+           "chipset": "Upper mid-range 6nm octa-core",
+           "display": "6.78\" FHD+ AMOLED",
+           "stock": 3,
+           "performanceScore": 68,
+           "accent": "#4a235a",
+           "isDemo": true,
+           "position": 2,
+           "reasons": []
+          }
+         ],
+         "rows": [
+          {
+           "key": "price",
+           "label": "Price",
+           "values": [
+            "₹23,999",
+            "₹19,999"
+           ],
+           "bestIndex": 1
+          },
+          {
+           "key": "battery",
+           "label": "Battery",
+           "values": [
+            "5100 mAh",
+            "5000 mAh"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "camera",
+           "label": "Rear camera",
+           "values": [
+            "200 MP",
+            "108 MP"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "front",
+           "label": "Front camera",
+           "values": [
+            "16 MP",
+            "32 MP"
+           ],
+           "bestIndex": 1
+          },
+          {
+           "key": "ram",
+           "label": "RAM",
+           "values": [
+            "8 GB",
+            "12 GB"
+           ],
+           "bestIndex": 1
+          },
+          {
+           "key": "storage",
+           "label": "Storage",
+           "values": [
+            "256 GB",
+            "256 GB"
+           ],
+           "bestIndex": null
+          },
+          {
+           "key": "chipset",
+           "label": "Processor",
+           "values": [
+            "Upper mid-range 4nm octa-core",
+            "Upper mid-range 6nm octa-core"
+           ],
+           "bestIndex": null
+          },
+          {
+           "key": "performance",
+           "label": "Demo performance score",
+           "values": [
+            "72/100",
+            "68/100"
+           ],
+           "bestIndex": 0
+          },
+          {
+           "key": "display",
+           "label": "Display",
+           "values": [
+            "6.67\" 1.5K AMOLED, 120 Hz",
+            "6.78\" FHD+ AMOLED, 120 Hz"
+           ],
+           "bestIndex": null
+          },
+          {
+           "key": "5g",
+           "label": "5G",
+           "values": [
+            "Yes",
+            "Yes"
+           ],
+           "bestIndex": null
+          },
+          {
+           "key": "stock",
+           "label": "Demo stock",
+           "values": [
+            "14",
+            "3"
+           ],
+           "bestIndex": 0
+          }
+         ],
+         "note": "Highlighted = best in row. Performance score is a demo tier, not a benchmark. MP does not prove camera quality.",
+         "productActions": {
+          "rdm-tide-n13p": [
+           {
+            "id": "select-rdm-tide-n13p",
+            "action": "select_product",
+            "label": "Select this",
+            "input": {
+             "productId": "rdm-tide-n13p"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ],
+          "inf-zero-gt20": [
+           {
+            "id": "select-inf-zero-gt20",
+            "action": "select_product",
+            "label": "Select this",
+            "input": {
+             "productId": "inf-zero-gt20"
+            },
+            "style": "primary",
+            "requiresConfirmation": false
+           }
+          ]
+         },
+         "presentation": {
+          "layout": "table",
+          "density": "comfortable",
+          "emphasis": [
+           "camera"
+          ]
+         },
+         "scores": {
+          "price": [
+           0.833,
+           1
+          ],
+          "battery": [
+           1,
+           0.98
+          ],
+          "camera": [
+           1,
+           0.54
+          ],
+          "front": [
+           0.5,
+           1
+          ],
+          "ram": [
+           0.667,
+           1
+          ],
+          "storage": [
+           1,
+           1
+          ],
+          "performance": [
+           1,
+           0.944
+          ],
+          "display": [
+           1,
+           1
+          ]
+         }
+        }
+       }
+      ],
+      "actionTrace": [
+       {
+        "action": "set_presentation",
+        "status": "ok",
+        "input": {
+         "comparisonLayout": "table",
+         "announce": false
+        },
+        "summary": "presentation {\"layout\":\"grid\",\"density\":\"comfortable\",\"comparisonLayout\":\"table\"}",
+        "durationMs": 0.01
+       },
+       {
+        "action": "compare_products",
+        "status": "ok",
+        "input": {
+         "productIds": [
+          "rdm-tide-n13p",
+          "inf-zero-gt20"
+         ]
+        },
+        "summary": "comparing rdm-tide-n13p, inf-zero-gt20",
+        "durationMs": 0.03
+       }
+      ],
+      "stateSummary": {
+       "view": "comparison",
+       "filters": {
+        "maxPriceInr": 25000,
+        "minPriceInr": null,
+        "excludedBrands": [
+         "Samsung"
+        ],
+        "includedBrands": [],
+        "minRamGb": null,
+        "minStorageGb": null
+       },
+       "priorities": [
+        "camera"
+       ],
+       "visibleProductIds": [
+        "rdm-tide-n13p",
+        "inf-zero-gt20",
+        "rdm-tide-n13",
+        "inf-zero-hot40",
+        "rlm-flare-12",
+        "poc-pulse-x6"
+       ],
+       "comparisonIds": [
+        "rdm-tide-n13p",
+        "inf-zero-gt20"
+       ],
+       "selectedProductId": null,
+       "draft": null,
+       "lastOrderReference": null,
+       "locale": "en-IN"
+      },
+      "pendingConfirmation": null,
+      "inference": {
+       "source": "rules",
+       "intentType": "compare"
+      },
+      "replayed": false
+     }
+    }
+   ]
+  }
+ ]
+}
