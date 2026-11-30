@@ -17,7 +17,7 @@ function CompactProductGrid({ component, onAction }: UnformComponentProps<"produ
         <h2 id={`${component.id}-title`} className="font-display text-xl font-semibold leading-tight">
           {props.title}
         </h2>
-        {props.subtitle && <p className="text-sm text-muted">{props.subtitle}</p>}
+        {props.subtitle && <p className="text-sm text-subtle">{props.subtitle}</p>}
         {component.actions.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {component.actions.map((a) => (

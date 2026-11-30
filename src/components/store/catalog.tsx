@@ -111,14 +111,14 @@ export function Catalog({
           <h1 id="catalog-title" className="text-2xl font-semibold tracking-tight">
             Smartphones
           </h1>
-          <p className="mt-0.5 text-sm text-muted" aria-live="polite">
+          <p className="mt-0.5 text-sm text-subtle" aria-live="polite">
             {products ? `Showing ${visible.length} of ${products.length} demo phones` : loadError ? "Could not load the catalog" : "Loading catalog…"}
           </p>
         </div>
         {filtered ? (
           <button
             type="button"
-            className="min-h-10 text-sm font-medium text-accent underline-offset-2 hover:underline"
+            className="min-h-10 text-sm font-medium text-brand underline-offset-2 hover:underline"
             onClick={() => {
               setQuery("");
               setBrand("all");
@@ -134,7 +134,7 @@ export function Catalog({
       <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-line bg-paper p-3 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5" role="group" aria-label="Filter and sort">
         <label className="relative sm:col-span-2 xl:col-span-4 2xl:col-span-1">
           <span className="sr-only">Search phones</span>
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-subtle" aria-hidden />
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search model or chipset" className={clsx(selectCls, "pl-9")} />
         </label>
         <label>
@@ -183,7 +183,7 @@ export function Catalog({
         </label>
       </div>
 
-      {notice && <p className="mt-3 text-xs text-muted">{notice}</p>}
+      {notice && <p className="mt-3 text-xs text-subtle">{notice}</p>}
       {loadError && (
         <p role="alert" className="mt-4 rounded-lg bg-danger-soft px-4 py-3 text-sm text-danger">
           Catalog unavailable: {loadError}
@@ -206,7 +206,7 @@ export function Catalog({
                     <PhoneArt accent={p.accent} label={`${p.brand} ${p.model} catalog listing`} size={88} variant={variantFor(p.id)} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-muted">{p.brand}</p>
+                    <p className="text-xs text-subtle">{p.brand}</p>
                     <h2 className="text-base font-semibold leading-snug">
                       {p.model} ({p.ramGb}GB/{p.storageGb}GB)
                     </h2>
@@ -222,7 +222,7 @@ export function Catalog({
                       )}
                     </div>
                     {unformPos >= 0 && (
-                      <p className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium text-accent">
+                      <p className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-brand-soft px-1.5 py-0.5 text-[11px] font-medium text-brand">
                         <Sparkles size={11} aria-hidden /> #{unformPos + 1} in Unform&apos;s list
                       </p>
                     )}
@@ -230,18 +230,18 @@ export function Catalog({
                 </div>
                 <ul className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line px-4 py-3 text-[13px] text-ink-2">
                   <li className="flex items-center gap-1.5">
-                    <BatteryFull size={14} className="text-muted" aria-hidden /> {p.batteryMah} mAh
+                    <BatteryFull size={14} className="text-subtle" aria-hidden /> {p.batteryMah} mAh
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <Camera size={14} className="text-muted" aria-hidden /> {p.rearCameraMp} MP rear
+                    <Camera size={14} className="text-subtle" aria-hidden /> {p.rearCameraMp} MP rear
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <MemoryStick size={14} className="text-muted" aria-hidden /> {p.ramGb} GB RAM
+                    <MemoryStick size={14} className="text-subtle" aria-hidden /> {p.ramGb} GB RAM
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <Cpu size={14} className="text-muted" aria-hidden /> Score {p.performanceScore}
+                    <Cpu size={14} className="text-subtle" aria-hidden /> Score {p.performanceScore}
                   </li>
-                  <li className="col-span-2 truncate text-muted" title={`${p.chipset} · ${p.display}`}>
+                  <li className="col-span-2 truncate text-subtle" title={`${p.chipset} · ${p.display}`}>
                     {p.chipset} · {p.display}
                   </li>
                 </ul>
@@ -256,7 +256,7 @@ export function Catalog({
                     />
                     Compare
                   </label>
-                  <Button size="sm" variant="secondary" disabled={busy || p.stock === 0} onClick={() => onAskSelect(p)} className="border-accent/40 text-accent hover:border-accent">
+                  <Button size="sm" variant="secondary" disabled={busy || p.stock === 0} onClick={() => onAskSelect(p)} className="border-brand/40 text-brand hover:border-brand">
                     <Sparkles size={14} aria-hidden /> Ask Unform to select
                   </Button>
                 </div>

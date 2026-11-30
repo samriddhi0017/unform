@@ -48,6 +48,8 @@ function state(overrides: Partial<SessionState> = {}): SessionState {
     locale: "en-IN",
     recentTurns: [],
     lastSpeechText: "",
+    presentation: { layout: "grid", density: "comfortable", comparisonLayout: null },
+    lastChanges: [],
     ...overrides,
   };
 }

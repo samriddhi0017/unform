@@ -41,7 +41,7 @@ export function Pill({ children, tone = "neutral", className, title }: { childre
       className={clsx(
         "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
         tone === "neutral" && "bg-black/[0.05] text-ink-2",
-        tone === "accent" && "bg-accent-soft text-accent",
+        tone === "accent" && "bg-brand-soft text-brand",
         tone === "ok" && "bg-ok-soft text-ok",
         tone === "warn" && "bg-warn-soft text-warn",
         tone === "danger" && "bg-danger-soft text-danger",
@@ -55,7 +55,7 @@ export function Pill({ children, tone = "neutral", className, title }: { childre
 
 export function DemoTag({ className }: { className?: string }) {
   return (
-    <span className={clsx("rounded-md border border-dashed border-line-strong px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted", className)}>
+    <span className={clsx("rounded-md border border-dashed border-line-strong px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-subtle", className)}>
       Demo data
     </span>
   );

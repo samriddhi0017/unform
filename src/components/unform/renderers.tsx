@@ -27,7 +27,7 @@ function ActionButtons({ actions, onAction, busy, size = "md" }: { actions: Acti
 function Spec({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <li className="flex items-center gap-1.5 text-[13px] text-ink-2">
-      <span className="text-muted" aria-hidden>
+      <span className="text-subtle" aria-hidden>
         {icon}
       </span>
       {children}
@@ -48,7 +48,7 @@ export function ProductTile({ p, actions, onAction, busy, compact = false }: { p
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted">{p.brand}</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-subtle">{p.brand}</p>
           <h3 className="font-display text-lg font-semibold leading-tight">{p.model}</h3>
           <p className="tabular mt-1 font-display text-2xl font-semibold">{formatInr(p.priceInr)}</p>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -65,12 +65,12 @@ export function ProductTile({ p, actions, onAction, busy, compact = false }: { p
         </Spec>
         <Spec icon={<Cpu size={15} />}>Score {p.performanceScore}</Spec>
       </ul>
-      {!compact && <p className="text-[13px] leading-snug text-muted">{p.chipset} · {p.display}</p>}
+      {!compact && <p className="text-[13px] leading-snug text-subtle">{p.chipset} · {p.display}</p>}
       {p.reasons.length > 0 && (
         <ul className="space-y-1 border-t border-line pt-3">
           {p.reasons.map((r) => (
             <li key={r} className="flex gap-2 text-[13px] leading-snug text-ink-2">
-              <Check size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+              <Check size={14} className="mt-0.5 shrink-0 text-brand" aria-hidden />
               {r}
             </li>
           ))}
@@ -93,7 +93,7 @@ function ProductGrid({ component, onAction }: UnformComponentProps<"product_grid
           <h2 id={`${component.id}-title`} className="font-display text-2xl font-semibold">
             {props.title}
           </h2>
-          {props.subtitle && <p className="mt-1 text-sm text-muted">{props.subtitle}</p>}
+          {props.subtitle && <p className="mt-1 text-sm text-subtle">{props.subtitle}</p>}
         </div>
         <ActionButtons actions={component.actions} onAction={onAction} busy={busy} size="sm" />
       </header>
@@ -144,7 +144,7 @@ function ComparisonTable({ component, onAction }: UnformComponentProps<"comparis
           <caption className="sr-only">Side-by-side comparison of {props.products.map((p) => p.model).join(", ")}</caption>
           <thead>
             <tr>
-              <th scope="col" className="w-36 px-5 py-4 align-bottom text-xs font-medium uppercase tracking-wider text-muted">
+              <th scope="col" className="w-36 px-5 py-4 align-bottom text-xs font-medium uppercase tracking-wider text-subtle">
                 Spec
               </th>
               {props.products.map((p) => (
@@ -157,7 +157,7 @@ function ComparisonTable({ component, onAction }: UnformComponentProps<"comparis
                       </span>
                     </div>
                     <div>
-                      <p className="text-xs uppercase tracking-wider text-muted">{p.brand}</p>
+                      <p className="text-xs uppercase tracking-wider text-subtle">{p.brand}</p>
                       <p className="font-display text-base font-semibold leading-tight">{p.model}</p>
                     </div>
                   </div>
@@ -172,7 +172,7 @@ function ComparisonTable({ component, onAction }: UnformComponentProps<"comparis
                   {r.label}
                 </th>
                 {r.values.map((v, i) => (
-                  <td key={i} className={clsx("tabular px-4 py-3", r.bestIndex === i && "font-semibold text-accent")}>
+                  <td key={i} className={clsx("tabular px-4 py-3", r.bestIndex === i && "font-semibold text-brand")}>
                     {v}
                     {r.bestIndex === i && <span className="sr-only"> (best in row)</span>}
                   </td>
@@ -190,7 +190,7 @@ function ComparisonTable({ component, onAction }: UnformComponentProps<"comparis
           </tbody>
         </table>
       </div>
-      {props.note && <p className="border-t border-line px-5 py-3 text-xs text-muted">{props.note}</p>}
+      {props.note && <p className="border-t border-line px-5 py-3 text-xs text-subtle">{props.note}</p>}
     </Card>
   );
 }
@@ -198,14 +198,14 @@ function ComparisonTable({ component, onAction }: UnformComponentProps<"comparis
 function Explanation({ component }: UnformComponentProps<"explanation">) {
   const { props } = component;
   return (
-    <Card className="rise flex gap-4 border-accent/25 bg-accent-soft/50 p-5" aria-labelledby={`${component.id}-title`}>
-      <Lightbulb className="mt-1 shrink-0 text-accent" size={22} aria-hidden />
+    <Card className="rise flex gap-4 border-brand/25 bg-brand-soft/50 p-5" aria-labelledby={`${component.id}-title`}>
+      <Lightbulb className="mt-1 shrink-0 text-brand" size={22} aria-hidden />
       <div>
         <h2 id={`${component.id}-title`} className="font-display text-lg font-semibold">
           {props.title}
         </h2>
         <p className="mt-1 max-w-prose leading-relaxed text-ink-2">{props.body}</p>
-        <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-subtle">
           {props.source === "model" ? "Answer written by Gemini, grounded in catalog context" : props.source === "catalog" ? "Computed from demo catalog" : "From Unform glossary"}
         </p>
       </div>
@@ -250,17 +250,17 @@ function OrderSummary({ component, onAction }: UnformComponentProps<"order_summa
       <div className="flex items-center gap-4 px-5 py-5">
         <PhoneArt accent={p.accent} label={`${p.brand} ${p.model}`} size={80} variant={variantFor(p.id)} />
         <div className="flex-1">
-          <p className="text-xs uppercase tracking-wider text-muted">{p.brand}</p>
+          <p className="text-xs uppercase tracking-wider text-subtle">{p.brand}</p>
           <p className="font-display text-lg font-semibold">{p.model}</p>
-          <p className="text-sm text-muted">
+          <p className="text-sm text-subtle">
             {p.ramGb}/{p.storageGb} GB · {p.batteryMah} mAh · {p.rearCameraMp} MP
           </p>
         </div>
       </div>
       <dl className="tabular grid grid-cols-2 gap-y-2 border-t border-line px-5 py-4 text-[15px]">
-        <dt className="text-muted">Unit price</dt>
+        <dt className="text-subtle">Unit price</dt>
         <dd className="text-right">{formatInr(props.unitPriceInr)}</dd>
-        <dt className="text-muted">Quantity</dt>
+        <dt className="text-subtle">Quantity</dt>
         <dd className="text-right font-semibold" aria-live="polite">
           {props.quantity}
         </dd>
@@ -269,7 +269,7 @@ function OrderSummary({ component, onAction }: UnformComponentProps<"order_summa
       </dl>
       <div className="space-y-3 border-t border-line bg-porcelain/60 px-5 py-4">
         <ActionButtons actions={component.actions} onAction={onAction} busy={busy} />
-        <p className="flex items-start gap-2 text-xs text-muted">
+        <p className="flex items-start gap-2 text-xs text-subtle">
           <ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden />
           {props.note}
         </p>
@@ -308,7 +308,7 @@ function Receipt({ component, onAction }: UnformComponentProps<"receipt">) {
       </div>
       <div className="space-y-3 border-t border-line bg-porcelain/60 px-5 py-4">
         <p className="text-sm text-ink-2">{props.note}</p>
-        <p className="font-mono text-[11px] text-muted">
+        <p className="font-mono text-[11px] text-subtle">
           Order {props.orderId.slice(0, 8)}… · {new Date(props.createdAt).toLocaleString("en-IN")}
         </p>
         <ActionButtons actions={component.actions} onAction={onAction} busy={busy} size="sm" />
@@ -330,7 +330,7 @@ export function SafeFallback({ type, error }: UnformFallbackProps) {
   return (
     <Card className="p-4 text-sm text-ink-2">
       <p className="font-medium">Unsupported component “{type}”</p>
-      <p className="text-muted">It was not rendered because it failed validation: {error}</p>
+      <p className="text-subtle">It was not rendered because it failed validation: {error}</p>
     </Card>
   );
 }

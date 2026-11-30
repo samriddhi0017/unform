@@ -56,15 +56,15 @@ function TracePanel({ trace, turn }: { trace: TraceEntry[]; turn: TurnResponse }
   return (
     <details className="group rounded-2xl border border-line bg-paper/70 px-4 py-3 text-sm">
       <summary className="cursor-pointer select-none font-medium text-ink-2">
-        What Unform did <span className="text-muted">· {sourceLabel(turn)} · revision {turn.revision}</span>
+        What Unform did <span className="text-subtle">· {sourceLabel(turn)} · revision {turn.revision}</span>
       </summary>
       <ol className="mt-3 space-y-2 font-mono text-xs">
-        <li className="text-muted">intent: {turn.inference.intentType ?? "—"}</li>
-        {trace.length === 0 && <li className="text-muted">No action executed (clarification only).</li>}
+        <li className="text-subtle">intent: {turn.inference.intentType ?? "—"}</li>
+        {trace.length === 0 && <li className="text-subtle">No action executed (clarification only).</li>}
         {trace.map((t, i) => (
           <li key={i} className="rounded-lg bg-black/[0.03] p-2">
             <span className={clsx("font-semibold", t.status === "ok" ? "text-ok" : t.status === "skipped" ? "text-warn" : "text-danger")}>{t.status}</span> {t.action}({JSON.stringify(t.input)}) — {t.summary}{" "}
-            <span className="text-muted">{t.durationMs}ms</span>
+            <span className="text-subtle">{t.durationMs}ms</span>
           </li>
         ))}
       </ol>
@@ -153,7 +153,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link href="/" className="font-display text-xl font-bold tracking-tight">
-              unform<span className="text-accent">.</span>
+              unform<span className="text-brand">.</span>
             </Link>
             <ModeBadge caps={caps} ttsEngine={speech.engine} />
           </div>
@@ -185,7 +185,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
         <main className="min-w-0 flex-1 space-y-5" aria-live="polite" aria-busy={busy}>
           {welcome ? (
             <section className="mx-auto flex max-w-2xl flex-col items-center pt-[8vh] text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Demo · smartphone discovery</p>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">Demo · smartphone discovery</p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] sm:text-5xl">
                 {hi ? "बोलिए, कैसा फ़ोन चाहिए।" : "Say what phone you need."}
               </h1>
@@ -243,13 +243,13 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
                 <X size={18} />
               </button>
             </div>
-            {history.length === 0 && <p className="text-sm text-muted">Nothing yet.</p>}
+            {history.length === 0 && <p className="text-sm text-subtle">Nothing yet.</p>}
             <ol className="space-y-4">
               {history.map((h) => (
                 <li key={h.id} className="space-y-1.5 text-sm">
-                  <p className="rounded-2xl rounded-br-sm bg-accent-soft px-3 py-2 text-ink">{h.you}</p>
+                  <p className="rounded-2xl rounded-br-sm bg-brand-soft px-3 py-2 text-ink">{h.you}</p>
                   <p className="px-1 text-ink-2">{h.unform}</p>
-                  <p className="px-1 font-mono text-[10px] uppercase tracking-wider text-muted">{h.source === "gemini" ? "Gemini" : h.source === "ui_action" ? "tap" : "rules"}</p>
+                  <p className="px-1 font-mono text-[10px] uppercase tracking-wider text-subtle">{h.source === "gemini" ? "Gemini" : h.source === "ui_action" ? "tap" : "rules"}</p>
                 </li>
               ))}
             </ol>
@@ -276,13 +276,13 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
             </div>
           )}
           <label htmlFor="utterance" className="mb-1.5 flex items-center gap-2 text-[13px] text-ink-2">
-            <Info size={14} aria-hidden className="text-accent" />
+            <Info size={14} aria-hidden className="text-brand" />
             <span>
               <strong>Focus the input, activate Wispr Flow, speak, then send.</strong>{" "}
               <a className="underline decoration-line-strong underline-offset-2 hover:text-ink" href="https://wisprflow.ai/india" target="_blank" rel="noreferrer">
                 Get Flow
               </a>
-              <span className="hidden text-muted sm:inline"> · No Flow? Typing works as a manual fallback.</span>
+              <span className="hidden text-subtle sm:inline"> · No Flow? Typing works as a manual fallback.</span>
             </span>
           </label>
           <div className="flex items-end gap-2 rounded-3xl border border-line-strong bg-paper p-2 focus-within:border-ink">
@@ -300,7 +300,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
               rows={2}
               maxLength={600}
               placeholder={hi ? "जैसे: मुझे 20,000 तक का फ़ोन चाहिए, battery अच्छी हो…" : "e.g. I need a phone under 20,000 with a good battery…"}
-              className="max-h-40 min-h-12 flex-1 resize-none bg-transparent px-3 py-2 text-[17px] leading-snug outline-none focus-visible:outline-none placeholder:text-muted"
+              className="max-h-40 min-h-12 flex-1 resize-none bg-transparent px-3 py-2 text-[17px] leading-snug outline-none focus-visible:outline-none placeholder:text-subtle"
               aria-describedby="composer-hint"
             />
             <div className="flex items-center gap-1">
@@ -324,7 +324,7 @@ function Experience({ localePref, setLocalePref }: { localePref: LocalePreferenc
               </Button>
             </div>
           </div>
-          <p id="composer-hint" className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+          <p id="composer-hint" className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-subtle">
             <span className="hidden sm:inline">Enter to send · Shift+Enter for a new line · Nothing is sent until you press Send.</span>
             {caps?.tts !== "sarvam" && (
               <label className="inline-flex items-center gap-1.5">

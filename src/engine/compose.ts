@@ -79,6 +79,8 @@ export function composeUi(state: SessionState, byId: Map<string, Product>, local
           filters: filterChips(state.filters, state.priorities, locale),
           products: products.map((p, i) => toView(p, { position: i + 1, reasons: reasonsFor(p, state.priorities, products, locale) })),
           productActions,
+          presentation: { layout: state.presentation.layout, density: state.presentation.density, emphasis: state.priorities },
+          changes: state.lastChanges,
         },
       });
       break;
@@ -125,6 +127,12 @@ export function composeUi(state: SessionState, byId: Map<string, Product>, local
             ? "Highlighted = इस row में सबसे अच्छा। Performance score demo tier है, benchmark नहीं। MP camera quality का सबूत नहीं।"
             : "Highlighted = best in row. Performance score is a demo tier, not a benchmark. MP does not prove camera quality.",
           productActions,
+          presentation: {
+            layout: state.presentation.comparisonLayout ?? "bars",
+            density: state.presentation.density,
+            emphasis: state.priorities,
+          },
+          scores: comparisonScores(products),
         },
       });
       break;
@@ -184,4 +192,26 @@ export function composeUi(state: SessionState, byId: Map<string, Product>, local
 
   // Defensive: every component must validate against schema v1.
   return out.map((c) => UiComponentSchema.parse(c));
+}
+
+/** Normalised 0..1 scores per numeric row (higher = better; price inverted). */
+function comparisonScores(products: Product[]): Record<string, number[]> {
+  const norm = (vals: number[], higherBetter = true) => {
+    const max = Math.max(...vals);
+    const min = Math.min(...vals);
+    return vals.map((v) => {
+      const r = higherBetter ? v / (max || 1) : (min || 1) / (v || 1);
+      return Math.round(Math.max(0, Math.min(1, r)) * 1000) / 1000;
+    });
+  };
+  return {
+    price: norm(products.map((p) => p.priceInr), false),
+    battery: norm(products.map((p) => p.batteryMah)),
+    camera: norm(products.map((p) => p.rearCameraMp)),
+    front: norm(products.map((p) => p.frontCameraMp)),
+    ram: norm(products.map((p) => p.ramGb)),
+    storage: norm(products.map((p) => p.storageGb)),
+    performance: norm(products.map((p) => p.performanceScore)),
+    display: norm(products.map((p) => p.refreshRateHz)),
+  };
 }

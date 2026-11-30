@@ -37,7 +37,7 @@ export function DeveloperApp() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 space-y-16 px-4 py-10 sm:px-6">
       <header className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Developer</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">Developer</p>
         <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">Live capability inspector</h1>
         <p className="mt-3 text-lg leading-relaxed text-ink-2">
           The registered actions, component schema and endpoints of this running engine, plus a console that shows the exact JSON each turn returns. Nothing
@@ -58,7 +58,7 @@ export function DeveloperApp() {
         </nav>
       </header>
 
-      {caps.status === "loading" && <p className="text-muted">Loading GET /api/capabilities…</p>}
+      {caps.status === "loading" && <p className="text-subtle">Loading GET /api/capabilities…</p>}
       {caps.status === "error" && (
         <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-danger">
           GET /api/capabilities failed: {caps.message}

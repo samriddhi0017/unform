@@ -157,7 +157,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
           }}
         >
           <label htmlFor="dev-utterance" className="flex items-start gap-1.5 text-[13px] text-ink-2">
-            <Info size={14} aria-hidden className="mt-0.5 shrink-0 text-accent" />
+            <Info size={14} aria-hidden className="mt-0.5 shrink-0 text-brand" />
             <span>
               <strong>Send a turn.</strong> Focus the input, activate Wispr Flow, speak, then send. Typing also works.
             </span>
@@ -178,7 +178,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
             className="mt-2 w-full resize-y rounded-xl border border-line-strong bg-porcelain px-3 py-2 text-base outline-none focus:border-ink"
           />
           <div className="mt-2 flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] text-muted">POST /api/turn</span>
+            <span className="font-mono text-[11px] text-subtle">POST /api/turn</span>
             <Button type="submit" variant="primary" size="sm" disabled={busy || !text.trim()}>
               <Send size={14} aria-hidden /> {busy ? "Working" : "Send turn"}
             </Button>
@@ -234,7 +234,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
             </p>
           )}
           <div className="mt-2 flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] text-muted">POST /api/action · validated server-side</span>
+            <span className="font-mono text-[11px] text-subtle">POST /api/action · validated server-side</span>
             <Button type="submit" size="sm" disabled={busy || !action}>
               <Zap size={14} aria-hidden /> Invoke
             </Button>
@@ -255,7 +255,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
               Returned JSON
             </h3>
             {selected && (
-              <p className="font-mono text-[12px] text-muted">
+              <p className="font-mono text-[12px] text-subtle">
                 #{selected.id} {selected.method} {selected.path} · {selected.status ?? "no response"} · {selected.durationMs} ms
               </p>
             )}
@@ -276,7 +276,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
           {selected ? (
             <CodeBlock code={viewValue} title={`${selected.path} · ${view}${view === "full" ? " (session tokens redacted)" : ""}`} className="mt-2" />
           ) : (
-            <p className="mt-2 rounded-2xl border border-dashed border-line-strong p-6 text-sm text-muted">No requests yet.</p>
+            <p className="mt-2 rounded-2xl border border-dashed border-line-strong p-6 text-sm text-subtle">No requests yet.</p>
           )}
         </section>
 
@@ -304,7 +304,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
               ))}
             </div>
           </div>
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-1 text-xs text-subtle">
             {ui.length} component{ui.length === 1 ? "" : "s"} from response #{selected?.id ?? "—"}
             {selected && !isLatest ? ". This is an earlier response; its buttons act on the current session state." : "."}
           </p>
@@ -312,7 +312,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
             {ui.length ? (
               <UnformSurface ui={ui} components={renderer === "app" ? unformComponents : undefined} fallback={renderer === "app" ? SafeFallback : undefined} />
             ) : (
-              <p className="text-sm text-muted">This response has no ui components.</p>
+              <p className="text-sm text-subtle">This response has no ui components.</p>
             )}
           </div>
         </section>
@@ -322,7 +322,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 id="dev-log" className="font-display text-lg font-semibold">
             Request log{" "}
-            <span className="font-sans text-sm font-normal text-muted">
+            <span className="font-sans text-sm font-normal text-subtle">
               · {entries.length} request{entries.length === 1 ? "" : "s"}
               {errorCount ? ` · ${errorCount} failed` : ""}
             </span>
@@ -338,11 +338,11 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
             </Button>
           </div>
         </div>
-        <p className="mt-1 text-xs text-muted">Every row is a real request made by this page&apos;s SDK client. Select a row to inspect it.</p>
+        <p className="mt-1 text-xs text-subtle">Every row is a real request made by this page&apos;s SDK client. Select a row to inspect it.</p>
         <div className="mt-2 overflow-x-auto rounded-2xl border border-line bg-paper">
           <table className="w-full min-w-[640px] text-left text-[13px]">
             <caption className="sr-only">Requests made by the live console</caption>
-            <thead className="text-[11px] uppercase tracking-wider text-muted">
+            <thead className="text-[11px] uppercase tracking-wider text-subtle">
               <tr>
                 <th scope="col" className="px-3 py-2 font-medium">#</th>
                 <th scope="col" className="px-3 py-2 font-medium">Time</th>
@@ -355,7 +355,7 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
             <tbody>
               {entries.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-3 py-4 text-muted">
+                  <td colSpan={6} className="px-3 py-4 text-subtle">
                     No requests yet.
                   </td>
                 </tr>
@@ -363,19 +363,19 @@ export function LiveConsole({ recorder, actions }: { recorder: Recorder; actions
               {[...entries].reverse().map((e) => {
                 const failed = Boolean(e.failure) || (e.status ?? 0) >= 400;
                 return (
-                  <tr key={e.id} className={clsx("border-t border-line", selected?.id === e.id && "bg-accent-soft/60")}>
+                  <tr key={e.id} className={clsx("border-t border-line", selected?.id === e.id && "bg-brand-soft/60")}>
                     <td className="px-3 py-1.5 font-mono">
                       <button
                         type="button"
                         onClick={() => setPinnedId(e.id)}
                         aria-pressed={selected?.id === e.id}
                         aria-label={`Inspect request ${e.id}`}
-                        className="min-h-8 min-w-8 rounded-md font-semibold text-accent hover:bg-accent-soft"
+                        className="min-h-8 min-w-8 rounded-md font-semibold text-brand hover:bg-brand-soft"
                       >
                         {e.id}
                       </button>
                     </td>
-                    <td className="px-3 py-1.5 font-mono text-muted">{new Date(e.at).toLocaleTimeString("en-IN", { hour12: false })}</td>
+                    <td className="px-3 py-1.5 font-mono text-subtle">{new Date(e.at).toLocaleTimeString("en-IN", { hour12: false })}</td>
                     <td className="px-3 py-1.5 font-mono">
                       {e.method} {e.path}
                     </td>

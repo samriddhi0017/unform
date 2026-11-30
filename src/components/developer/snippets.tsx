@@ -169,7 +169,7 @@ export function Snippets() {
         </p>
         <CodeBlock code={SERVER} title="actions.ts" className="mt-3" maxHeight={false} />
       </div>
-      <p className="text-sm text-muted">
+      <p className="text-sm text-subtle">
         Full reference: <code className="font-mono">docs/sdk.md</code> in the repository, including endpoints, sessions, revisions and idempotency.
       </p>
     </div>

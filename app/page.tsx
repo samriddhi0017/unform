@@ -41,9 +41,9 @@ export default function Home() {
       <main className="flex-1">
         <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pt-20">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Voice-first interface engine</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">Voice-first interface engine</p>
             <h1 className="mt-4 font-display text-6xl font-bold leading-[0.95] sm:text-7xl lg:text-8xl">
-              Unform<span className="text-accent">.</span>
+              Unform<span className="text-brand">.</span>
             </h1>
             <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink-2 sm:text-2xl">
               Say what you want in Hindi, English or Hinglish. Unform turns it into validated actions and builds the interface for that task.
@@ -68,7 +68,7 @@ export default function Home() {
                 <Code2 size={18} aria-hidden /> Developer inspector
               </Link>
             </div>
-            <p className="mt-6 text-sm text-muted">First demo: smartphone discovery, comparison and a simulated checkout.</p>
+            <p className="mt-6 text-sm text-subtle">First demo: smartphone discovery, comparison and a simulated checkout.</p>
           </div>
           <SampleTurn />
         </section>
@@ -81,7 +81,7 @@ export default function Home() {
             <ol className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {steps.map((s, i) => (
                 <li key={s.title} className="border-t-2 border-ink pt-4">
-                  <p className="font-mono text-xs text-accent">0{i + 1}</p>
+                  <p className="font-mono text-xs text-brand">0{i + 1}</p>
                   <h3 className="mt-1 font-display text-xl font-semibold">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.body}</p>
                 </li>
@@ -108,7 +108,7 @@ export default function Home() {
                 components with <code className="rounded bg-black/[0.05] px-1.5 py-0.5 font-mono text-[0.85em]">@unform-ai/react</code> or their own
                 design system.
               </p>
-              <Link href="/developer" className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-accent underline-offset-4 hover:underline">
+              <Link href="/developer" className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-brand underline-offset-4 hover:underline">
                 Inspect the live actions and schema <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
@@ -132,7 +132,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-sm text-muted sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-sm text-subtle sm:px-6">
           <span>Unform · Team SamSeung · Scaler × Wispr Flow</span>
           <span>
             Get Wispr Flow at{" "}

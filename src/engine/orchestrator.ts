@@ -98,6 +98,8 @@ export function planIntent(intent: Intent, state: SessionState, catalog: Product
     }
     case "update_quantity":
       return { calls: [{ action: "update_quantity", input: { quantity: intent.quantity } }] };
+    case "set_presentation":
+      return { calls: [{ action: "set_presentation", input: stripUndefined({ layout: intent.layout, density: intent.density, comparisonLayout: intent.comparisonLayout }) }] };
     case "prepare_checkout":
       if (state.selectedProductId) return { calls: [{ action: "select_product", input: { productId: state.selectedProductId } }] };
       return { calls: [], notice: { question: hi ? "कौन सा फ़ोन लेना है? जैसे \"पहला वाला select करो\"।" : "Which phone would you like? For example, \"select the first one\".", suggestions: [] } };
@@ -169,6 +171,7 @@ export async function executeTurn(deps: EngineDeps, input: ExecuteInput): Promis
   const state = cloneState(session.state);
   const prevPendingQuestion = state.pendingQuestion;
   state.notice = null;
+  state.lastChanges = [];
 
   let inference: InferenceInfo;
   let plan: Plan;
@@ -206,6 +209,11 @@ export async function executeTurn(deps: EngineDeps, input: ExecuteInput): Promis
     modelAnswer = envelope.answer;
     intentType = envelope.intent.type;
     plan = planIntent(envelope.intent, state, catalog, locale);
+    // How the user asked can also change how the answer is shown ("sirf best wala", "simple karke").
+    const pres = envelope.presentation;
+    if (pres && envelope.intent.type !== "set_presentation" && (pres.layout || pres.density || pres.comparisonLayout)) {
+      plan.calls.unshift({ action: "set_presentation", input: { ...stripUndefined(pres), announce: false } });
+    }
     // Remember an ambiguous amount so a following "haan" applies it.
     if (envelope.intent.type === "clarify" && envelope.intent.reason === "ambiguous_amount" && envelope.intent.candidateInr) {
       const patch = envelope.intent.pendingPatch ?? { maxPriceInr: envelope.intent.candidateInr };

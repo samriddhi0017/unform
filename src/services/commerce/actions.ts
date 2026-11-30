@@ -133,6 +133,7 @@ export function createCommerceRegistry() {
       }
 
       const res = searchCatalog(ctx.catalog, s.filters, s.priorities);
+      s.lastChanges = input.mode === "update_filters" ? describeChanges(prev, { filters: s.filters, priorities: s.priorities }, ctx.locale) : [];
       if (unknown.length) {
         ctx.speech.push(hi ? `${unknown.join(", ")} demo catalog में नहीं है।` : `${unknown.join(", ")} is not in the demo catalog.`);
       }
@@ -154,7 +155,16 @@ export function createCommerceRegistry() {
         return ok(`0 matches for ${JSON.stringify(s.filters)}`);
       }
 
+      const before = new Set(s.visibleProductIds);
       s.visibleProductIds = res.ranked.map((r) => r.product.id);
+      if (input.mode === "update_filters" && before.size) {
+        const added = s.visibleProductIds.filter((id) => !before.has(id)).length;
+        const removed = [...before].filter((id) => !s.visibleProductIds.includes(id)).length;
+        if (added) s.lastChanges.push({ kind: "added", label: isHi(ctx.locale) ? `${added} नए फ़ोन` : `${added} new phone${added > 1 ? "s" : ""}` });
+        if (removed) s.lastChanges.push({ kind: "removed", label: isHi(ctx.locale) ? `${removed} हटे` : `${removed} dropped` });
+      }
+      // A single strong match is shown as a spotlight automatically.
+      if (s.visibleProductIds.length === 1) s.presentation.layout = "spotlight";
       s.view = "results";
       const top = res.ranked[0].product;
       const n = res.ranked.length;
@@ -183,6 +193,44 @@ export function createCommerceRegistry() {
         );
       }
       return ok(`${res.totalMatches} matches; showing ${n}: ${s.visibleProductIds.join(", ")}`);
+    },
+  });
+
+  registry.register({
+    name: "set_presentation",
+    description:
+      "Change only how results/comparisons are presented: layout spotlight|grid|list, density comfortable|simple (bigger text, fewer specs), comparison bars|table. Does not change filters, results or draft.",
+    input: z.object({
+      layout: z.enum(["spotlight", "grid", "list"]).optional(),
+      density: z.enum(["comfortable", "simple"]).optional(),
+      comparisonLayout: z.enum(["bars", "table"]).optional(),
+      announce: z.boolean().default(true),
+    }),
+    permission: "session_write",
+    requiresConfirmation: false,
+    exposedToUi: true,
+    handler(ctx, input) {
+      const p = ctx.state.presentation;
+      const hi = isHi(ctx.locale);
+      const parts: string[] = [];
+      if (input.layout && input.layout !== p.layout) {
+        p.layout = input.layout;
+        parts.push(
+          { spotlight: hi ? "सबसे अच्छा एक फ़ोन सामने" : "spotlighting the best pick", grid: hi ? "cards में" : "as cards", list: hi ? "list में" : "as a compact list" }[input.layout],
+        );
+      }
+      if (input.density && input.density !== p.density) {
+        p.density = input.density;
+        parts.push(input.density === "simple" ? (hi ? "आसान view, बड़े अक्षर" : "simple view with larger text") : hi ? "पूरी details के साथ" : "with full details");
+      }
+      if (input.comparisonLayout && input.comparisonLayout !== p.comparisonLayout) {
+        p.comparisonLayout = input.comparisonLayout;
+        parts.push(input.comparisonLayout === "bars" ? (hi ? "comparison bars में" : "comparison as bars") : hi ? "comparison पूरी table में" : "comparison as a full table");
+      }
+      if (input.announce) {
+        ctx.speech.push(parts.length ? (hi ? `ठीक है, अब ${parts.join(", ")} दिखा रहा हूँ।` : `Okay, now showing ${parts.join(", ")}.`) : hi ? "View पहले से ऐसा ही है।" : "The view is already like that.");
+      }
+      return ok(`presentation ${JSON.stringify(p)}`);
     },
   });
 
@@ -459,3 +507,24 @@ export function createCommerceRegistry() {
 }
 
 export type CommerceRegistry = ReturnType<typeof createCommerceRegistry>;
+
+function describeChanges(
+  prev: { filters: SessionState["filters"]; priorities: string[] },
+  next: { filters: SessionState["filters"]; priorities: string[] },
+  locale: Locale,
+): { kind: "added" | "removed" | "changed"; label: string }[] {
+  const hi = isHi(locale);
+  const out: { kind: "added" | "removed" | "changed"; label: string }[] = [];
+  const money = (v: number | null) => (v === null ? (hi ? "कोई नहीं" : "none") : formatInr(v));
+  if (prev.filters.maxPriceInr !== next.filters.maxPriceInr) out.push({ kind: "changed", label: `Budget ${money(prev.filters.maxPriceInr)} → ${money(next.filters.maxPriceInr)}` });
+  if (prev.filters.minPriceInr !== next.filters.minPriceInr) out.push({ kind: "changed", label: `Min ${money(prev.filters.minPriceInr)} → ${money(next.filters.minPriceInr)}` });
+  for (const b of next.filters.excludedBrands) if (!prev.filters.excludedBrands.includes(b)) out.push({ kind: "removed", label: hi ? `${b} हटाया` : `${b} excluded` });
+  for (const b of prev.filters.excludedBrands) if (!next.filters.excludedBrands.includes(b)) out.push({ kind: "added", label: hi ? `${b} वापस` : `${b} back` });
+  if (next.filters.includedBrands.join() !== prev.filters.includedBrands.join() && next.filters.includedBrands.length)
+    out.push({ kind: "changed", label: hi ? `सिर्फ़ ${next.filters.includedBrands.join(", ")}` : `Only ${next.filters.includedBrands.join(", ")}` });
+  if (prev.filters.minRamGb !== next.filters.minRamGb && next.filters.minRamGb) out.push({ kind: "added", label: `${next.filters.minRamGb}+ GB RAM` });
+  for (const pr of next.priorities) if (!prev.priorities.includes(pr)) out.push({ kind: "added", label: hi ? `प्राथमिकता: ${pr}` : `Priority: ${pr}` });
+  if (prev.priorities.length && next.priorities.length && prev.priorities.every((p) => next.priorities.includes(p)) && prev.priorities.length === next.priorities.length && out.length)
+    out.push({ kind: "changed", label: hi ? "प्राथमिकताएँ वही रखीं" : "Priorities kept" });
+  return out.slice(0, 8);
+}

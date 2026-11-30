@@ -4,13 +4,46 @@
  * Optional fallback: the browser's speechSynthesis (TTS only, clearly
  * labelled as device voice; availability varies). No speech recognition.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+/* Voice preference: OFF by default, persisted per browser, shared across pages/tabs. */
+const VOICE_KEY = "unform.voice";
+const listeners = new Set<() => void>();
+function readVoice(): boolean {
+  try {
+    return window.localStorage.getItem(VOICE_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+function subscribeVoice(cb: () => void) {
+  listeners.add(cb);
+  const onStorage = (e: StorageEvent) => e.key === VOICE_KEY && cb();
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(cb);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+export function setVoicePreference(on: boolean) {
+  try {
+    window.localStorage.setItem(VOICE_KEY, on ? "on" : "off");
+  } catch {
+    /* private mode: preference lasts for this page only */
+  }
+  listeners.forEach((l) => l());
+}
+export function useVoicePreference(): [boolean, (on: boolean) => void] {
+  const on = useSyncExternalStore(subscribeVoice, readVoice, () => false);
+  return [on, setVoicePreference];
+}
 
 export type VoiceEngine = "sarvam" | "device" | "none";
 export type SpeechStatus = "idle" | "loading" | "playing" | "blocked" | "error";
 
 export function useSpeech(opts: { serverTts: boolean }) {
-  const [muted, setMuted] = useState(false);
+  const [voiceOn, setVoiceOn] = useVoicePreference();
+  const muted = !voiceOn;
   const [deviceVoice, setDeviceVoice] = useState(false);
   const [status, setStatus] = useState<SpeechStatus>("idle");
   const [usedEngine, setEngine] = useState<VoiceEngine | null>(null);
@@ -121,5 +154,13 @@ export function useSpeech(opts: { serverTts: boolean }) {
     [],
   );
 
-  return { speak, stop, replay, muted, setMuted, deviceVoice, setDeviceVoice, status, engine, detail };
+  const setMuted = useCallback(
+    (m: boolean) => {
+      if (m) stop();
+      setVoiceOn(!m);
+    },
+    [stop, setVoiceOn],
+  );
+
+  return { speak, stop, replay, muted, setMuted, voiceOn, setVoiceOn: (on: boolean) => setMuted(!on), deviceVoice, setDeviceVoice, status, engine, detail };
 }

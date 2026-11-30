@@ -4,7 +4,7 @@
  * Hinglish phrasings to the same validated Intent union the LLM produces.
  * Anything it does not understand becomes a clarification, never a guess.
  */
-import type { FilterPatch, Intent, IntentEnvelope, Priority, Product, ProductRef, SessionState } from "@/src/contracts/domain";
+import type { FilterPatch, Intent, IntentEnvelope, PresentationPref, Priority, Product, ProductRef, SessionState } from "@/src/contracts/domain";
 import { detectLocale, findAmounts, hasAny, hasPhrase, normalizeTranscript, quantityFromToken, type NormalizedText } from "./normalize";
 
 export const BRAND_ALIASES: Record<string, string> = {
@@ -237,10 +237,29 @@ function isPure(n: NormalizedText, words: Set<string>, allowed: string[]): boole
   return n.tokens.length > 0 && n.tokens.length <= 8 && n.tokens.some((t) => words.has(t)) && n.tokens.every((t) => words.has(t) || filler.has(t));
 }
 
+/** How the user wants the answer shown, independent of what they asked for. */
+export function detectPresentation(n: NormalizedText): PresentationPref {
+  const t = n.text;
+  const pres: PresentationPref = {};
+  if (hasPhrase(t, ["sirf best", "sabse best ek", "best wala", "best ek", "ek hi batao", "ek batao", "just the best", "only the best", "top pick", "best one", "single best", "seedha batao", "best phone batao"])) pres.layout = "spotlight";
+  else if (hasPhrase(t, ["list mein", "list me", "list view", "as a list", "compact", "chhota karke", "line se"])) pres.layout = "list";
+  else if (hasPhrase(t, ["cards mein", "card view", "grid", "as cards"])) pres.layout = "grid";
+  if (
+    hasPhrase(t, ["simple", "aasan", "asaan", "easy", "bade akshar", "bada text", "bade font", "large text", "bigger text", "kam details", "zyada details mat", "samajh nahi", "confusing", "papa ke liye", "mummy ke liye", "maa ke liye", "dadi ke liye", "dada ke liye", "nani ke liye", "for my parents", "for my mom", "for my dad", "for my father", "for my mother", "elderly", "parents ke liye"])
+  )
+    pres.density = "simple";
+  else if (hasPhrase(t, ["full details", "poori details", "puri details", "sab details", "all specs", "saari specs", "detail mein", "detailed"])) pres.density = "comfortable";
+  if (hasPhrase(t, ["bars", "bar mein", "graph", "chart", "visually", "visual"])) pres.comparisonLayout = "bars";
+  else if (hasPhrase(t, ["table", "poori table", "full table", "spec sheet"])) pres.comparisonLayout = "table";
+  return pres;
+}
+
 export function parseIntent(transcript: string, ctx: ParseContext): IntentEnvelope {
   const n = normalizeTranscript(transcript);
   const locale = detectLocale(n);
-  const env = (intent: Intent): IntentEnvelope => ({ intent, locale });
+  const pres = detectPresentation(n);
+  const hasPres = !!(pres.layout || pres.density || pres.comparisonLayout);
+  const env = (intent: Intent): IntentEnvelope => (hasPres ? { intent, locale, presentation: pres } : { intent, locale });
   const { state, catalog } = ctx;
 
   if (n.tokens.length === 0) return env({ type: "clarify", reason: "empty" });
@@ -316,6 +335,9 @@ export function parseIntent(transcript: string, ctx: ParseContext): IntentEnvelo
 
   // 7) Filters / search.
   const f = extractFilters(n);
+  if (hasPres && !f.touched && f.ambiguousAmount === null && (state.visibleProductIds.length > 0 || state.comparisonIds.length > 0 || !hasAny(t, ["chahiye", "want", "need"]))) {
+    return { intent: { type: "set_presentation", ...pres }, locale };
+  }
   const resetRequested = hasPhrase(text, RESET_WORDS);
   if (f.ambiguousAmount !== null && f.patch.maxPriceInr === undefined && f.patch.minPriceInr === undefined) {
     return env({

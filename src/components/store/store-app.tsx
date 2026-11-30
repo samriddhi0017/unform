@@ -52,10 +52,10 @@ function Store() {
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-baseline gap-3">
             <span className="text-lg font-bold tracking-tight">Demo Phone Store</span>
-            <span className="hidden text-sm text-muted sm:inline">
+            <span className="hidden text-sm text-subtle sm:inline">
               with{" "}
               <Link href="/" className="font-display font-semibold text-ink hover:underline">
-                unform<span className="text-accent">.</span>
+                unform<span className="text-brand">.</span>
               </Link>{" "}
               embedded
             </span>
@@ -81,11 +81,11 @@ function Store() {
             onClick={() => setTab(id)}
             className={clsx(
               "flex min-h-12 flex-1 items-center justify-center gap-2 border-b-2 text-[15px] font-medium",
-              tab === id ? "border-accent text-ink" : "border-transparent text-muted",
+              tab === id ? "border-brand text-ink" : "border-transparent text-subtle",
             )}
           >
             <Icon size={16} aria-hidden /> {label}
-            {id === "ask" && busy && <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />}
+            {id === "ask" && busy && <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />}
           </button>
         ))}
       </div>
@@ -150,9 +150,9 @@ function AskPanel({ scrollRef }: { scrollRef: React.RefObject<HTMLDivElement | n
       <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
         <div>
           <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
-            <Sparkles size={18} className="text-accent" aria-hidden /> Ask Unform
+            <Sparkles size={18} className="text-brand" aria-hidden /> Ask Unform
           </h2>
-          <p className="text-xs text-muted">
+          <p className="text-xs text-subtle">
             Adaptive view. Same session as{" "}
             <Link href="/experience" className="underline underline-offset-2 hover:text-ink">
               /experience
@@ -194,10 +194,10 @@ function AskPanel({ scrollRef }: { scrollRef: React.RefObject<HTMLDivElement | n
             )}
           </div>
         )}
-        {speech.detail && <p className="text-xs text-muted">{speech.detail}</p>}
+        {speech.detail && <p className="text-xs text-subtle">{speech.detail}</p>}
         <UnformSurface components={panelComponents} fallback={SafeFallback} />
         {lastTurn && (
-          <p className="font-mono text-[11px] text-muted">
+          <p className="font-mono text-[11px] text-subtle">
             revision {lastTurn.revision} · {lastTurn.inference.source}
             {lastTurn.inference.model ? ` · ${lastTurn.inference.model}` : ""} · {lastTurn.actionTrace.map((t) => `${t.action}:${t.status}`).join(", ") || "no action"}
           </p>
@@ -222,10 +222,10 @@ function AskPanel({ scrollRef }: { scrollRef: React.RefObject<HTMLDivElement | n
           </div>
         )}
         <label htmlFor="store-utterance" className="mb-1.5 flex items-start gap-1.5 text-[13px] text-ink-2">
-          <Info size={14} aria-hidden className="mt-0.5 shrink-0 text-accent" />
+          <Info size={14} aria-hidden className="mt-0.5 shrink-0 text-brand" />
           <span>
             <strong>Focus the input, activate Wispr Flow, speak, then send.</strong>
-            <span className="text-muted"> Typing also works as a manual fallback.</span>
+            <span className="text-subtle"> Typing also works as a manual fallback.</span>
           </span>
         </label>
         <div className="flex items-end gap-2 rounded-2xl border border-line-strong bg-porcelain p-1.5 focus-within:border-ink">
@@ -243,7 +243,7 @@ function AskPanel({ scrollRef }: { scrollRef: React.RefObject<HTMLDivElement | n
             rows={2}
             maxLength={600}
             placeholder={hi ? "जैसे: 25,000 तक, Samsung नहीं…" : "e.g. Under 25,000, no Samsung, good camera"}
-            className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-2.5 py-2 text-base leading-snug outline-none placeholder:text-muted"
+            className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-2.5 py-2 text-base leading-snug outline-none placeholder:text-subtle"
             aria-describedby="store-composer-hint"
           />
           <Button type="submit" variant="primary" disabled={busy || !text.trim()} className="h-11 shrink-0 !px-4" aria-label="Send">
@@ -251,7 +251,7 @@ function AskPanel({ scrollRef }: { scrollRef: React.RefObject<HTMLDivElement | n
             <span>{busy ? "Working" : "Send"}</span>
           </Button>
         </div>
-        <p id="store-composer-hint" className="mt-1 text-[11px] text-muted">
+        <p id="store-composer-hint" className="mt-1 text-[11px] text-subtle">
           Enter to send · Shift+Enter for a new line · Nothing is sent until you press Send.
         </p>
       </form>

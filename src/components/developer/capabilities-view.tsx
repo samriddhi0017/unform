@@ -74,7 +74,7 @@ function ActionCard({ a }: { a: ActionInfo }) {
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[420px] text-left text-[13px]">
             <caption className="sr-only">Input parameters of {a.name}</caption>
-            <thead className="text-[11px] uppercase tracking-wider text-muted">
+            <thead className="text-[11px] uppercase tracking-wider text-subtle">
               <tr>
                 <th scope="col" className="py-1.5 pr-3 font-medium">Parameter</th>
                 <th scope="col" className="py-1.5 pr-3 font-medium">Type</th>
@@ -89,14 +89,14 @@ function ActionCard({ a }: { a: ActionInfo }) {
                     {required.has(name) && <span className="ml-1 text-danger" title="required">*</span>}
                   </th>
                   <td className="py-1.5 pr-3 font-mono text-ink-2">{typeOf(node)}</td>
-                  <td className="py-1.5 text-muted">{constraints(node) || "—"}</td>
+                  <td className="py-1.5 text-subtle">{constraints(node) || "—"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <p className="mt-3 text-[13px] text-muted">No input parameters.</p>
+        <p className="mt-3 text-[13px] text-subtle">No input parameters.</p>
       )}
       <details className="mt-3">
         <summary className="cursor-pointer text-[13px] font-medium text-ink-2">Input JSON Schema</summary>
@@ -124,7 +124,7 @@ export function CapabilitiesView({ doc }: { doc: CapabilitiesDoc }) {
         <dl className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {runtime.map(([k, v]) => (
             <div key={k} className="bg-paper px-4 py-3">
-              <dt className="text-[11px] uppercase tracking-wider text-muted">{k}</dt>
+              <dt className="text-[11px] uppercase tracking-wider text-subtle">{k}</dt>
               <dd className="mt-1 font-mono text-sm">{v}</dd>
             </div>
           ))}
@@ -136,7 +136,7 @@ export function CapabilitiesView({ doc }: { doc: CapabilitiesDoc }) {
           <h2 id="actions" className="font-display text-2xl font-semibold">
             Registered actions
           </h2>
-          <p className="text-sm text-muted">From registry.list() via GET /api/capabilities. Handlers are never exposed.</p>
+          <p className="text-sm text-subtle">From registry.list() via GET /api/capabilities. Handlers are never exposed.</p>
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {doc.actions.map((a) => (
@@ -150,7 +150,7 @@ export function CapabilitiesView({ doc }: { doc: CapabilitiesDoc }) {
           <h2 id="components" className="font-display text-2xl font-semibold">
             Component types
           </h2>
-          <p className="mt-1 text-sm text-muted">Schema v{doc.protocolVersion}, a discriminated union on <code className="font-mono">type</code>. Inspired by A2UI; not an A2UI implementation.</p>
+          <p className="mt-1 text-sm text-subtle">Schema v{doc.protocolVersion}, a discriminated union on <code className="font-mono">type</code>. Inspired by A2UI; not an A2UI implementation.</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {doc.componentTypes.map((t) => (
               <li key={t} className="rounded-full border border-line-strong bg-paper px-3 py-1.5 font-mono text-[13px]">
@@ -169,7 +169,7 @@ export function CapabilitiesView({ doc }: { doc: CapabilitiesDoc }) {
               <tbody>
                 {doc.endpoints.map((e) => (
                   <tr key={`${e.method} ${e.path}`} className="border-t border-line first:border-t-0">
-                    <td className="w-20 px-4 py-2.5 font-mono text-xs font-semibold text-accent">{e.method}</td>
+                    <td className="w-20 px-4 py-2.5 font-mono text-xs font-semibold text-brand">{e.method}</td>
                     <th scope="row" className="px-2 py-2.5 font-mono text-[13px] font-medium">
                       {e.path}
                     </th>

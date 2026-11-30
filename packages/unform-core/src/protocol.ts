@@ -73,6 +73,43 @@ export const FilterChipSchema = z.object({
 export type FilterChip = z.infer<typeof FilterChipSchema>;
 
 /* ------------------------------------------------------------------ */
+/* Presentation hints                                                   */
+/* ------------------------------------------------------------------ */
+
+/** Spec dimensions a renderer can visually emphasise (ordered, most important first). */
+export const EmphasisSchema = z.enum(["battery", "camera", "performance", "display", "storage", "price"]);
+export type Emphasis = z.infer<typeof EmphasisSchema>;
+
+/**
+ * How a result list should be laid out. Chosen by the engine from intent
+ * (e.g. "sabse best ek batao" -> spotlight, "simple dikhao" -> simple density),
+ * so the same data produces a different interface for a different request.
+ */
+export const ResultsPresentationSchema = z.object({
+  /** spotlight: one hero pick + compact runners-up; grid: cards; list: dense rows. */
+  layout: z.enum(["spotlight", "grid", "list"]).default("grid"),
+  /** simple: larger type, fewer specs, plain-language labels (accessibility / low digital literacy). */
+  density: z.enum(["comfortable", "simple"]).default("comfortable"),
+  emphasis: z.array(EmphasisSchema).max(6).default([]),
+});
+export type ResultsPresentation = z.infer<typeof ResultsPresentationSchema>;
+
+export const ComparisonPresentationSchema = z.object({
+  /** bars: visual head-to-head meters; table: full spec table. */
+  layout: z.enum(["bars", "table"]).default("table"),
+  density: z.enum(["comfortable", "simple"]).default("comfortable"),
+  emphasis: z.array(EmphasisSchema).max(6).default([]),
+});
+export type ComparisonPresentation = z.infer<typeof ComparisonPresentationSchema>;
+
+/** One user-visible change caused by the latest turn (e.g. budget 20k -> 25k). */
+export const ChangeSchema = z.object({
+  kind: z.enum(["added", "removed", "changed"]),
+  label: z.string().max(80),
+});
+export type Change = z.infer<typeof ChangeSchema>;
+
+/* ------------------------------------------------------------------ */
 /* Components (discriminated union on `type`)                          */
 /* ------------------------------------------------------------------ */
 
@@ -91,6 +128,9 @@ export const ProductGridSchema = z.object({
     products: z.array(ProductViewSchema),
     /** Per-product action descriptors keyed by product id. */
     productActions: z.record(z.string(), z.array(ActionDescriptorSchema)).default({}),
+    presentation: ResultsPresentationSchema.default({ layout: "grid", density: "comfortable", emphasis: [] }),
+    /** What the latest turn changed in this list (empty on a fresh search). */
+    changes: z.array(ChangeSchema).max(8).default([]),
   }),
 });
 
@@ -120,6 +160,9 @@ export const ComparisonTableSchema = z.object({
     rows: z.array(ComparisonRowSchema),
     note: z.string().optional(),
     productActions: z.record(z.string(), z.array(ActionDescriptorSchema)).default({}),
+    presentation: ComparisonPresentationSchema.default({ layout: "table", density: "comfortable", emphasis: [] }),
+    /** Per-row normalised scores 0..1 for bar layouts, keyed by row key, one value per product. */
+    scores: z.record(z.string(), z.array(z.number().min(0).max(1))).default({}),
   }),
 });
 

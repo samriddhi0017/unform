@@ -69,6 +69,13 @@ export const IntentSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("select"), ref: ProductRefSchema }),
   z.object({ type: z.literal("update_quantity"), quantity: z.number().int().min(1).max(20) }),
   z.object({ type: z.literal("prepare_checkout") }),
+  /** Change only how things are shown ("simple karke dikhao", "list mein", "sirf best wala"). */
+  z.object({
+    type: z.literal("set_presentation"),
+    layout: z.enum(["spotlight", "grid", "list"]).optional(),
+    density: z.enum(["comfortable", "simple"]).optional(),
+    comparisonLayout: z.enum(["bars", "table"]).optional(),
+  }),
   /** Explicit "yes"/confirm. Engine resolves against the pending question. */
   z.object({ type: z.literal("confirm") }),
   /** Explicit "no"/cancel. */
@@ -86,8 +93,17 @@ export const IntentSchema = z.discriminatedUnion("type", [
 export type Intent = z.infer<typeof IntentSchema>;
 export type IntentType = Intent["type"];
 
+/** Optional interface preferences inferred from how the user asked. */
+export const PresentationPrefSchema = z.object({
+  layout: z.enum(["spotlight", "grid", "list"]).optional(),
+  density: z.enum(["comfortable", "simple"]).optional(),
+  comparisonLayout: z.enum(["bars", "table"]).optional(),
+});
+export type PresentationPref = z.infer<typeof PresentationPrefSchema>;
+
 export const IntentEnvelopeSchema = z.object({
   intent: IntentSchema,
+  presentation: PresentationPrefSchema.optional(),
   /** Language the user spoke/wrote in. */
   locale: LocaleSchema,
   /** For explain intents, a model-written grounded answer (optional). */
@@ -167,6 +183,16 @@ export const SessionStateSchema = z.object({
     .array(z.object({ turnId: z.string(), transcript: z.string(), speechText: z.string(), at: z.string(), source: z.string() }))
     .max(12),
   lastSpeechText: z.string(),
+  /** Persisted interface preferences (kept until the user asks otherwise). */
+  presentation: z
+    .object({
+      layout: z.enum(["spotlight", "grid", "list"]).default("grid"),
+      density: z.enum(["comfortable", "simple"]).default("comfortable"),
+      comparisonLayout: z.enum(["bars", "table"]).nullable().default(null),
+    })
+    .default({ layout: "grid", density: "comfortable", comparisonLayout: null }),
+  /** Changes made by the latest turn, shown as a diff on the results. */
+  lastChanges: z.array(z.object({ kind: z.enum(["added", "removed", "changed"]), label: z.string() })).default([]),
 });
 export type SessionState = z.infer<typeof SessionStateSchema>;
 
