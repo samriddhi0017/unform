@@ -1,143 +1,182 @@
-# Unform: demo video script (target 2:45, hard limit 3:00)
+# Unform: demo video script (target 2:45 · hard limit 3:00)
 
-**Story in one line:** software makes people learn its menus. Unform lets people say what they need, in their own mix of Hindi and English, and builds the screen for that request.
+**The story:** software makes people learn its interfaces. With Unform, people say what they need, and developers use Unform to make the software they already have adapt to them.
 
-**What the judges must see:**
-1. It is truly voice-first: real Wispr Flow dictation, with no typing on camera.
-2. The interface itself changes with the request. This is not a chatbot reply.
-3. It works end to end: discovery, correction, comparison, checkout, receipt, refresh.
-4. It is an engine, not a shopping app.
+**Judges must leave knowing three things:**
+1. **Voice is the input.** The user speaks naturally through Wispr Flow and never types.
+2. **The interface is the output.** The screen itself changes, not just a chatbot's words.
+3. **Unform is infrastructure.** Developers plug it into apps and websites they already run. Shopping is only the first demonstration.
 
----
-
-## Before recording (5 minutes)
-
-- Use **https://unform-iota.vercel.app/experience** in an incognito window at 1440 px wide or larger, zoom at 100%.
-- Press **Reset**. Turn **Voice ON** (header switch) so Sarvam Bulbul speaks the replies.
-- Wispr Flow is running. Do one test dictation and delete it.
-- The screen recorder captures **system audio and mic**. Check that Sarvam's voice is audible in a test clip.
-- Close notifications, other tabs and anything personal on screen.
-- Keep the Wispr Flow overlay visible on screen in at least the first two dictations.
-- **For every dictation:** click the input, press the Flow shortcut, speak, release, then click **Send**.
-
-Speak the voiceover calmly. Dictated lines are in **bold**, and you speak them exactly as written.
+The user never uses UI words (list, grid, table, spotlight). Every screen below is **inferred** from what the person is trying to do. All of it was verified on the live engine with Gemini on 30 Nov.
 
 ---
 
-## Scene 1: the problem (0:00–0:20)
+## Recording setup (do this first)
 
-**Screen:** landing page hero, with the auto-playing replay running behind it.
+- **URL:** https://unform-iota.vercel.app in an incognito window, desktop at 1440 px or wider, zoom 100%.
+- **On `/experience`:** press **Reset**, then switch **Voice ON** (Sarvam Bulbul speaks the replies).
+- **Wispr Flow** is running with its overlay visible. Every dictation: click the input → Flow shortcut → speak → release → **Send**. Never type.
+- **Screen recorder:** capture mic and system audio.
+- **Best method:** record the screen session first, with real dictation and Sarvam audio. Then record the **voiceover separately** and lay it over the pauses in editing. Lower Sarvam's volume under the narration after the first two replies.
+- **If a turn shows "Rule-based fallback"** in the Unform lens, keep the take; it's honest. Re-record only if a step gives the wrong screen.
+
+**Bold lines** are dictated exactly as written.
+
+---
+
+## 0:00–0:18 · The problem and what Unform is
+
+**Screen:** landing page hero; let the auto-playing replay run for a few seconds.
 
 **Voiceover:**
-> "Every day, millions of Indians shop, book and apply online through screens full of filters, menus and English jargon. They know exactly what they want. The software just doesn't understand them.
-> This is Unform. You say what you need, and the interface builds itself around you."
+> "Every app makes you learn its menus, filters and forms before it lets you get anything done. We think it should be the other way round.
+> Unform is a voice-first interface engine that developers add to the apps and websites they already have. People say what they need, and the interface reshapes itself around that."
 
-**Action:** click **Try the experience**, then **Start**. The greeting plays: "Namaste! Aaj aap kya karna chahenge?"
+**Action:** click **Try the experience** → **Start**. The greeting plays: "Namaste! Aaj aap kya karna chahenge?"
 
 ---
 
-## Scene 2: voice in, interface out (0:20–0:50)
+## 0:18–0:42 · Discover (Wispr Flow in, interface out)
 
 **Dictate:** **"Mujhe 20,000 rupaye tak ka phone chahiye, battery achhi ho aur camera bhi decent ho."**
 
-**Screen:** the violet "Aapke liye interface bana raha hoon…" shimmer, then the ranked cards. Battery and camera are the big numbers on each card. Point at the Unform lens on the right.
+**Expected UI:**
+1. The violet "Aapke liye interface bana raha hoon…" shimmer.
+2. Ranked cards, with battery and camera as the big numbers on each card.
+3. The Unform lens fills in: what you said → intent (Gemini) → `search_products` → `product_grid`.
 
 **Voiceover:**
-> "I dictated that with Wispr Flow, in Hinglish. Gemini turned it into a structured intent: budget twenty thousand, battery first, then camera. The lens on the right shows exactly what ran: one registered server action. The products come from our database, never from the model."
+> "I'm not typing. Wispr Flow turns my Hinglish into text, right in this input. Unform takes it from there: Gemini reads my intent, a budget of twenty thousand with battery first, then camera, and the server runs one registered search. Notice the cards lead with exactly what I said matters. The products come from the app's own catalog, never from the model."
+
+---
+
+## 0:42–1:00 · Correct naturally
 
 **Dictate:** **"Budget 25,000 kar do, lekin Samsung ke phones mat dikhana."**
 
-**Screen:** the "क्या बदला" (what changed) strip animates in: Budget ₹20,000 → ₹25,000 · Samsung हटाया · priorities kept.
+**Expected UI:** the "क्या बदला" strip animates in (Budget ₹20,000 → ₹25,000 · Samsung हटाया · priorities kept), and the cards re-rank.
 
 **Voiceover:**
-> "I correct myself the way people actually talk. Only what I changed, changes, and the screen tells me what's different."
+> "I change my mind the way people actually speak. Only what I changed, changes, and the screen shows me what's different."
 
 ---
 
-## Scene 3: the core idea, the interface reshapes (0:50–1:20)
+## 1:00–1:15 · Explore
 
-**Dictate:** **"Sirf best wala dikhao."**
-**Screen:** the grid morphs into one large spotlight phone.
+**Dictate:** **"Aur options dikhao, sab dekhna hai."**
 
-**Dictate:** **"Simple karke dikhao, bade akshar mein."**
-**Screen:** large type, plain Hindi labels, fewer specs.
+**Expected UI:** the six cards turn into an easy-to-scan **list of 12** matching phones ("+6 और विकल्प"). The filters are unchanged.
 
 **Voiceover:**
-> "Same data, a completely different interface, just because I asked differently. One best pick. Then a simple view with large text, for my father, who has never used a filter in his life. This is what Unform is: the request decides the screen."
-
-**Dictate:** **"Pehle aur teesre phone ka comparison dikhao."**
-**Screen:** head-to-head comparison bars.
-
-**Voiceover:**
-> "'First and third' means what's on my screen right now. Not a paragraph of text, a real comparison."
+> "I said I want to see everything, so Unform switches to a compact list that's easier to scan. I never asked for a list."
 
 ---
 
-## Scene 4: decide and finish the task (1:20–1:55)
+## 1:15–1:35 · Compare (a decision, not a command)
+
+**Dictate:** **"Inme se battery ke liye kaunsa better hai?"**
+
+**Expected UI:** a **comparison** of the three strongest battery candidates, with animated head-to-head meters. Above it is an answer card naming the winner from catalog data.
+
+**Voiceover:**
+> "When I'm unsure, Unform builds a decision screen: the three best candidates for battery, side by side, and a clear answer grounded in the data."
+
+---
+
+## 1:35–1:48 · Understand (context is kept)
 
 **Dictate:** **"Processor kya hota hai?"**
-**Voiceover:** "A doubt mid-way gets a short answer in my language, and my comparison stays put."
 
-**Dictate:** **"Pehle wale phone ki photo bada karke dikhao."**
-**Screen:** the large detail page with the big phone image and full specs.
-
-**Dictate:** **"Yeh wala select karo."** → **"Do chahiye."** → **"Haan, confirm karo."**
-**Screen:** order summary, quantity 2, total, then the receipt with an `UNF-…` reference.
+**Expected UI:** a short Hindi explanation card. The comparison stays underneath.
 
 **Voiceover:**
-> "Selecting, quantity and checkout, all by voice. Unform reads back the total and asks before anything consequential. Only an explicit 'haan' creates the order. It's simulated, so no payment, and it can't be confirmed twice."
+> "A doubt halfway through gets a simple answer in my language, and my comparison doesn't disappear."
 
-**Action:** refresh the page. The receipt is still there. *(1 second, no voiceover needed.)*
-
-**Dictate:** **"Mera order dikhao."**
-**Screen:** order history.
+*(Cut this scene first if you run long.)*
 
 ---
 
-## Scene 5: it's an engine, not a shopping app (1:55–2:25)
+## 1:48–2:00 · Inspect
 
-**Dictate:** **"Kya kar sakte ho?"**
-**Screen:** the action menu: Find · Change the view · Decide · Your account.
+**Dictate:** **"Pehle wale ki photo aur details dikhao."**
 
-**Voiceover:**
-> "Shopping is only our first demonstration. Under the hood, Unform is reusable infrastructure. An app registers its own actions and data, and Unform turns speech into the right screen: lists, comparisons, detail pages, order history, explanations, confirmations."
+**Expected UI:** a large **detail page** for comparison column #1: big phone image, price, battery first, then full specs.
 
-**Action:** open **/store** (5 s). A normal storefront on the left, the "Ask Unform" panel on the right on the same session. Then open **/developer → Components** (5 s): JSON on one side, rendered component on the other.
-
-**Voiceover:**
-> "Here, an ordinary store keeps its own UI and plugs Unform in. For developers there's a TypeScript SDK, a React renderer and a validated JSON component protocol. The model only proposes. The server validates every action."
+**Voiceover:** "Asking about one phone opens it properly: a big picture and everything I need to decide."
 
 ---
 
-## Scene 6: impact and close (2:25–2:45)
+## 2:00–2:25 · Decide, confirm, receipt (complete ordering)
 
-**Screen:** landing page "Everyday access for all" section, then back to the receipt.
+**Dictate:** **"Yahi wala le leta hoon, do chahiye."**
+
+**Expected UI:** an **order summary** for that exact phone, quantity **2**, with the total. Sarvam reads back the product and total.
+
+**Dictate:** **"Haan, confirm karo."**
+
+**Expected UI:** the **receipt** with an `UNF-…` reference, labelled simulated.
+
+**Action:** refresh the browser. The receipt is still there.
 
 **Voiceover:**
-> "India has hundreds of millions of people for whom today's apps are a barrier: older adults, first-time smartphone users, people who think in Hindi or Hinglish. We'll reach them through the apps they already use, by giving developers Unform as an SDK and API. Next we're testing it with 100 users across ages and languages, targeting forty percent faster task completion.
+> "One sentence picks the phone and the quantity. Unform reads back the total and waits for an explicit 'haan' before anything consequential. The order is simulated, there's no payment, it can't be confirmed twice, and it's saved, so it survives a refresh."
+
+---
+
+## 2:25–2:40 · Same engine, inside an existing store
+
+**Action:** open **/store**. A conventional storefront is on the left; the **Ask Unform** panel is on the right.
+
+**Dictate (into the panel):** **"Mere papa ke liye phone dekhna hai, 15 hazaar tak, unhe zyada features samajh nahi aate, bas battery lambi chale."**
+
+**Expected UI:** the panel shows a **simple, large-type** view led by battery, inside the store's own page.
+
+**Voiceover:**
+> "This is an ordinary store that kept its own design and added Unform. Because I said it's for my father, the interface becomes simpler, with bigger text and fewer specs."
+
+---
+
+## 2:40–2:52 · For developers, and the close
+
+**Action:** open **/developer → Components** for about 4 s, showing the JSON next to the rendered component. Then go back to the landing hero.
+
+**Voiceover:**
+> "Developers register their own actions and data, and Unform returns validated interface components through an SDK and API, with React today. The model only proposes; the server validates every action. Shopping is our first demonstration; the same engine is built for education, healthcare, travel and public services.
 > We don't want to teach a billion people how to use software. Unform changes how software works for them."
 
-**End card (2 s):** Unform · unform-iota.vercel.app · github.com/samriddhi0017/unform
+**End card (2 s):** Unform · unform-iota.vercel.app · github.com/samriddhi0017/unform · Team SamSeung
 
 ---
 
-## Timing and cut list
+## Timing budget
 
-| Scene | Target | If running long, cut |
+Each dictated turn takes about 10–12 s on screen (speak 4–6 s, response 2–4 s, 2 s to look). The voiceover overlaps those waits.
+
+| Scene | Length | Running total |
 |---|---|---|
-| 1 Problem | 0:20 | shorten the opening line |
-| 2 Voice → interface | 0:30 | — (keep) |
-| 3 Reshape | 0:30 | — (this is the core; keep) |
-| 4 Finish the task | 0:35 | drop "Processor kya hota hai?" and "Mera order dikhao" |
-| 5 Engine | 0:30 | drop /developer, keep /store |
-| 6 Impact | 0:20 | drop the 100-user sentence |
+| Problem + intro | 0:18 | 0:18 |
+| Discover | 0:24 | 0:42 |
+| Correct | 0:18 | 1:00 |
+| Explore | 0:15 | 1:15 |
+| Compare | 0:20 | 1:35 |
+| Understand | 0:13 | 1:48 |
+| Inspect | 0:12 | 2:00 |
+| Decide → confirm → receipt → refresh | 0:25 | 2:25 |
+| Existing store | 0:15 | 2:40 |
+| Developers + close | 0:12 | 2:52 |
 
-Each dictation plus response takes about 8–10 s. Cut the dead time while Flow transcribes, but **never cut between a dictation and its result**, so it's visibly real.
+**Cut list, in this order, if you're over 2:55:**
+1. Understand ("Processor kya hota hai?"): −13 s
+2. Explore ("Aur options dikhao"): −15 s
+3. The /developer cut (keep the sentence over the landing page): −4 s
+4. Shorten the opening voiceover to its second sentence: −6 s
 
-## Honesty rules (consistency with code and deck)
+Never cut between a dictation and its result; that's what proves it's real. Don't cut Correct, Compare, the ordering flow or the store scene.
 
-- Say "simulated order", "demo catalog" and "first demonstration". Never say "real purchase" or "live prices".
-- The 40% figure is a **target** from our plan, not a measured result.
-- If a turn shows "Rule-based fallback" in the lens, leave it in. The app is being honest about it. Re-record only if a step fails.
-- Don't claim other platform SDKs exist. Say "SDK and API", and "React today".
-- Upload to YouTube as **Unlisted**, then open the link in incognito to check it plays.
+## Honesty rules
+
+- Say "demo catalog", "simulated order" and "first demonstration". There are no real purchases and no live prices.
+- Wispr Flow does the speech-to-text; Unform receives the dictated text. Don't imply Unform records audio.
+- "SDK and API, React today." Don't claim other platform SDKs exist.
+- Other domains are the platform's **potential**, not integrations that exist today.
+- No market-size or result numbers on camera. If you mention validation, say it's a plan: "we'll test with 100 users".
