@@ -1,7 +1,7 @@
 /**
  * Sarvam Bulbul text-to-speech adapter (REST, https://api.sarvam.ai/text-to-speech).
  * Model and speaker come from env (SARVAM_TTS_MODEL, SARVAM_SPEAKER); the
- * response's base64 audio is decoded server-side and returned as WAV bytes.
+ * response's base64 audio is decoded server-side and returned as MP3 bytes.
  */
 import { createHash } from "node:crypto";
 
@@ -28,7 +28,7 @@ export async function synthesizeWithSarvam(opts: {
   const text = opts.text.slice(0, TTS_MAX_CHARS);
   const key = createHash("sha256").update(`${opts.model}|${opts.speaker}|${opts.languageCode}|${text}`).digest("hex");
   const hit = cache.get(key);
-  if (hit) return { audio: hit, contentType: "audio/wav", cached: true };
+  if (hit) return { audio: hit, contentType: "audio/mpeg", cached: true };
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 15000);
@@ -43,6 +43,8 @@ export async function synthesizeWithSarvam(opts: {
         model: opts.model,
         ...(opts.speaker ? { speaker: opts.speaker } : {}),
         pace: 1.0,
+        // MP3 is ~4x smaller than the default WAV for the same speech.
+        output_audio_codec: "mp3",
       }),
       signal: controller.signal,
     });
@@ -66,5 +68,5 @@ export async function synthesizeWithSarvam(opts: {
   const audio = Buffer.from(json.audios.join(""), "base64");
   if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value!);
   cache.set(key, audio);
-  return { audio, contentType: "audio/wav", cached: false };
+  return { audio, contentType: "audio/mpeg", cached: false };
 }

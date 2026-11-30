@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 const Body = z.object({ text: z.string().min(1).max(TTS_MAX_CHARS), locale: z.enum(["hi-IN", "en-IN"]) });
 
-/** Sarvam Bulbul TTS. Returns audio/wav, or 503 {error} when not configured. */
+/** Sarvam Bulbul TTS. Returns audio/mpeg (MP3), or 503 {error} when not configured. */
 export async function POST(req: Request) {
   try {
     limit(`tts:ip:${clientIp(req)}`, 30, 60_000);

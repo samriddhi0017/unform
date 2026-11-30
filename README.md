@@ -179,7 +179,7 @@ Automated tests are **text** tests: they type into the same input Wispr Flow dic
 | Live Gemini (`gemini-3.5-flash-lite`, `npm run test:live`) | full journey + injection + paraphrases parsed by Gemini, ~1.3–3 s per turn. Bursts above the free-tier requests/minute limit fall back to the rule parser, labelled with the quota id |
 | Real Supabase project (Mumbai, free plan) | migration + seed applied (34 products), RLS on with no policies, publishable key gets 401 on every table and cannot call the RPC, integration tests 5 passed against it, browser journey persisted and survived reload |
 
-| Live Sarvam Bulbul (`bulbul:v4-flash`, speaker `simran_enhi_customer`) | `/api/tts` returns WAV (22.05 kHz mono) for Hindi and English text in ~1.3–2.3 s; 401 without a session; browser fetched greeting and turn audio, replay served from the server cache. Audible quality checked by ear: pending (team) |
+| Live Sarvam Bulbul (`bulbul:v4-flash`, speaker `simran_enhi_customer`) | `/api/tts` returns MP3 (22.05 kHz mono, ~4x smaller than WAV) for Hindi and English text in ~1.3–2.3 s; 401 without a session; browser fetched greeting and turn audio, replay served from the server cache. Audible quality checked by ear: pending (team) |
 
 Not yet verified at the time of writing: Vercel deployment, real Wispr Flow dictation and listening to Sarvam output on real speakers (manual, by the team).
 

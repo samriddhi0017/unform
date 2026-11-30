@@ -20,9 +20,12 @@ export function useSpeech(opts: { serverTts: boolean }) {
   const urlRef = useRef<string | null>(null);
   const lastRef = useRef<{ text: string; locale: "hi-IN" | "en-IN" } | null>(null);
   const reqRef = useRef(0);
+  const fetchAbort = useRef<AbortController | null>(null);
 
   const stop = useCallback(() => {
     reqRef.current++;
+    fetchAbort.current?.abort();
+    fetchAbort.current = null;
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -57,8 +60,11 @@ export function useSpeech(opts: { serverTts: boolean }) {
       if (opts.serverTts) {
         setStatus("loading");
         try {
+          const controller = new AbortController();
+          fetchAbort.current = controller;
           const res = await fetch("/api/tts", {
             method: "POST",
+            signal: controller.signal,
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ text: text.slice(0, 500), locale }),
           });
@@ -86,7 +92,7 @@ export function useSpeech(opts: { serverTts: boolean }) {
           }
           return;
         } catch (err) {
-          if (my !== reqRef.current) return;
+          if (my !== reqRef.current || (err as Error).name === "AbortError") return;
           setDetail(`Sarvam voice unavailable: ${(err as Error).message}`);
           if (!deviceVoice) {
             setStatus("error");

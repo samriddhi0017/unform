@@ -20,7 +20,7 @@ export async function GET() {
         { method: "DELETE", path: "/api/session", description: "Delete session, turns and simulated orders" },
         { method: "POST", path: "/api/turn", description: "{sessionId, turnId, expectedRevision, transcript, locale}" },
         { method: "POST", path: "/api/action", description: "{sessionId, turnId, expectedRevision, action, input, locale}" },
-        { method: "POST", path: "/api/tts", description: "{text, locale} -> audio/wav (Sarvam Bulbul) or 503" },
+        { method: "POST", path: "/api/tts", description: "{text, locale} -> audio/mpeg (Sarvam Bulbul) or 503" },
         { method: "GET", path: "/api/health", description: "Status and configured providers" },
         { method: "GET", path: "/api/products", description: "Demo catalog (conventional storefront)" },
       ],
