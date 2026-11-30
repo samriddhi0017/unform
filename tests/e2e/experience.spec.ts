@@ -34,6 +34,8 @@ test("primary Hinglish journey with refresh persistence", async ({ page }) => {
   const third = await results.getByRole("article").nth(2).getByRole("heading").textContent();
 
   await say(page, "Pehle aur teesre phone ka comparison dikhao.");
+  // Comparison defaults to head-to-head bars; the full spec table is one tap away.
+  await page.getByRole("button", { name: /spec table/i }).click();
   const table = page.getByRole("table");
   await expect(table).toBeVisible();
   await expect(table.getByRole("columnheader").nth(1)).toContainText(first!);

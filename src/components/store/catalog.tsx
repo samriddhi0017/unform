@@ -37,7 +37,8 @@ const PRICE_CAPS = [15000, 20000, 25000, 30000, 40000];
 const RAM_MINS = [6, 8, 12];
 const MAX_COMPARE = 4;
 
-const selectCls = "min-h-11 w-full rounded-lg border border-line-strong bg-paper px-3 text-[15px] text-ink";
+const selectCls =
+  "min-h-11 w-full cursor-pointer rounded-xl border border-line bg-porcelain px-3 text-[15px] text-ink transition-colors hover:border-line-strong focus-visible:border-brand";
 
 export function Catalog({
   busy,
@@ -108,7 +109,7 @@ export function Catalog({
     <section aria-labelledby="catalog-title" className="min-w-0">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 id="catalog-title" className="text-2xl font-semibold tracking-tight">
+          <h1 id="catalog-title" className="font-display text-3xl font-semibold tracking-tight">
             Smartphones
           </h1>
           <p className="mt-0.5 text-sm text-subtle" aria-live="polite">
@@ -131,11 +132,11 @@ export function Catalog({
         ) : null}
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-line bg-paper p-3 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5" role="group" aria-label="Filter and sort">
-        <label className="relative sm:col-span-2 xl:col-span-4 2xl:col-span-1">
+      <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-2xl border border-line bg-paper p-2.5 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5" role="group" aria-label="Filter and sort">
+        <label className="relative col-span-2 xl:col-span-4 2xl:col-span-1">
           <span className="sr-only">Search phones</span>
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-subtle" aria-hidden />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search model or chipset" className={clsx(selectCls, "pl-9")} />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search model or chipset" className={clsx(selectCls, "cursor-text pl-9")} />
         </label>
         <label>
           <span className="sr-only">Brand</span>
@@ -198,9 +199,9 @@ export function Catalog({
           const checked = compare.includes(p.id);
           return (
             <li key={p.id}>
-              <article className="flex h-full flex-col rounded-xl border border-line bg-paper" aria-label={`${p.brand} ${p.model}`}>
+              <article className="flex h-full flex-col rounded-2xl border border-line bg-paper transition-shadow hover:shadow-[0_18px_40px_-28px_rgba(21,20,26,0.45)]" aria-label={`${p.brand} ${p.model}`}>
                 <div className="flex gap-4 p-4">
-                  <div className="flex h-28 w-20 shrink-0 items-center justify-center rounded-lg bg-porcelain">
+                  <div className="flex h-28 w-20 shrink-0 items-center justify-center rounded-xl bg-porcelain">
                     {/* Distinct label: PhoneArt derives its SVG gradient id from it, and the same
                         product can also be drawn in the Unform panel (ids must not collide). */}
                     <PhoneArt accent={p.accent} label={`${p.brand} ${p.model} catalog listing`} size={88} variant={variantFor(p.id)} />
@@ -267,7 +268,7 @@ export function Catalog({
       </ul>
 
       {compare.length > 0 && (
-        <div className="sticky bottom-3 z-10 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink bg-ink px-4 py-3 text-white shadow-lg" role="region" aria-label="Compare tray">
+        <div className="sticky bottom-3 z-10 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink bg-ink px-4 py-3 text-white shadow-lg" role="region" aria-label="Compare tray">
           <p className="text-sm">
             {compare.length} selected{compare.length < 2 ? " · pick at least 2" : ""}
             {compare.length >= MAX_COMPARE ? ` · maximum ${MAX_COMPARE}` : ""}

@@ -5,16 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --porcelain: #f5f4ef;
-  --paper: #fbfaf7;
-  --ink: #15141a;
-  --ink-2: #3a3944;
-  --subtle: #6b6a75;
-  --line: #e3e1da;
-  --line-strong: #cfccc2;
-  --brand: #4f3bf0;
+  --porcelain: #f4f4f6;
+  --paper: #ffffff;
+  --ink: #16151c;
+  --ink-2: #3d3c47;
+  --subtle: #6c6b77;
+  --line: #e4e4ea;
+  --line-strong: #cfcfd8;
+  --brand: #5b4cf0;
   --brand-ink: #ffffff;
-  --brand-soft: #ecebfe;
+  --brand-soft: #efedff;
   --blue: #2563eb;
   --ok: #1a7f4b;
   --ok-soft: #e7f5ec;
@@ -22,22 +22,22 @@
   --warn-soft: #fdf1dc;
   --danger: #b42318;
   --danger-soft: #fdecea;
-  --background: #f5f4ef;
+  --background: #f4f4f6;
   --foreground: #15141a;
-  --card: #fbfaf7;
+  --card: #ffffff;
   --card-foreground: #15141a;
-  --popover: #fbfaf7;
+  --popover: #ffffff;
   --popover-foreground: #15141a;
   --primary: #15141a;
   --primary-foreground: #ffffff;
-  --secondary: #eceae3;
+  --secondary: #ececf1;
   --secondary-foreground: #15141a;
   --muted-foreground: #6b6a75;
   --accent-foreground: #15141a;
   --destructive: #b42318;
-  --border: #e3e1da;
-  --input: #d9d6cc;
-  --ring: #4f3bf0;
+  --border: #e4e4ea;
+  --input: #d6d6de;
+  --ring: #5b4cf0;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -52,8 +52,8 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  --muted: #eeece6;
-  --accent: #eeece6;
+  --muted: #eeeef3;
+  --accent: #eeeef3;
 }
 
 @theme inline {
@@ -120,6 +120,8 @@
 html {
   background: var(--porcelain);
   color: var(--ink);
+  /* Never let a transient animation or wide table widen the mobile layout viewport. */
+  overflow-x: clip;
 }
 
 body {
@@ -189,9 +191,27 @@ body {
   animation: unform-pulse 1.2s ease-in-out infinite;
 }
 
+/* Card elevation shared by Unform renderers: hairline + soft ambient shadow. */
+.surface-card {
+  box-shadow:
+    0 1px 1px rgba(22, 21, 28, 0.03),
+    0 8px 24px -12px rgba(22, 21, 28, 0.08);
+}
+/* Translucent material for sticky chrome (header, composer). */
+.glass {
+  background: color-mix(in srgb, var(--porcelain) 78%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.glass-white {
+  background: color-mix(in srgb, #ffffff 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
 /* Minimal styling for the SDK default renderers when used on /developer. */
 .unform-surface {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 

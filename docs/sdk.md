@@ -88,10 +88,53 @@ The client talks to an Unform engine over JSON HTTP. `baseUrl` is the engine ori
 | `DELETE` | `/api/session` | Delete the session and its stored state. |
 | `POST` | `/api/turn` | Natural-language turn: `{ sessionId, turnId, expectedRevision, transcript, locale }`. |
 | `POST` | `/api/action` | Direct action from a UI component: `{ sessionId, turnId, expectedRevision, action, input, locale }`. |
-| `GET` | `/api/health` | Liveness check. |
-| `GET` | `/api/capabilities` | Active mode (`connected` or `local`), inference, storage and TTS providers. |
+| `GET` | `/api/health` | Liveness and configuration status (never secret values). |
+| `GET` | `/api/capabilities` | Mode, providers, protocol version, component types, registered actions (`registry.list()`, no handlers) and endpoints. |
+| `GET` | `/api/products` | Synthetic demo catalog for the conventional storefront. |
+| `POST` | `/api/tts` | `{ text, locale }` → `audio/mpeg` (Sarvam Bulbul), or `503 provider_unavailable` when not configured. Session required. |
 
-Turn and action responses share one shape (`TurnResponseSchema`): `{ sessionId, turnId, revision, mode, locale, speechText, ui, actionTrace, stateSummary, pendingConfirmation, inference, replayed }`. Errors use `{ error: { code, message, retryable, currentRevision? } }` with codes such as `revision_conflict`, `rate_limited`, `unknown_action` and `action_denied`.
+Turn and action responses share one shape (`TurnResponseSchema`): `{ sessionId, turnId, revision, mode, locale, speechText, ui, actionTrace, stateSummary, pendingConfirmation, inference, replayed }`. Errors use `{ error: { code, message, retryable, currentRevision? } }`.
+
+Transport rules: request bodies are capped at 8 KB and `transcript` at 600 characters. Cookie-authenticated writes must be same-origin. The engine sends no CORS headers, so browser clients must be same-origin or call it from a server. Rate limits are per IP and per session, per minute (turn 60/IP and 30/session, action 120/IP and 60/session, session 120/IP with 40 new sessions/IP, TTS 30/IP and 20/session); they are in-memory per server instance.
+
+| Code | HTTP | When | Retryable |
+| --- | --- | --- | --- |
+| `bad_request` | 400 | Body is not JSON or fails the schema; invalid action input | no |
+| `unauthorized` | 401 | Missing, invalid or expired session token | no |
+| `forbidden` | 403 | Body `sessionId` not owned by the token, or a cross-origin cookie write | no |
+| `action_denied` | 403 | Action not `exposedToUi`, or denied by the registry | no |
+| `not_found` | 404 | Session expired or was reset | no |
+| `revision_conflict` | 409 | Stale `expectedRevision`; includes `currentRevision` | yes |
+| `payload_too_large` | 413 | Body over 8 KB | no |
+| `rate_limited` | 429 | Rate limit hit (`Retry-After: 10`) | yes |
+| `unknown_action` | 400 | No action with that name | no |
+| `internal` | 500 | Unexpected error (details logged, not returned) | yes |
+| `storage_unavailable` | 503 | Storage failed; nothing was saved | yes |
+| `provider_unavailable` | 503 | TTS not configured, or connected mode misconfigured | varies |
+
+The client adds `network` (no response; retried once with the same `turnId`) and `invalid_response` (response failed schema validation).
+
+## Presentation hints and change diffs
+
+`product_grid` and `comparison_table` carry `props.presentation`, which tells a renderer how to lay the same data out:
+
+| Field | Values | Meaning |
+| --- | --- | --- |
+| `layout` | `spotlight` \| `grid` \| `list` (results), `bars` \| `table` (comparison) | One hero pick plus runners-up, cards, or dense rows. Bars use `props.scores` (per row key, one 0..1 value per product). |
+| `density` | `comfortable` \| `simple` | `simple`: larger type, fewer specs, plain-language labels. |
+| `emphasis` | up to 6 of `battery`, `camera`, `performance`, `display`, `storage`, `price` | Spec dimensions to highlight, from the user's stated priorities. |
+
+The engine picks them from how the user asked. A pure presentation request ("list mein dikhao", "simple karke dikhao, bade akshar mein") becomes a `set_presentation` intent. A presentation phrase inside another request ("compare the first two in a table", "papa ke liye 15 hazaar tak ka phone") prepends a `set_presentation` call with `announce: false` to the plan. The choice persists in session state until changed. `set_presentation` is a registered, UI-exposed action, so a renderer can also offer its own layout switch:
+
+```ts
+await client.invokeAction("set_presentation", { layout: "spotlight", density: "simple" });
+// input: { layout?: "spotlight"|"grid"|"list", density?: "comfortable"|"simple",
+//          comparisonLayout?: "bars"|"table", announce?: boolean (default true) }
+```
+
+When a turn edits an existing list, `product_grid.props.changes` lists up to 8 `{ kind: "added" | "removed" | "changed", label }` entries (for example `Budget ₹20,000 → ₹25,000`), so the UI can show what changed. It is empty on a fresh search. Renderers that ignore these hints still work.
+
+The `/developer` docs in the running app render recorded payloads for each variant (`src/recorded/turns.json`) through the real renderers, list the live action registry, and include a console that records real requests.
 
 ## Sessions and the session token
 
@@ -148,16 +191,22 @@ The client validates every response with Zod. A response that fails validation t
 import { UnformProvider, UnformSurface, useUnform, type UnformComponentProps } from "@unform-ai/react";
 import { formatInr } from "@unform-ai/core";
 
-function MyProductCard({ component, onAction }: UnformComponentProps<"product_card">) {
-  const p = component.props.product;
+function MyResults({ component, onAction }: UnformComponentProps<"product_grid">) {
+  const { title, products, productActions, presentation } = component.props;
+  const shown = presentation.layout === "spotlight" ? products.slice(0, 1) : products;
   return (
-    <article>
-      <h3>{p.brand} {p.model}</h3>
-      <p>{formatInr(p.priceInr)}</p>
-      {component.actions.map((a) => (
-        <button key={a.id} onClick={() => onAction(a)}>{a.label}</button>
+    <section data-layout={presentation.layout} data-density={presentation.density}>
+      <h2>{title}</h2>
+      {shown.map((p) => (
+        <article key={p.id}>
+          <h3>{p.brand} {p.model}</h3>
+          <p>{formatInr(p.priceInr)}</p>
+          {(productActions[p.id] ?? []).map((a) => (
+            <button key={a.id} onClick={() => onAction(a)}>{a.label}</button>
+          ))}
+        </article>
       ))}
-    </article>
+    </section>
   );
 }
 
@@ -181,7 +230,7 @@ function Composer() {
 export function Shop() {
   return (
     <UnformProvider baseUrl="" locale="auto">
-      <UnformSurface components={{ product_card: MyProductCard }} />
+      <UnformSurface components={{ product_grid: MyResults }} />
       <Composer />
     </UnformProvider>
   );
@@ -214,6 +263,8 @@ Returns `{ client, snapshot, lastTurn, components, speechText, busy, error, send
 | `fallback` | Renderer for components that fail validation or have an unknown type. Receives `{ type, error, raw }`. |
 | `ui` | Optional raw component array to render instead of the provider's current UI. Each item is validated. |
 | `className` | Extra class on the `unform-surface` container. |
+
+To render a stored payload without any network request, combine `ui` with `autoStart={false}`: `<UnformProvider autoStart={false}><UnformSurface ui={[payload]} /></UnformProvider>`.
 
 Default renderers cover all eight schema v1 types (`product_grid`, `product_card`, `comparison_table`, `explanation`, `clarification`, `order_summary`, `receipt`, `error`). They use semantic HTML (sections, headings, `dl`, tables with captions and scoped headers, `role="alert"` for errors). Class names start with `unform-`, and no CSS or styling framework is included. Action buttons call `invokeAction(descriptor)` and are disabled while `busy`. Clarification suggestions call `sendTurn(suggestion)`.
 
