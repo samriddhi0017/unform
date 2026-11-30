@@ -158,6 +158,7 @@ npm run lint        # eslint
 npm run typecheck   # tsc --noEmit
 npm test            # vitest: unit + integration + SDK package tests
 npm run test:e2e    # playwright (desktop + mobile). Starts next dev on :3150, or set E2E_BASE_URL
+npm run test:live   # optional: real Gemini calls using .env.local (costs a few requests)
 npm run build       # production build
 bash scripts/docker-smoke.sh   # clean keyless Docker verification
 ```
@@ -175,7 +176,10 @@ Automated tests are **text** tests: they type into the same input Wispr Flow dic
 | Docker from a clean clone, no `.env` | `up --build` and `up` OK. Health, `/` and `/experience` return 200, a turn returns `product_grid`, the session survives restart, runs as uid 1000, no keys in the image |
 | SDK tarballs in `examples/sdk-consumer` | offline validation, live session + turn against the dev server, and SSR render with custom mapping and escaped fallback all OK |
 
-Not yet verified at the time of writing: live Gemini inference, live Sarvam audio, a real Supabase project, Vercel deployment, real Wispr Flow dictation (manual, by the team).
+| Live Gemini (`gemini-3.5-flash-lite`, `npm run test:live`) | full journey + injection + paraphrases parsed by Gemini, ~1.3–3 s per turn. Bursts above the free-tier requests/minute limit fall back to the rule parser, labelled with the quota id |
+| Real Supabase project (Mumbai, free plan) | migration + seed applied (34 products), RLS on with no policies, publishable key gets 401 on every table and cannot call the RPC, integration tests 5 passed against it, browser journey persisted and survived reload |
+
+Not yet verified at the time of writing: live Sarvam audio, Vercel deployment, real Wispr Flow dictation (manual, by the team).
 
 ## Implemented vs planned
 
